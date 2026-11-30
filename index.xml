@@ -16,7 +16,7 @@
       <link>https://ldomenichelli.github.io/posts/what-pca-cant-see/</link>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0100</pubDate>
       <guid>https://ldomenichelli.github.io/posts/what-pca-cant-see/</guid>
-      <description>An interactive, detailed explanation of Mendes et al.: the planted data model, nonlinear autoencoders, learning theory, and why reconstruction loss can misrank representations.</description>
+      <description>Notes on Mendes et al. (2026): whitening, nonlinear autoencoders, and the mismatch between reconstruction loss and recovery of a hidden direction.</description>
     </item>
     <item>
       <title>From Global to Local: Intrinsic Dimensionality as a Lens on Language Model Representation — Officine ItaliaNLP</title>

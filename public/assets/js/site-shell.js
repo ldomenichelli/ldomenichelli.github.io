@@ -174,7 +174,8 @@
     footer.removeAttribute('style');
   }
 
-  var themeColour = body.classList.contains('acl26-page') ? '#d9efe3' : '#dfe6d8';
+  var themeColour = body.classList.contains('notes-editorial') ? '#ffffff' :
+    (body.classList.contains('acl26-page') ? '#d9efe3' : '#dfe6d8');
   document.querySelectorAll('meta[name="theme-color"], meta[name="msapplication-TileColor"]').forEach(function (meta) {
     meta.setAttribute('content', themeColour);
   });

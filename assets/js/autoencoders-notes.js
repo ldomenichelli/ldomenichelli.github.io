@@ -2,6 +2,63 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
+  function renderMath(root = document) {
+    if (!window.katex) return;
+    const elements = root.matches?.('[data-tex]') ? [root] : Array.from(root.querySelectorAll('[data-tex]'));
+    elements.forEach(element => {
+      try {
+        katex.render(element.dataset.tex, element, {
+          displayMode: element.classList.contains('math-display'),
+          output: 'htmlAndMathml',
+          throwOnError: true,
+          strict: 'error',
+          trust: false,
+          fleqn: true
+        });
+      } catch (error) {
+        // Keep the readable fallback if a future edit introduces invalid TeX.
+        element.dataset.mathError = error.message;
+      }
+    });
+  }
+  const mathLabels = new Map([
+    ['k* = 2', String.raw`k^{\star}=2`],
+    ['k* = 3', String.raw`k^{\star}=3`],
+    ['u*', String.raw`\mathbf u^{\star}`],
+    ['v*', String.raw`\mathbf v^{\star}`],
+    ['E[λν]', String.raw`\mathbb E[\lambda\nu]`],
+    ['Var(Xᵥ)', String.raw`\operatorname{Var}(X_v)`],
+    ['(Xᵤ, Xᵥ)', String.raw`(X_u,X_v)`],
+    ['λ', String.raw`\lambda`],
+    ['ν', String.raw`\nu`]
+  ]);
+  function mathCopy(selector, text) {
+    const element = $(selector);
+    const pattern = /k\* = [23]|u\*|v\*|E\[λν\]|Var\(Xᵥ\)|\(Xᵤ, Xᵥ\)|λ|ν/g;
+    const children = [];
+    let position = 0;
+    for (const match of text.matchAll(pattern)) {
+      children.push(document.createTextNode(text.slice(position, match.index)));
+      const expression = document.createElement('span');
+      expression.className = 'math';
+      expression.dataset.tex = mathLabels.get(match[0]);
+      expression.textContent = match[0];
+      children.push(expression);
+      position = match.index + match[0].length;
+    }
+    children.push(document.createTextNode(text.slice(position)));
+    element.replaceChildren(...children);
+    renderMath(element);
+  }
+  function mathFormula(selector, tex, fallback) {
+    const element = $(selector);
+    const expression = document.createElement('span');
+    expression.className = 'math';
+    expression.dataset.tex = tex;
+    expression.textContent = fallback;
+    element.replaceChildren(expression);
+    renderMath(expression);
+  }
   const NS = 'http://www.w3.org/2000/svg';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let moving = !reduced.matches;
@@ -73,14 +130,18 @@
       title = 'Noisy observed projections along the known planted axes';
     } else {
       label = 'Variances (Xᵤ, Xᵥ)'; value = whitened ? '2, 1' : '2, 3';
-      insight = whitened ? 'PCA sees the visible spike: variance 2 along u*. The hidden direction has variance 1, just like every background direction.' : 'Without whitening, v* has the largest variance. PCA would detect it. Whitening is what creates the paper’s blind spot.';
+      insight = whitened ? 'PCA sees the visible spike: variance 2 along u*. The hidden direction has variance 1, just like every background direction.' : 'Without whitening, v* has the largest variance (3), so it becomes the leading principal direction.';
       hint = 'Population one-standard-deviation ellipse; dashed = leading axis';
       title = 'Population covariance ellipse and its leading principal axis';
     }
-    $('#correlation-label').textContent = label;
+    mathCopy('#correlation-label', label);
     $('#correlation-value').textContent = value;
-    $('#lens-insight').textContent = insight;
-    $('#plot-hint').textContent = hint;
+    mathCopy('#lens-insight', insight);
+    if (lens === 'observed') {
+      mathFormula('#plot-hint', whitened
+        ? String.raw`X_u=\lambda+Z_u,\qquad X_v=\frac{\nu+Z_v}{\sqrt3}`
+        : String.raw`X_u=\lambda+Z_u,\qquad X_v=\nu+Z_v`, hint);
+    } else mathCopy('#plot-hint', hint);
     $('#scatter-title').textContent = title;
     if (!moving || !visible) observedBlend = isLatent ? 0 : 1;
     renderCloud(); schedule();
@@ -134,17 +195,17 @@
     const exponent = button.dataset.exponent;
     $$('[data-exponent]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
     $('.activation-table').dataset.selected = exponent;
-    $('#activation-insight').textContent = exponent === '2'
+    mathCopy('#activation-insight', exponent === '2'
       ? 'For k* = 2, ReLU can exploit the mixed third-order signal. tanh has counterexamples, including the latent law in the main experiment.'
-      : 'For k* = 3, the first mixed signal is fourth order. tanh permits logarithmic-time recovery under the theorem’s conditions; ReLU has counterexamples, including Appendix E.4’s latent law.';
+      : 'For k* = 3, the first mixed signal is fourth order. tanh permits logarithmic-time recovery under the theorem’s conditions; ReLU has counterexamples, including Appendix E.4’s latent law.');
   }));
   $$('[data-criterion]').forEach(button => button.addEventListener('click', () => {
     const structure = button.dataset.criterion === 'structure';
     $$('[data-criterion]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    $('#verdict-title').textContent = structure ? 'Suitable nonlinear models win.' : 'The linear model wins.';
-    $('#verdict-copy').textContent = structure
-      ? 'In Figure 2, models that recover v* beat the chance-level linear model on the class-averaged classification task.'
-      : 'In Figure 2, it has lower reconstruction loss on both training and test samples.';
+    $('#verdict-title').textContent = structure ? 'Lower classification error: nonlinear models that recover v*' : 'Lower reconstruction loss: linear';
+    mathCopy('#verdict-copy', structure
+      ? 'Models that recover v* have lower error on the class-averaged classification task. The linear model stays near chance.'
+      : 'The linear model has lower reconstruction loss on both training and test samples.');
   }));
 
   function syncMotion() {
@@ -195,5 +256,5 @@
     schedule();
   });
   $$('[data-control]').forEach(control => { control.disabled = false; });
-  neuron(); syncMotion(); updateLens('latents');
+  renderMath(); neuron(); syncMotion(); updateLens('latents');
 }());

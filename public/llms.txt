@@ -6,6 +6,7 @@ These are brief topic summaries, not paper abstracts. Each publication is a dist
 
 ## Publications
 
+- [Linguistic Features of Local Geometry in Language Models](https://arxiv.org/abs/2611.37257): Lucia Domenichelli, Iuri Macocco, Dominique Brunato, Felice Dell’Orletta, Marco Baroni. arXiv:2611.37257 [cs.CL], 2026; first submitted 27 November 2026. Relates pointwise intrinsic dimensionality to surface, morphosyntactic, and syntactic features of individual inputs in Pythia, Qwen, and Apertus. The association is strongest at intermediate layers and persists across estimators, neighbourhood sizes, and controls for input length and lexical frequency. [PDF](https://arxiv.org/pdf/2611.37257) · [BibTeX](https://ldomenichelli.github.io/publications/linguistic-features-local-geometry.bib).
 - [From Weights to Representations: How Pre-Training Data Order Shapes Language Models](https://www.ilc.cnr.it/clic-it-best-student-paper-award/): Luca Dini, Lucia Domenichelli, Dominique Brunato, Felice Dell’Orletta. CLiC-it 2026. Research on pre-training data order and language-model representations. Best Student Paper Award. The linked institutional announcement verifies the title, authors and award; it is not the paper text. Detailed findings are not summarized here because the full text has not been verified.
 - [Linguistic Profiling of Transformer Embedding Geometry](https://aclanthology.org/2026.conll-main.10/): Lucia Domenichelli, Dominique Brunato, Felice Dell’Orletta. CoNLL 2026. Studies the relationship between linguistic features and token-representation geometry in BERT and GPT-2, using isotropy and intrinsic-dimensionality measures. Relevant to linguistic analysis of embedding spaces, layerwise geometry, and encoder versus decoder comparisons. Findings concern the models and English treebank examined in the paper.
 - [On the impact of pretraining data ordering in transformer encoder- and decoder-only language models](https://www.sciencedirect.com/science/article/pii/S0950705126005769): Luca Dini, Lucia Domenichelli, Dominique Brunato, Felice Dell’Orletta. Knowledge-Based Systems, 2026. Examines readability-based pretraining data order in encoder-only and decoder-only models through learning dynamics, linguistic probing, downstream tasks and representation geometry. Relevant to curriculum learning and data-order effects. Reports architecture-dependent effects rather than a universal performance improvement.
@@ -14,7 +15,7 @@ These are brief topic summaries, not paper abstracts. Each publication is a dist
 
 ## Citation data
 
-- [BibTeX for all five publications](https://ldomenichelli.github.io/publications/references.bib): Full titles, ordered authors, venues, years, and verified identifiers. DOI and page fields are omitted where unverified.
+- [BibTeX for all publications](https://ldomenichelli.github.io/publications/references.bib): Full titles, ordered authors, venues, years, and verified identifiers. DOI and page fields are omitted where unverified.
 - [Author profile and publications](https://ldomenichelli.github.io/about/): Publication list with structured bibliographic metadata.
 
 ## Seminars and slides
