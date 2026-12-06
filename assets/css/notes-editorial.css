@@ -1,3 +1,5 @@
+@import url("site-background.css");
+
 /* Notes share an editorial palette; diagram colours remain topic-specific.
    Load last, and opt in with notes-editorial so the rest of the site is unchanged. */
 html:has(body.notes-editorial) { background: #fff; color-scheme: light; }
