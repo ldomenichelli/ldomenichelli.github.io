@@ -1,5 +1,8 @@
 (function () {
   const shelf = document.querySelector("[data-library-shelf]");
+  const mangaShelf = document.querySelector("[data-library-manga]");
+  const mangaEmpty = document.querySelector("[data-manga-empty]");
+  const mangaCount = document.querySelector("[data-library-manga-count]");
   const updated = document.querySelector("[data-library-updated]");
   const count = document.querySelector("[data-library-count]");
   const card = document.querySelector("[data-library-card]");
@@ -122,6 +125,10 @@
     button.style.setProperty("--book-color", book.color || pair[0]);
     button.style.setProperty("--book-accent", book.accent || pair[1]);
     button.setAttribute("aria-label", text(book.title, "book"));
+    if (!book.placeholder) {
+      button.setAttribute("aria-controls", card.id);
+      button.setAttribute("aria-pressed", "false");
+    }
 
     if (book.placeholder) {
       button.classList.add("is-placeholder");
@@ -137,9 +144,12 @@
     }
 
     const month = text(book.readMonth || book.month, "").trim();
-    if (month) {
+    if (month || !book.cover) {
       const label = document.createElement("span");
-      label.textContent = month;
+      label.textContent = month ? month.slice(0, 3) : text(book.shortTitle || book.title, "book");
+      if (month) {
+        label.title = month;
+      }
       button.appendChild(label);
     }
 
@@ -148,19 +158,47 @@
         return;
       }
 
-      shelf.querySelectorAll(".library-book").forEach((item) => item.classList.remove("is-active"));
-      button.classList.add("is-active");
-      setCard(book);
+      selectBook(book, button);
+      if (card.getBoundingClientRect().top < 0 || card.getBoundingClientRect().bottom > window.innerHeight) {
+        card.scrollIntoView({ block: "nearest" });
+      }
+      card.focus({ preventScroll: true });
     });
 
     return button;
   }
 
-  function render(catalogue) {
-    const hasBooks = catalogue.books.length > 0;
-    const books = hasBooks ? sortBooks(catalogue.books) : placeholderBooks();
+  function selectBook(book, button) {
+    for (const section of [shelf, mangaShelf].filter(Boolean)) {
+      section.querySelectorAll(".is-active").forEach((item) => {
+        item.classList.remove("is-active");
+        item.setAttribute("aria-pressed", "false");
+      });
+    }
+    button.classList.add("is-active");
+    button.setAttribute("aria-pressed", "true");
+    setCard(book);
+  }
 
-    shelf.replaceChildren(...books.map(makeBook));
+  function isManga(book) {
+    const format = text(book.format, "").trim().toLowerCase();
+    const genre = text(book.genre, "").toLowerCase();
+    return format === "manga" || genre.split(/[/,;|]/).some((part) => part.trim() === "manga");
+  }
+
+  function render(catalogue) {
+    const ordered = sortBooks(catalogue.books.filter((book) => book && typeof book === "object"));
+    const manga = mangaShelf ? ordered.filter(isManga) : [];
+    const books = mangaShelf ? ordered.filter((book) => !isManga(book)) : ordered;
+    const hasBooks = ordered.length > 0;
+    shelf.replaceChildren(...(books.length ? books : placeholderBooks()).map(makeBook));
+    if (mangaShelf && mangaEmpty) {
+      mangaEmpty.hidden = manga.length > 0;
+      mangaShelf.replaceChildren(mangaEmpty, ...manga.map(makeBook));
+    }
+    if (mangaCount) {
+      mangaCount.textContent = `${manga.length} ${manga.length === 1 ? "title" : "titles"}`;
+    }
 
     if (updated) {
       updated.textContent = catalogue.updated
@@ -171,14 +209,15 @@
     }
 
     if (count) {
-      count.textContent = `${hasBooks ? catalogue.books.length : 0} books`;
+      count.textContent = `${books.length} ${books.length === 1 ? "book" : "books"}`;
     }
 
-    setCard(hasBooks ? books[0] : placeholderBooks()[0]);
-
-    const firstRealBook = shelf.querySelector(".library-book:not(.is-placeholder)");
-    if (firstRealBook) {
-      firstRealBook.classList.add("is-active");
+    const first = books[0] || manga[0];
+    const firstButton = (books.length ? shelf : mangaShelf)?.querySelector(".library-book:not(.is-placeholder)");
+    if (first && firstButton) {
+      selectBook(first, firstButton);
+    } else {
+      setCard(placeholderBooks()[0]);
     }
   }
 

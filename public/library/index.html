@@ -165,39 +165,92 @@
       padding: 0.9rem;
     }
 
-    .pixel-shelf {
-      background:
-        linear-gradient(180deg, transparent calc(100% - 18px), rgba(79, 36, 31, 0.82) calc(100% - 18px) 100%),
-        repeating-linear-gradient(90deg, var(--library-wood) 0 18px, var(--library-wood-light) 18px 23px, var(--library-wood) 23px 42px);
+    .library-shelf-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: .75rem;
+    }
+
+    .library-shelf-links a {
       border: 1px solid var(--library-wood-dark);
-      box-shadow:
-        inset 0 0 0 1px var(--library-wood-light),
-        inset 0 -18px 0 rgba(79, 36, 31, 0.82);
+      background: var(--library-paper);
+      color: var(--library-blue);
+      padding: .25rem .55rem;
+      font-size: .79rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .library-shelf-links a:hover,
+    .library-shelf-links a:focus-visible {
+      background: #dce5d2;
+      text-decoration: underline;
+    }
+
+    .library-board {
+      scroll-margin-top: 5.5rem;
+    }
+
+    .pixel-shelf {
+      --shelf-row: 146px;
+      background:
+        repeating-linear-gradient(to bottom,
+          transparent 0 calc(var(--shelf-row) - 18px),
+          #dfb57a calc(var(--shelf-row) - 18px) calc(var(--shelf-row) - 14px),
+          #b4764f calc(var(--shelf-row) - 14px) calc(var(--shelf-row) - 5px),
+          #67382c calc(var(--shelf-row) - 5px) var(--shelf-row)),
+        repeating-linear-gradient(90deg, #edcea1 0 22px, #eac798 22px 26px, #edcea1 26px 49px);
+      border: 3px solid var(--library-wood-dark);
+      box-shadow: inset 0 0 0 2px var(--library-wood-light);
       display: grid;
-      gap: 0.75rem 0.45rem;
+      gap: 0 .45rem;
+      grid-auto-rows: var(--shelf-row);
       grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
-      image-rendering: pixelated;
-      min-height: 260px;
-      padding: 1.2rem 1rem 1.8rem;
+      padding: 0 .75rem;
       position: relative;
     }
 
-    .pixel-shelf::before,
-    .pixel-shelf::after {
-      background: var(--library-wood-dark);
-      content: "";
-      height: 14px;
-      left: 0;
-      position: absolute;
-      right: 0;
+    .manga-board .library-section-title h2 {
+      color: var(--library-green);
     }
 
-    .pixel-shelf::before {
-      top: 45%;
+    .manga-board .pixel-shelf {
+      background-color: #e0e6cf;
+      background-image:
+        repeating-linear-gradient(to bottom,
+          transparent 0 calc(var(--shelf-row) - 18px),
+          #dfb57a calc(var(--shelf-row) - 18px) calc(var(--shelf-row) - 14px),
+          #b4764f calc(var(--shelf-row) - 14px) calc(var(--shelf-row) - 5px),
+          #67382c calc(var(--shelf-row) - 5px) var(--shelf-row)),
+        repeating-linear-gradient(90deg, #e0e6cf 0 22px, #dce2c9 22px 26px, #e0e6cf 26px 49px);
     }
 
-    .pixel-shelf::after {
-      top: 72%;
+    .library-empty-shelf {
+      align-items: end;
+      color: #355342;
+      display: flex;
+      gap: .65rem;
+      grid-column: 1 / -1;
+      justify-content: center;
+      padding: .6rem .45rem 21px;
+    }
+
+    .library-empty-shelf svg {
+      flex: 0 0 auto;
+      height: 40px;
+      width: 40px;
+    }
+
+    .library-empty-shelf p {
+      align-self: center;
+      font-size: .8rem;
+      line-height: 1.4;
+      margin: .25rem 0 0;
+    }
+
+    .library-empty-shelf[hidden] {
+      display: none;
     }
 
     .library-book {
@@ -220,7 +273,9 @@
       font: 700 0.6rem/1.05 var(--site-font-stack);
       height: min(112px, 24vw);
       justify-self: center;
-      min-height: 82px;
+      margin-bottom: 19px;
+      max-height: calc(var(--shelf-row) - 31px);
+      min-height: 72px;
       min-width: 58px;
       overflow: hidden;
       padding: 0.45rem 0.35rem 0.35rem 0.55rem;
@@ -228,7 +283,7 @@
       position: relative;
       text-align: center;
       text-transform: lowercase;
-      width: min(82px, 18vw);
+      width: min(82px, 100%);
       z-index: 1;
     }
 
@@ -249,6 +304,12 @@
       transform: translateY(-5px);
     }
 
+    .library-book:focus-visible,
+    .library-card:focus-visible {
+      outline: 2px solid var(--library-blue);
+      outline-offset: 3px;
+    }
+
     .library-book img {
       height: 100%;
       image-rendering: auto;
@@ -259,7 +320,7 @@
     }
 
     .library-book span {
-      background: rgba(251, 246, 223, 0.86);
+      background: #fbf6df;
       color: var(--library-ink);
       padding: 0.12rem 0.2rem;
       position: relative;
@@ -366,8 +427,9 @@
       }
 
       .pixel-shelf {
-        grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-        padding: 0.85rem 0.55rem 1.35rem;
+        --shelf-row: 112px;
+        grid-template-columns: repeat(auto-fill, minmax(47px, 1fr));
+        padding: 0 .45rem;
       }
 
       .library-section-title {
@@ -377,7 +439,7 @@
 
       .library-book {
         height: auto;
-        min-height: 74px;
+        min-height: 66px;
         min-width: 0;
         width: 100%;
       }
@@ -450,17 +512,38 @@
       <header class="library-intro">
         <h1>The Library</h1>
         <p>A little pixel shelf because I don't buy every book I read (or at least I try not to). :) I write these reviews just for myself.</p>
+        <nav class="library-shelf-links" aria-label="Library shelves">
+          <a href="#shelf">books</a>
+          <a href="#manga">manga</a>
+        </nav>
       </header>
 
       <section class="library-board" id="shelf" aria-labelledby="shelf-title">
         <div class="library-section-title">
-          <h2 id="shelf-title">the shelf</h2>
+          <h2 id="shelf-title">books</h2>
           <p class="library-updated" data-library-updated>last updated: catalogue soon</p>
         </div>
         <div class="pixel-shelf" data-library-shelf aria-label="Book shelf"></div>
       </section>
 
-      <aside class="library-card" id="card" data-library-card aria-live="polite">
+      <section class="library-board manga-board" id="manga" aria-labelledby="manga-title">
+        <div class="library-section-title">
+          <h2 id="manga-title">manga</h2>
+          <p class="library-count" data-library-manga-count>0 titles</p>
+        </div>
+        <div class="pixel-shelf" data-library-manga aria-label="Manga shelf">
+          <div class="library-empty-shelf" data-manga-empty>
+            <svg viewBox="0 0 32 32" width="40" height="40" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="#4f241f" d="M1 7h8v23H1zm9 4h8v19h-8zm10 3h7v3h2v7h2v6h-8v-6h-2v-7h-1zM0 30h32v2H0z"/>
+              <path fill="#58806a" d="M3 9h4v19H3z"/><path fill="#b26952" d="M12 13h4v15h-4z"/><path fill="#c6a14c" d="M22 16h3v7h2v5h2v1h-4v-6h-2v-6h-1z"/>
+              <path fill="#f3e5b9" d="M3 13h4v2H3zm9 3h4v2h-4z"/>
+            </svg>
+            <p>No manga on this shelf yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="library-card" id="card" data-library-card tabindex="-1" aria-live="polite">
         <div class="library-card-kicker">library card</div>
         <h2 data-book-title>catalogue soon</h2>
         <dl>

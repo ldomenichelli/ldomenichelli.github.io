@@ -255,6 +255,30 @@
       "cover": "img/umili_prose.jpg",
       "color": "#e5dfd0",
       "accent": "#942f36"
+    },
+    {
+      "title": "Dai Dark",
+      "author": "Q Hayashida",
+      "format": "manga",
+      "status": "—",
+      "genre": "science-fiction horror",
+      "cover": "img/dai-dark-vol-1.webp",
+      "color": "#701d1d",
+      "accent": "#e5b55d",
+      "link": "https://sevenseasentertainment.com/books/dai-dark-vol-1/",
+      "linkLabel": "Cover: vol. 1 · Seven Seas"
+    },
+    {
+      "title": "Innocent",
+      "author": "Shin’ichi Sakamoto",
+      "format": "manga",
+      "status": "—",
+      "genre": "historical fiction",
+      "cover": "img/innocent-vol-1.webp",
+      "color": "#524154",
+      "accent": "#d7c5c6",
+      "link": "https://digital.darkhorse.com/books/93ac8856f4154585997efb1ad04c1689/innocent-omnibus-volume-1",
+      "linkLabel": "Cover: omnibus 1 · Dark Horse"
     }
   ]
 }
