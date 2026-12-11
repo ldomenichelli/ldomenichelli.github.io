@@ -381,6 +381,14 @@
 .timeline time{font-size:.86rem;color:var(--about-text);font-variant-numeric:tabular-nums}
 .tag{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--about-text);border:1px solid rgba(169,196,178,.22);border-radius:999px;padding:.14rem .42rem;background:rgba(169,196,178,.08)}
 .photo-disclosure{margin:.6rem 0}.photo-disclosure>summary{display:list-item;width:fit-content;cursor:pointer;padding:.25rem .65rem;border:1px solid var(--site-border);border-radius:6px;font-size:.85rem;color:var(--site-text-muted);background:transparent}.photo-disclosure>summary:hover{color:var(--site-accent);border-color:var(--site-accent)}.photo-disclosure>summary:focus-visible{outline:2px solid var(--site-accent);outline-offset:3px}
+
+.post-content .barcelona-triptych{margin:.85rem 0 0;padding:clamp(8px,2vw,14px);background:#dfe6d8;background-image:linear-gradient(rgba(79,91,70,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(79,91,70,.14) 1px,transparent 1px);background-size:16px 16px}
+.barcelona-triptych-grid{display:grid;grid-template-columns:2fr 4.5fr 2fr;gap:.55rem;align-items:start}
+.barcelona-triptych-grid a{display:block;min-width:0;box-shadow:none}
+.post-content .barcelona-triptych-grid a img{display:block;width:100%;height:auto;margin:0;padding:0;border:1px solid var(--about-border);border-radius:0;background:transparent;filter:none}
+.barcelona-triptych-grid a:focus-visible{outline:2px solid var(--site-accent);outline-offset:3px}
+.post-content figure.barcelona-triptych>figcaption{font-size:.82rem;font-weight:400;text-align:left;color:var(--about-muted);margin-top:.45rem}
+@media (max-width:520px){.barcelona-triptych-grid{grid-template-columns:1fr;gap:.6rem;justify-items:center}.barcelona-triptych-grid a{width:100%}.barcelona-triptych-grid a:nth-child(odd){width:66.67%}}
 .news-photo{max-width:320px;margin:1rem 0}.post-content .news-photo img{display:block;width:100%;height:auto;margin:0;border:1px solid var(--about-border)}.news-photo figcaption{font-size:.85rem;color:var(--about-muted);margin-top:.4rem}.publication-item.publication-item-text{grid-template-columns:1fr}
 .publication-list{display:grid;gap:1rem;margin:0}
 .publication-item{border-top:1px solid var(--about-border);display:grid;gap:1rem;grid-template-columns:minmax(128px,20%) 1fr;padding-top:1rem}
@@ -426,16 +434,22 @@
       <section class="about-section publications-section" aria-labelledby="publications-title">
         <h3 id="publications-title">Publications</h3>
         <div class="publication-list">
-          <article class="publication-item publication-item-text" id="linguistic-features-local-geometry">
+          <article class="publication-item" id="linguistic-features-local-geometry">
+            <a class="publication-thumb" href="/publications/paper/local-geometry-figure-1.svg" aria-label="Open thumbnail for Linguistic Features of Local Geometry in Language Models">
+              <img src="/publications/paper/local-geometry-figure-1.svg" alt="Figure 1 from the paper: pipeline linking the linguistic profile of a text excerpt to the pointwise intrinsic dimension of its language-model representation." width="476" height="617" loading="lazy">
+            </a>
             <div>
               <h4 class="publication-title"><a href="https://arxiv.org/abs/2611.37257">Linguistic Features of Local Geometry in Language Models</a></h4>
               <p class="publication-authors"><strong>Lucia Domenichelli</strong>, Iuri Macocco, Dominique Brunato, Felice Dell’Orletta, Marco Baroni.</p>
               <p class="publication-venue">arXiv:2611.37257 [cs.CL] · <time datetime="2026-11-27">27 Nov 2026</time></p>
               <p class="publication-summary">We study how the linguistic properties of individual inputs relate to pointwise intrinsic dimensionality in Pythia, Qwen, and Apertus. Surface, morphosyntactic, and syntactic features predict pointwise ID, with the strongest relationship in intermediate layers. The patterns persist across estimators, neighbourhood sizes, and controls for input length and lexical frequency.</p>
-              <p class="publication-links"><a href="https://arxiv.org/abs/2611.37257">[arXiv]</a><a href="https://arxiv.org/pdf/2611.37257" type="application/pdf">[PDF]</a><a href="/publications/linguistic-features-local-geometry.bib" download>[BibTeX]</a></p>
+              <p class="publication-links"><a href="https://arxiv.org/abs/2611.37257">[arXiv]</a><a href="https://arxiv.org/pdf/2611.37257" type="application/pdf">[PDF]</a><a href="/publications/linguistic-features-local-geometry.bib" download>[BibTeX]</a><a href="https://arxiv.org/html/2611.37257v1#S0.F1">[Fig. 1 source]</a><a href="https://creativecommons.org/licenses/by/4.0/">[CC BY 4.0]</a></p>
             </div>
           </article>
-          <article class="publication-item publication-item-text" id="from-weights-to-representations">
+          <article class="publication-item" id="from-weights-to-representations">
+            <a class="publication-thumb" href="/publications/paper/from-weights-to-representations.svg" aria-label="Open thumbnail for From Weights to Representations: How Pre-Training Data Order Shapes Language Models">
+              <img src="/publications/paper/from-weights-to-representations.svg" alt="Thumbnail with a schematic of changing the order of pre-training data and studying model representations." width="640" height="480" loading="lazy">
+            </a>
             <div>
               <h4 class="publication-title">From Weights to Representations: How Pre-Training Data Order Shapes Language Models</h4>
               <p class="publication-authors">L. Dini, <strong>Lucia Domenichelli</strong>, D. Brunato, F. Dell’Orletta.</p>
@@ -544,9 +558,20 @@
             <div class="timeline-head"><time datetime="2026">2026</time><span class="tag">Workshop</span></div>
             <p>Attended <a href="https://sites.google.com/ensc.fr/rest-cl2024/home?authuser=0">REST-CL 2026</a>.</p>
           </li>
-          <li>
+          <li id="barcelona-visit">
             <div class="timeline-head"><time datetime="2026-03">Mar 2026</time><span class="tag">Update</span></div>
             <p>Visiting student at <a href="https://www.upf.edu/web/colt">UPF’s COLT group</a>, Barcelona.</p>
+            <details class="photo-disclosure">
+              <summary>View photos · Barcelona (3)</summary>
+              <figure class="barcelona-triptych">
+                <div class="barcelona-triptych-grid">
+                  <a href="/about/img/barcelona-skyline.webp"><img src="/about/img/barcelona-skyline.webp" alt="A view over the rooftops of Barcelona from above" width="1066" height="1600" loading="lazy" decoding="async"></a>
+                  <a href="/about/img/barcelona-courtyard.webp"><img src="/about/img/barcelona-courtyard.webp" alt="Palm fronds and brick buildings framing a quiet courtyard" width="1600" height="1066" loading="lazy" decoding="async"></a>
+                  <a href="/about/img/barcelona-steps.webp"><img src="/about/img/barcelona-steps.webp" alt="A broad staircase leading up to a domed building on Montjuïc" width="1066" height="1600" loading="lazy" decoding="async"></a>
+                </div>
+                <figcaption>Barcelona in black and white.</figcaption>
+              </figure>
+            </details>
           </li>
           <li>
             <div class="timeline-head"><time datetime="2025-09-01">Sep 2025</time><span class="tag">Milestone</span></div>

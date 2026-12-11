@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">From Weights to Representations: How Pre-Training Data Order Shapes Language Models</title>
+  <desc id="desc">Thumbnail with a schematic of changing the order of pre-training data and studying model representations.</desc>
+  <rect width="640" height="480" fill="#fbf6df"/>
+  <rect x="24" y="22" width="592" height="436" fill="#fffdf6" stroke="#4f241f" stroke-width="2"/>
+  <text x="54" y="59" font-family="monospace" font-size="16" letter-spacing="2" fill="#1f5b6d">CLiC-IT 2026</text>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" fill="#171717">
+    <text x="54" y="103">From Weights to Representations:</text>
+    <text x="54" y="137">How Pre-Training Data Order</text>
+    <text x="54" y="171">Shapes Language Models</text>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#60433a">
+    <text x="54" y="214">Luca Dini, Lucia Domenichelli, Dominique Brunato,</text>
+    <text x="54" y="235">and Felice Dell’Orletta</text>
+  </g>
+  <path d="M54 252H586" stroke="#4f241f" stroke-opacity=".55"/>
+  <g stroke="#4f241f" stroke-width="1.5">
+    <rect x="73" y="302" width="34" height="24" fill="#dfe6d8"/><rect x="120" y="302" width="34" height="24" fill="#ead1a8"/><rect x="167" y="302" width="34" height="24" fill="#afc7c9"/>
+    <rect x="73" y="354" width="34" height="24" fill="#afc7c9"/><rect x="120" y="354" width="34" height="24" fill="#dfe6d8"/><rect x="167" y="354" width="34" height="24" fill="#ead1a8"/>
+    <g fill="none" stroke="#8e7c6b" stroke-opacity=".65"><path d="M90 328l47 24m0-24 47 24m0-24-94 24"/></g>
+    <path d="M227 341h105m-11-8 11 8-11 8" fill="none" stroke="#1f5b6d" stroke-width="3"/>
+    <g fill="#eaf0e4" stroke="#1f5b6d">
+      <path d="m370 344 108-52 62 25-108 52z"/><path d="m370 361 108-52 62 25-108 52z"/><path d="m370 378 108-52 62 25-108 52z"/>
+    </g>
+    <path d="m389 378 90-44m-68 53 89-44m-68 53 89-44m-129 15 61 24m-40-35 62 25m-41-34 61 24m-39-34 62 24" fill="none" stroke="#1f5b6d" stroke-opacity=".48"/>
+  </g>
+  <g font-family="monospace" fill="#60433a" font-size="17" text-anchor="middle">
+    <text x="137" y="424">Data order</text><text x="455" y="424">Representations</text>
+  </g>
+</svg>
