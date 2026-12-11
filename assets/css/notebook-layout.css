@@ -1,0 +1,111 @@
+/* Shared layout for the Notes index and supported editorial articles. */
+body[data-notebook-layout] {
+  --nb-frame: 920px;
+  --nb-reading: 808px;
+  --nb-gutter: clamp(16px, 4vw, 32px);
+  --nb-inset: clamp(18px, 3.2vw, 32px);
+  --nb-paper: #fbf6df;
+  --nb-ink: #22140f;
+  --nb-muted: #60433a;
+  --nb-rule: #4f241f;
+  --nb-accent: #1f5b6d;
+}
+body[data-notebook-layout] > .header {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  border-bottom: 1px solid #b1b8aa !important;
+}
+body[data-notebook-layout] > .header .nav {
+  max-width: calc(var(--nb-frame) + 2 * var(--nb-gutter));
+  padding-inline: var(--nb-gutter);
+}
+body[data-notebook-layout] > main,
+body[data-notebook-layout].notes-editorial > main {
+  box-sizing: border-box;
+  width: calc(100% - var(--nb-gutter) * 2) !important;
+  max-width: var(--nb-frame) !important;
+  margin: clamp(24px, 4vw, 42px) auto 0 !important;
+  padding: 0 !important;
+}
+body[data-notebook-layout] > main .notes-masthead,
+body[data-notebook-layout] > main .note-heading,
+body[data-notebook-layout] > main .post-single > .post-header {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: var(--nb-inset);
+  margin: 0 0 24px;
+  border: 2px solid var(--nb-rule);
+  background: var(--nb-paper);
+  color: var(--nb-ink);
+  box-shadow: 5px 5px 0 #4f241f24;
+}
+body[data-notebook-layout] :is(.note-heading h1, .post-header .post-title) {
+  font: 700 clamp(33px, 5vw, 48px)/1.07 var(--editorial-serif);
+  letter-spacing: -.025em;
+  color: var(--nb-ink);
+  margin: 8px 0 10px;
+}
+body[data-notebook-layout] :is(.note-date, .post-header .breadcrumbs, .notes-masthead .section-kicker) {
+  color: var(--nb-accent);
+  font: 700 11px/1.5 var(--shell-font);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+body[data-notebook-layout] :is(.note-heading .note-byline, .post-header .post-meta, .post-header .post-description) {
+  color: var(--nb-muted);
+  margin: 0;
+}
+body[data-notebook-layout] .post-header .post-description { margin-bottom: 7px; }
+body[data-notebook-layout] :is(.notes-masthead, .post-header, .note-heading, .post-content, .paper-section, .reading-map, .chapter, .limits-section, .page-footer) a:not(.entry-link):not([role="button"]) {
+  color: var(--nb-accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+body[data-notebook-layout] main > .post-single > .post-content,
+body[data-notebook-layout].notes-standalone main :is(.reading-map, .chapter > .wrap, .encoder-section > .wrap, .results-section > .wrap, .limits-section > .wrap, .paper-section > .wrap) {
+  width: min(100%, var(--nb-reading)) !important;
+  max-width: var(--nb-reading);
+  margin-inline: auto !important;
+}
+body[data-notebook-layout].notes-standalone > main > .reading-map {
+  padding: 0 0 18px;
+}
+body[data-notebook-layout] .post-entry {
+  border-color: var(--nb-rule);
+  background: var(--nb-paper);
+  padding: clamp(16px, 2.2vw, 23px);
+  box-shadow: 4px 4px 0 #4f241f24;
+}
+body[data-notebook-layout] .post-entry:is(:hover, :focus-within) h2 { color: var(--nb-accent); }
+body[data-notebook-layout] .post-entry .entry-footer { color: var(--nb-muted); }
+
+/* Reading on the graph-paper canvas: no filled article panels. */
+body[data-notebook-layout].notes-editorial {
+  --note-surface: transparent;
+  --note-surface-muted: transparent;
+  --note-border: #8b9884;
+}
+body[data-notebook-layout].acl26-page {
+  --acl-paper: transparent;
+  --acl-surface: transparent;
+  --acl-surface-strong: transparent;
+  --acl-border-soft: #8b9884;
+}
+body[data-notebook-layout].notes-editorial > main :is(.note-heading, .post-single > .post-header) {
+  padding: 3px 0 23px;
+  border: 0;
+  border-bottom: 1px solid #8b9884;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-notebook-layout].acl26-page :is(.acl26-hero, .acl26-callout, .acl26-story, .acl26-further, .acl26-thesis),
+body[data-notebook-layout].notes-standalone :is(.explorer, .neuron-lab, .neuron-controls select, .paper-figure, .segmented, .segmented button[aria-pressed="true"]) {
+  background: transparent;
+  box-shadow: none;
+}
+body[data-notebook-layout].notes-standalone .segmented button[aria-pressed="true"] {
+  outline: 1px solid var(--nb-accent);
+  color: var(--nb-accent);
+}
