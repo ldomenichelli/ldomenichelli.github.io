@@ -45,8 +45,11 @@
       { path: '/posts/', active: 'notes', intro: true },
       { path: '/projects/', active: 'projects', intro: true },
       { path: '/random/', active: 'hobbies', intro: true },
-      { path: '/games/', active: 'projects', intro: true },
-      { path: '/posts/acl-san-diego-2026/', active: 'notes', check: 'acl' },
+      { path: '/games/', active: 'projects', standalone: true },
+      { path: '/projects/intrinsic-dimensionality/', active: 'projects', standalone: true },
+      { path: '/posts/what-pca-cant-see/', active: 'notes', check: 'pca', standalone: true },
+      { path: '/posts/analytical-connectionism-summer-school-2026/', active: 'notes', check: 'editorial' },
+      { path: '/posts/acl-san-diego-2026/', active: 'notes', check: 'editorial' },
       { path: '/posts/embeddings-space/', active: 'notes' },
       { path: '/chamber-of-music/', active: 'hobbies', check: 'chamber' },
       { path: '/random/tea/', active: 'hobbies', check: 'tea' },
@@ -112,12 +115,12 @@
       return new URL(link.href, window.location.origin).pathname;
     }
 
-    function checkAssets(doc, route) {
+    function checkAssets(doc, route, standalone) {
       const theme = doc.querySelector('link[href="/assets/css/site-theme.css"]');
       const shell = doc.querySelector('link[href="/assets/css/site-shell.css"]');
       const script = doc.querySelector('script[src="/assets/js/site-shell.js"]');
 
-      assert(Boolean(theme && theme.sheet), `${route} loads the site theme stylesheet`);
+      if (!standalone) assert(Boolean(theme && theme.sheet), `${route} loads the site theme stylesheet`);
       assert(Boolean(shell && shell.sheet), `${route} loads the shared shell stylesheet`);
       assert(Boolean(script), `${route} loads the shared shell script`);
     }
@@ -228,14 +231,28 @@
       assert(luminance(roomStyle.backgroundColor) < 0.1, 'Chamber of Music keeps its intentional dark inner room');
     }
 
-    function checkAcl(doc, win) {
-      const article = doc.querySelector('.post-single');
-      const style = win.getComputedStyle(article);
+    function checkEditorial(doc, win, route) {
+      const title = doc.querySelector('main h1');
+      const header = doc.querySelector('body > .header');
+      const logo = header.querySelector('.logo a');
+      const menuLink = header.querySelector('#site-menu a');
+      const footer = doc.querySelector('body > .footer');
+      const headerStyle = win.getComputedStyle(header);
+      const logoStyle = win.getComputedStyle(logo);
+      assert(isVisible(title, win) && /\bserif$/.test(win.getComputedStyle(title).fontFamily), `${route} keeps a serif reading title`);
+      assert(headerStyle.backgroundColor === 'rgba(223, 230, 216, 0.96)', `${route} uses the shared sage masthead`);
+      assert(logoStyle.borderTopWidth === '2px' && logoStyle.fontFamily === headerStyle.fontFamily, `${route} uses the shared boxed monospace logo`);
+      assert(win.getComputedStyle(menuLink).textTransform === 'lowercase' && win.getComputedStyle(menuLink, '::before').content === '"*"', `${route} uses the shared lowercase starred menu`);
+      assert(win.getComputedStyle(footer).backgroundColor === 'rgb(223, 230, 216)', `${route} uses the shared sage footer`);
+      assert(doc.querySelector('meta[name="theme-color"]').content === '#dfe6d8', `${route} uses the shared browser theme colour`);
+    }
 
-      assert(doc.body.classList.contains('acl26-page') && isVisible(article, win), 'ACL page keeps its mint editorial scope');
-      assert(Number.parseFloat(style.borderTopLeftRadius) <= 2.1, 'ACL article adopts the squared site geometry');
-      assert(Number.parseFloat(style.borderTopWidth) >= 2 && style.borderTopStyle !== 'none', 'ACL article uses the shared strong paper border');
-      assert(style.boxShadow !== 'none', 'ACL article uses the shared offset paper shadow');
+    function checkPca(doc, win, route) {
+      checkEditorial(doc, win, route);
+      const readingNav = doc.querySelector('nav[aria-label="Reading shortcuts"]');
+      const skip = doc.querySelector('a.skip-link[href="#reading-map"]');
+      assert(Boolean(readingNav?.querySelector('a[href="/posts/"]') && readingNav?.querySelector('a[href="#top"]')), 'PCA note keeps its reading shortcuts');
+      assert(Boolean(skip && doc.getElementById('reading-map')), 'PCA note keeps its skip-to-content target');
     }
 
     function checkQuantum(doc) {
@@ -260,13 +277,14 @@
       const win = frame.contentWindow;
 
       assert(Boolean(doc && doc.body), `${config.path} returns an HTML document`);
-      checkAssets(doc, config.path);
+      checkAssets(doc, config.path, config.standalone);
       checkNavigation(doc, win, config.path, config.active);
       checkFooter(doc, win, config.path);
 
       if (config.intro) checkSectionIntro(doc, win, config.path);
       if (config.check === 'chamber') checkChamber(doc, win);
-      if (config.check === 'acl') checkAcl(doc, win);
+      if (config.check === 'editorial') checkEditorial(doc, win, config.path);
+      if (config.check === 'pca') checkPca(doc, win, config.path);
       if (config.check === 'quantum') checkQuantum(doc);
       if (config.check === 'tea') checkTea(doc);
 

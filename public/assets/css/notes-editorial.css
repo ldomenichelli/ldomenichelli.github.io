@@ -48,15 +48,6 @@ body.notes-editorial.note-page {
   --border: var(--note-border);
   --code-bg: var(--note-surface-muted);
   --hljs-bg: var(--note-surface-muted);
-  --shell-canvas: #fff;
-  --shell-paper: #fff;
-  --shell-paper-deep: #f6f6f4;
-  --shell-ink: #171717;
-  --shell-muted: #656565;
-  --shell-rule: #222;
-  --shell-rule-soft: #dededb;
-  --shell-accent: #b82020;
-  --shell-shadow: none;
   color: var(--note-text);
   font-family: var(--editorial-mono);
   font-size: 15px;
@@ -67,29 +58,6 @@ html body.notes-editorial { background: #fff !important; background-image: none 
 html body.notes-editorial::before { background: none !important; }
 body.notes-editorial ::selection { background: #f4dada; color: #171717; }
 body.notes-editorial :focus-visible { outline: 2px solid #b82020; outline-offset: 4px; }
-
-/* A small masthead and a single rule replace the boxed site chrome. */
-body.notes-editorial > .header {
-  background: #fffffff5 !important;
-  border-bottom: 1px solid #222 !important;
-  backdrop-filter: none;
-}
-body.notes-editorial > .header .nav { max-width: 1184px; }
-body.notes-editorial > .header .logo a {
-  background: transparent !important;
-  border: 0 !important;
-  padding: 0.6rem 0;
-  font: 700 22px/1.1 var(--editorial-serif);
-  text-transform: none;
-}
-body.notes-editorial > .header :is(.menu, #menu) a {
-  font: 11px/1.5 var(--editorial-mono);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-body.notes-editorial > .header :is(.menu, #menu) a::before { content: none; }
-body.notes-editorial > .header :is(.menu, #menu) .active { color: #b82020 !important; }
-body.notes-editorial > .footer { border-top-width: 1px !important; }
 
 /* Plain articles and notebook containers. Width stays generous for figures. */
 body.notes-editorial .main {
@@ -287,8 +255,6 @@ body.notes-editorial.notes-standalone {
   --coral: #b82020; --serif: var(--editorial-serif); --sans: var(--editorial-mono); --mono: var(--editorial-mono);
 }
 body.notes-editorial.notes-standalone :is(h1, h2, h3) { font-family: var(--editorial-serif); font-weight: 700; letter-spacing: -0.03em; }
-body.notes-editorial.notes-standalone .site-nav { background: #fffffff5; border-bottom: 1px solid #222; }
-body.notes-editorial.notes-standalone .guide-brand { font-family: var(--editorial-serif); font-size: 20px; }
 body.notes-editorial.notes-standalone :is(.explorer, .concept-panel) { border-radius: 0; box-shadow: none; }
 
 @media (max-width: 899px) {
@@ -297,7 +263,6 @@ body.notes-editorial.notes-standalone :is(.explorer, .concept-panel) { border-ra
   body.notes-editorial.note-page.tda-notes-page .tda-toc-card { border-right: 0 !important; padding: 0; }
 }
 @media (max-width: 540px) {
-  body.notes-editorial > .header .logo a { font-size: 20px; }
   body.notes-editorial :is(.post-content, .post-content p, .post-content li, .post-content dd, .post-content dt),
   body.notes-editorial.note-page.tda-notes-page :is(.post-content, .post-content p, .post-content li, .post-content dd, .post-content dt) { font-size: 14px; }
   body.notes-editorial .post-content h2 { font-size: 1.75rem; }
