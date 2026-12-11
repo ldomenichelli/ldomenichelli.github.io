@@ -11,7 +11,7 @@
   <link rel="icon" href="/favicon-dithered.ico">
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css">
   <link rel="stylesheet" href="/assets/css/autoencoders-notes.css">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#dfe6d8">
   <meta property="og:title" content="What PCA can't see — reading notes">
   <meta property="og:description" content="Notes on Mendes et al. (2026): whitening, nonlinear autoencoders, and the mismatch between reconstruction loss and recovery of a hidden direction.">
   <meta property="og:type" content="article">
@@ -19,13 +19,24 @@
   <meta property="og:image" content="https://ldomenichelli.github.io/logo-dithered.png">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What PCA can't see — reading notes","description":"Notes on Mendes et al. (2026): whitening, nonlinear autoencoders, and the mismatch between reconstruction loss and recovery of a hidden direction.","datePublished":"2026-11-12","dateModified":"2026-11-14","inLanguage":"en","author":{"@type":"Person","name":"Lucia Domenichelli","url":"https://ldomenichelli.github.io/about/"},"mainEntityOfPage":"https://ldomenichelli.github.io/posts/what-pca-cant-see/","citation":"https://arxiv.org/abs/2602.10680"}</script>
+<link rel="stylesheet" href="/assets/css/site-shell.css">
 <link rel="stylesheet" href="/assets/css/notes-editorial.css">
 </head>
 <body class="notes-editorial notes-standalone">
   <a class="skip-link" href="#reading-map">Skip to the notes</a>
-  <header class="site-nav">
-    <a class="guide-brand" href="/">lucia’s room</a>
-    <a class="back-link" href="/posts/">← notes</a>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <div class="logo"><a href="/" accesskey="h" title="lucia's room (Alt + H)">lucia's room</a></div>
+      <button id="menu-trigger" type="button" aria-controls="site-menu" aria-label="Toggle menu" aria-expanded="false">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <ul class="menu" id="site-menu">
+        <li><a href="/about/"><span>about</span></a></li>
+        <li><a href="/posts/" aria-current="page"><span class="active">notes</span></a></li>
+        <li><a href="/projects/"><span>projects</span></a></li>
+        <li><a href="/random/"><span>hobbies</span></a></li>
+      </ul>
+    </nav>
   </header>
   <main id="top">
     <header class="note-heading wrap">
@@ -167,8 +178,10 @@
 
     <section class="paper-section" id="paper"><div class="wrap paper-grid"><div><h2>Paper and code</h2><p>These notes refer to <a href="https://arxiv.org/html/2602.10680v2">arXiv v2, August 10, 2026</a>. The interactive sketches illustrate the model; Figures 1 and 2 are reproduced from the paper.</p><p class="license-note">Figures © the paper’s authors, reused under CC BY 4.0. Table 1 is reformatted and paraphrased with caveats retained. The remaining explanations and interactive diagrams are original to this note.</p></div><div class="paper-reference"><span class="paper-tag">MENDES ET AL. · ICML 2026</span><h3>A solvable high-dimensional model where nonlinear autoencoders learn structure invisible to PCA while test loss misaligns with generalization</h3><p>Vicente Conde Mendes, Lorenzo Bardone, Cédric Koller, Jorge Medina Moreira, Vittorio Erba, Emanuele Troiani &amp; Lenka Zdeborová.</p><div class="reference-links"><a href="https://arxiv.org/html/2602.10680v2">Full paper ↗</a><a href="https://arxiv.org/pdf/2602.10680">PDF ↗</a><a href="https://proceedings.mlr.press/v306/mendes26a.html">Proceedings ↗</a><a href="https://github.com/SPOC-group/advantage_nonlinearity">Authors’ code ↗</a></div></div></div></section>
   </main>
-  <footer class="wrap page-footer"><a href="/posts/">← Back to Lucia’s notes</a><span>November 2026</span><a href="#top">Back to top ↑</a></footer>
+  <nav class="wrap page-footer" aria-label="Reading shortcuts"><a href="/posts/">← Back to Lucia’s notes</a><span>November 2026</span><a href="#top">Back to top ↑</a></nav>
+  <footer class="footer"><span>© 2025–2026 <a href="/">lucia's room</a></span><span aria-hidden="true">•</span><a href="/privacy/">privacy</a></footer>
   <script src="/assets/vendor/katex-0.19.1/katex.min.js" defer></script>
   <script src="/assets/js/autoencoders-notes.js" defer></script>
+  <script src="/assets/js/site-shell.js" defer></script>
 </body>
 </html>

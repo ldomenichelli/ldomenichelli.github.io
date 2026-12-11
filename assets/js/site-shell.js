@@ -113,7 +113,7 @@
       });
 
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
+        if (mobileQuery.matches && event.key === 'Escape' && !menu.classList.contains('hidden')) {
           menu.classList.add('hidden');
           trigger.focus();
         }
@@ -174,8 +174,7 @@
     footer.removeAttribute('style');
   }
 
-  var themeColour = body.classList.contains('notes-editorial') ? '#ffffff' :
-    (body.classList.contains('acl26-page') ? '#d9efe3' : '#dfe6d8');
+  var themeColour = '#dfe6d8';
   document.querySelectorAll('meta[name="theme-color"], meta[name="msapplication-TileColor"]').forEach(function (meta) {
     meta.setAttribute('content', themeColour);
   });

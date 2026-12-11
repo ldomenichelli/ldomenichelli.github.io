@@ -15,10 +15,7 @@ body.id-page { margin: 0; background: var(--id-paper); color: var(--id-ink); fon
 .id-page a:hover { color: #204b38; }
 .id-page :focus-visible { outline: 3px solid var(--id-accent); outline-offset: 4px; }
 .id-page ::selection { background: #dae7d0; color: var(--id-ink); }
-.id-page > .header, .id-page > .footer { font-family: "Courier New", monospace; }
-.id-page > .header .menu { margin-left: auto; }
 .id-page > .header { margin: 0; }
-.id-page > .footer { max-width: 1180px; margin: 30px auto 0; border-color: var(--id-rule) !important; }
 .id-page .id-skip { position: fixed; top: -100px; left: 16px; padding: 10px 18px; z-index: 200; color: white; background: var(--id-accent); border-radius: 8px; }
 .id-page .id-skip:focus { top: 16px; }
 body.id-page > .main { max-width: 1228px; width: 100%; padding: 34px 32px 50px; margin: 0 auto; }

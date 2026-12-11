@@ -17,6 +17,7 @@
   --shell-shadow: 6px 6px 0 rgba(79, 36, 31, 0.18);
   --shell-gutter: clamp(16px, 3.5vw, 48px);
   --shell-width: 1184px;
+  --shell-font: Consolas, "Courier New", "Liberation Mono", monospace;
 }
 
 html {
@@ -30,6 +31,7 @@ body > .header {
   box-shadow: none !important;
   box-sizing: border-box;
   color: var(--shell-ink);
+  font: 14px/1.5 var(--shell-font);
   min-height: 72px;
   position: sticky;
   top: 0;
@@ -49,6 +51,18 @@ body > .header .nav {
   min-height: 72px;
   padding: 0 var(--shell-gutter);
   width: 100%;
+}
+
+body > .header :is(.nav, .logo a, .menu a, #menu a, #menu-trigger),
+body > .footer,
+body > .footer a {
+  font-family: var(--shell-font) !important;
+}
+
+body > .header :focus-visible,
+body > .footer :focus-visible {
+  outline: 2px solid var(--shell-accent) !important;
+  outline-offset: 3px !important;
 }
 
 body > .header .logo {
@@ -145,7 +159,10 @@ body > .header #menu-trigger {
   border-radius: 0 !important;
   box-shadow: none !important;
   color: var(--shell-ink) !important;
+  align-items: center;
+  cursor: pointer;
   margin-left: auto;
+  padding: 0.45rem;
 }
 
 body > .header #menu-trigger:hover {
@@ -177,7 +194,7 @@ body > .footer {
   color: var(--shell-muted) !important;
   display: flex;
   flex-wrap: wrap;
-  font-size: 0.7rem;
+  font: 0.7rem/1.5 var(--shell-font);
   gap: 0.35rem 0.65rem;
   justify-content: center;
   margin: clamp(3rem, 8vw, 6rem) auto 0 !important;

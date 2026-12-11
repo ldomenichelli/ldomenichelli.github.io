@@ -53,9 +53,6 @@ body.game-room {
 .game-room a:hover { color: var(--site-accent-strong); }
 .game-room .muted { color: var(--site-text-muted); }
 .game-room > .header { margin: 0; }
-.game-room > .header, .game-room > .footer { font-family: "Courier New", monospace; }
-.game-room > .header .menu { margin-left: auto; }
-.game-room > .footer { margin: 38px auto 0; max-width: 1140px; border-color: var(--site-border) !important; }
 .game-room .room-skip {
   position: fixed; left: 16px; top: -100px; z-index: 200;
   background: var(--site-accent); color: white; padding: 12px 20px; border-radius: 8px;
