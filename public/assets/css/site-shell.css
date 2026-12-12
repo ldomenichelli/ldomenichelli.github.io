@@ -383,3 +383,92 @@ body.acl26-page .post-single {
     display: none !important;
   }
 }
+
+/* Shared notebook proportions. Keep bespoke readers, shelves, and interactive
+   surfaces outside this frame; wide diagrams keep their existing space. */
+@media screen {
+  :root {
+    --notebook-frame: 920px;
+    --notebook-inset: clamp(16px, 2.2vw, 24px);
+    --notebook-title: clamp(30px, 3.8vw, 42px);
+    --notebook-article-title: clamp(33px, 4.3vw, 48px);
+  }
+
+  html body.section-landing > .main,
+  html body.game-room > .games-landing,
+  html body > .main:has(> .about-redesign),
+  html body.notes-editorial:not(.tda-notes-page, .ws-reader-page, .ac-reader-page) > .main {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: var(--notebook-frame) !important;
+    margin-inline: auto !important;
+    padding-inline: var(--notebook-inset) !important;
+  }
+
+  body.section-landing .section-intro h1,
+  body.section-landing .section-intro h2,
+  body .about-redesign > .post-header > h1,
+  body.game-room .games-landing .room-intro h1 {
+    font-size: var(--notebook-title) !important;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    text-transform: none;
+    text-wrap: balance;
+  }
+  body.game-room .games-landing .room-intro h1 em { font-weight: inherit; }
+
+  html body.notes-editorial:has(> .header)
+    :is(.post-header > .post-title, .note-heading h1, .tda-hero .tda-display) {
+    font-size: var(--notebook-article-title) !important;
+    line-height: 1.12 !important;
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    text-wrap: pretty;
+  }
+
+  body.notes-editorial:has(> .header) :is(.post-header, .tda-hero) {
+    border-bottom: 1px solid #8b9884 !important;
+  }
+  body.notes-editorial.tda-notes-page:has(> .header) .post-header {
+    border-bottom: 0 !important;
+  }
+  /* These articles hide the duplicate post header and use their own hero. */
+  body.notes-standalone .note-heading .standfirst {
+    max-width: 68ch;
+  }
+
+  body.game-room:has(> .games-landing) > .header .nav {
+    max-width: var(--notebook-frame);
+    padding-inline: var(--notebook-inset);
+  }
+  body.game-room:has(> .games-landing) > .header .menu a {
+    font-weight: 700;
+  }
+  body.game-room:has(> .games-landing) > .header .menu :is(.active, [aria-current="page"] span, #site-menu-current) {
+    border: 0 !important;
+  }
+  @media (min-width: 901px) {
+    body.game-room:has(> .games-landing) > .header .nav {
+      justify-content: flex-start;
+      max-width: calc(var(--notebook-frame) + 2 * var(--notebook-inset));
+    }
+    body.game-room:has(> .games-landing) > .header .menu {
+      margin-inline: 0;
+    }
+  }
+
+  body.game-room .games-landing .room-game {
+    background: var(--shell-paper);
+    border: 1px solid var(--shell-rule);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body.game-room .games-landing .room-game:hover {
+    box-shadow: 4px 4px 0 rgba(79, 36, 31, 0.13);
+  }
+  body.game-room .games-landing .room-game-badge,
+  body.game-room .games-landing .room-card-badge {
+    border-radius: 0;
+  }
+}
