@@ -2,7 +2,7 @@
 
 /* Notes share an editorial palette; diagram colours remain topic-specific.
    Load last, and opt in with notes-editorial so the rest of the site is unchanged. */
-html:has(body.notes-editorial) { background: #fff; color-scheme: light; }
+html:has(body.notes-editorial) { color-scheme: light; }
 html:has(body.notes-editorial), body.notes-editorial { scrollbar-color: #b5b5b0 #fff; }
 html:has(body.notes-editorial) ::-webkit-scrollbar-track { background: #fff; }
 html:has(body.notes-editorial) ::-webkit-scrollbar-thumb { background: #b5b5b0; }
@@ -54,7 +54,9 @@ body.notes-editorial.note-page {
   line-height: 1.75;
 }
 
-html body.notes-editorial { background: #fff !important; background-image: none !important; }
+@media print {
+  html body.notes-editorial { background: #fff !important; background-image: none !important; }
+}
 html body.notes-editorial::before { background: none !important; }
 body.notes-editorial ::selection { background: #f4dada; color: #171717; }
 body.notes-editorial :focus-visible { outline: 2px solid #b82020; outline-offset: 4px; }
@@ -267,4 +269,67 @@ body.notes-editorial.notes-standalone :is(.explorer, .concept-panel) { border-ra
   body.notes-editorial.note-page.tda-notes-page :is(.post-content, .post-content p, .post-content li, .post-content dd, .post-content dt) { font-size: 14px; }
   body.notes-editorial .post-content h2 { font-size: 1.75rem; }
   body.notes-editorial.note-page.tda-notes-page .tda-display { font-size: 2.65rem !important; }
+}
+
+/* Note interiors use the same sage graph paper as the site, without a second
+   sheet on top. Restrict changes to screen and leave original scans/plots alone. */
+@media screen {
+  html:has(body.notes-editorial) {
+    scrollbar-color: #8b9884 #dfe6d8;
+  }
+  html:has(body.notes-editorial) ::-webkit-scrollbar-track { background: #dfe6d8; }
+  html:has(body.notes-editorial) ::-webkit-scrollbar-thumb { background: #8b9884; }
+
+  body.notes-editorial,
+  body.notes-editorial.note-page {
+    --note-page: #dfe6d8;
+    --note-surface: transparent;
+    --note-surface-muted: transparent;
+    --note-border: #8b9884;
+    --site-surface-alt: transparent;
+  }
+
+  body.notes-editorial :is(.post-header, .toc, .paginav, .share-buttons, .post-tags a, .post-content blockquote, .post-content table:not(.highlighttable) thead) {
+    background: transparent;
+    border-color: var(--note-border);
+    box-shadow: none;
+  }
+  body.notes-editorial .post-content blockquote { border-left-color: var(--note-accent); }
+  body.notes-editorial .post-header { border-bottom-width: 1px; }
+  body.notes-editorial.note-page.tda-notes-page .tda-hero { border-bottom: 1px solid var(--note-border) !important; }
+  body.notes-editorial.note-page.tda-notes-page .tda-progress {
+    background: #dfe6d8f5 !important;
+    border-bottom-color: var(--note-border) !important;
+  }
+  body.notes-editorial.ts-notes-page .ts-chart-panel {
+    background: transparent !important;
+    border-color: var(--note-border);
+  }
+  body.notes-editorial.note-page.tda-notes-page :is(.tda-slider, .tda-jump-select, .tda-widget-button) {
+    border-color: var(--note-border);
+  }
+
+  body.notes-editorial.ac-school-page {
+    --ac-paper-glass: transparent;
+    --ac-rule: #8b9884;
+  }
+  body.notes-editorial.ac-school-page .post-content :is(.ac-overview, .ac-notebook-card, .ac-preview-link),
+  body.notes-editorial :is(.winter-note-reader, .winter-note-reader-sheet, .acl26-section) {
+    background: transparent;
+    border-color: var(--note-border);
+    box-shadow: none;
+  }
+
+  body.notes-editorial :is(.ws-reader-bar, .ac-reader-bar) {
+    background: #dfe6d8f5;
+    border-bottom: 1px solid var(--note-border);
+  }
+  body.notes-editorial :is(.ws-reader-summary, .ac-reader-summary) {
+    background: transparent;
+    border-top: 1px solid var(--note-border);
+    border-bottom-color: var(--note-border);
+  }
+  body.notes-editorial :is(.ws-reader-summary, .ac-reader-summary) li {
+    border-left-color: var(--note-border);
+  }
 }
