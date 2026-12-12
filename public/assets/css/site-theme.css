@@ -872,12 +872,6 @@ a:hover,
   text-decoration: none;
 }
 
-.menu a::before,
-#menu a::before {
-  content: "* ";
-  color: var(--site-accent);
-}
-
 .menu a:hover,
 #menu a:hover,
 .menu .active,

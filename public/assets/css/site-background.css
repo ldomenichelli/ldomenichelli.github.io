@@ -1,3 +1,35 @@
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../fonts/ia-writer-quattro/iAWriterQuattroS-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../fonts/ia-writer-quattro/iAWriterQuattroS-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../fonts/ia-writer-quattro/iAWriterQuattroS-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "iA Writer Quattro";
+  src: url("../fonts/ia-writer-quattro/iAWriterQuattroS-BoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* Shared screen canvas, independent of each page's paper and diagram palette. */
 @media screen {
   html:root {
@@ -19,5 +51,28 @@
   html:root body::before,
   html:root body[class]::before {
     background: none !important;
+  }
+}
+
+
+/* Shared on-screen voice for site text and controls. Code, math, and artwork
+   keep their specialist fonts. First-layer importance also beats legacy
+   page-local font rules without affecting sizing, spacing, or layout rules. */
+@layer site-typography {
+  @media screen {
+    :root {
+      --lucia-reading-font: "iA Writer Quattro", Charter, Georgia, serif;
+    }
+    body,
+    body :where(*):not(:where(
+      code, pre, kbd, samp, code *, pre *, kbd *, samp *,
+      .highlight, .highlight *, .highlighttable, .highlighttable *,
+      .katex, .katex *, mjx-container, mjx-container *, math, math *,
+      .equation, .equation *, .aside-equation, .aside-equation *,
+      svg, svg *, canvas,
+      [role="img"], [role="img"] *
+    )) {
+      font-family: var(--lucia-reading-font) !important;
+    }
   }
 }
