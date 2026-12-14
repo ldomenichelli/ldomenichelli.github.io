@@ -242,7 +242,9 @@
       assert(isVisible(title, win) && /\bserif$/.test(win.getComputedStyle(title).fontFamily), `${route} keeps a serif reading title`);
       assert(headerStyle.backgroundColor === 'rgba(223, 230, 216, 0.96)', `${route} uses the shared sage masthead`);
       assert(logoStyle.borderTopWidth === '2px' && logoStyle.fontFamily === headerStyle.fontFamily, `${route} uses the shared boxed monospace logo`);
-      assert(win.getComputedStyle(menuLink).textTransform === 'lowercase' && win.getComputedStyle(menuLink, '::before').content === '"*"', `${route} uses the shared lowercase starred menu`);
+      assert(win.getComputedStyle(menuLink).textTransform === 'lowercase', `${route} uses the shared lowercase menu`);
+      const activeLabel = header.querySelector('#site-menu a[aria-current="page"] span');
+      assert(Boolean(activeLabel) && win.getComputedStyle(activeLabel).textDecorationLine.includes('underline'), `${route} underlines the active navigation section`);
       assert(win.getComputedStyle(footer).backgroundColor === 'rgb(223, 230, 216)', `${route} uses the shared sage footer`);
       assert(doc.querySelector('meta[name="theme-color"]').content === '#dfe6d8', `${route} uses the shared browser theme colour`);
     }

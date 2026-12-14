@@ -102,7 +102,9 @@ test("hubness counts identify a central point in a star configuration", () => {
   const counts = kOccurrenceCounts(vectors, 1);
 
   assert.equal(counts[0], 4);
-  assert.ok(counts.slice(1).every((count) => count === 0));
+  // Every point selects one neighbour, including the centre's tied choice.
+  assert.equal(counts.reduce((sum, count) => sum + count, 0), vectors.length);
+  assert.deepEqual(counts.slice(1).sort((a, b) => a - b), [0, 0, 0, 1]);
 });
 
 test("Euclidean distance agrees with the norm of a difference vector", () => {

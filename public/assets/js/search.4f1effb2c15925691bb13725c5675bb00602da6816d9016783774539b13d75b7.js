@@ -16,4 +16,90 @@ var e,t;e=this,t=function(){"use strict";function e(e,t){var n=Object.keys(e);if
 */
 
 ;
-(()=>{var i,r,c,e={distance:1e3,iscasesensitive:!1,keys:["title","permalink","summary","content"],location:0,minmatchcharlength:0,shouldsort:!0,threshold:.4},n=document.getElementById("searchResults"),t=document.getElementById("searchInput"),a=null,s=!1;window.onload=function(){let t=new XMLHttpRequest;t.onreadystatechange=function(){if(t.readyState===4)if(t.status===200){{let n=JSON.parse(t.responseText);if(n){let t={distance:100,threshold:.4,ignoreLocation:!0,keys:["title","permalink","summary","content"]};e&&(t={isCaseSensitive:e.iscasesensitive??!1,includeScore:e.includescore??!1,includeMatches:e.includematches??!1,minMatchCharLength:e.minmatchcharlength??1,shouldSort:e.shouldsort??!0,findAllMatches:e.findallmatches??!1,keys:e.keys??["title","permalink","summary","content"],location:e.location??0,threshold:e.threshold??.4,distance:e.distance??100,ignoreLocation:e.ignorelocation??!0}),i=new Fuse(n,t)}}}else console.log(t.responseText)},t.open("GET","../index.json"),t.send()};function o(e){document.querySelectorAll(".focus").forEach(function(e){e.classList.remove("focus")}),e?(e.focus(),document.activeElement=a=e,e.parentElement.classList.add("focus")):document.activeElement.parentElement.classList.add("focus")}function l(){s=!1,n.innerHTML=t.value="",t.focus()}t.onkeyup=function(){if(i){const e=i.search(this.value.trim());if(e.length!==0){let t="";for(let n in e)t+=`<li class="post-entry"><header class="entry-header">${e[n].item.title}&nbsp;\xBB</header><a href="${e[n].item.permalink}" aria-label="${e[n].item.title}"></a></li>`;n.innerHTML=t,s=!0,r=n.firstChild,c=n.lastChild}else s=!1,n.innerHTML=""}},t.addEventListener("search",function(){this.value||l()}),document.onkeydown=function(e){let d=e.key,i=document.activeElement,u=document.getElementById("searchbox").contains(i);if(i===t){let e=document.getElementsByClassName("focus");for(;e.length>0;)e[0].classList.remove("focus")}else a&&(i=a);if(d==="Escape")l();else if(!s||!u)return;else d==="ArrowDown"?(e.preventDefault(),i==t?o(n.firstChild.lastChild):i.parentElement!=c&&o(i.parentElement.nextSibling.lastChild)):d==="ArrowUp"?(e.preventDefault(),i.parentElement==r?o(t):i!=t&&o(i.parentElement.previousSibling.lastChild)):d==="ArrowRight"&&i.click()}})()
+(() => {
+  const input = document.getElementById("searchInput");
+  const results = document.getElementById("searchResults");
+  const searchbox = document.getElementById("searchbox");
+  if (!input || !results || !searchbox) return;
+
+  let index;
+
+  function clearFocus() {
+    results.querySelectorAll(".focus").forEach((item) => item.classList.remove("focus"));
+  }
+
+  function focusResult(link) {
+    clearFocus();
+    link.focus();
+    if (link !== input) link.parentElement.classList.add("focus");
+  }
+
+  function updateResults() {
+    results.replaceChildren();
+    if (!index || !input.value.trim()) return;
+
+    index.search(input.value.trim()).forEach(({ item }) => {
+      const entry = document.createElement("li");
+      entry.className = "post-entry";
+      const heading = document.createElement("header");
+      heading.className = "entry-header";
+      heading.textContent = `${item.title}\u00a0\u00bb`;
+      const link = document.createElement("a");
+      link.href = item.permalink;
+      link.setAttribute("aria-label", item.title);
+      entry.append(heading, link);
+      results.append(entry);
+    });
+  }
+
+  input.addEventListener("input", updateResults);
+  input.addEventListener("search", updateResults);
+  input.addEventListener("focus", clearFocus);
+
+  document.addEventListener("keydown", (event) => {
+    const active = document.activeElement;
+    if (!searchbox.contains(active)) return;
+    if (event.key === "Escape") {
+      input.value = "";
+      updateResults();
+      input.focus();
+      return;
+    }
+
+    const links = Array.from(results.querySelectorAll("a"));
+    if (!links.length) return;
+    const position = links.indexOf(active);
+    if (event.key === "ArrowDown" && (active === input || position >= 0)) {
+      event.preventDefault();
+      focusResult(links[Math.min(position + 1, links.length - 1)]);
+    } else if (event.key === "ArrowUp" && position >= 0) {
+      event.preventDefault();
+      focusResult(position === 0 ? input : links[position - 1]);
+    } else if (event.key === "ArrowRight" && position >= 0) {
+      active.click();
+    }
+  });
+
+  const request = new XMLHttpRequest();
+  request.onreadystatechange = () => {
+    if (request.readyState !== 4 || request.status !== 200) return;
+    try {
+      const pages = JSON.parse(request.responseText);
+      index = new Fuse(pages, {
+        isCaseSensitive: false,
+        minMatchCharLength: 0,
+        shouldSort: true,
+        keys: ["title", "permalink", "summary", "content"],
+        location: 0,
+        threshold: 0.4,
+        distance: 1000,
+        ignoreLocation: true
+      });
+      updateResults();
+    } catch (error) {
+      console.error("Unable to load the search index.", error);
+    }
+  };
+  request.open("GET", "../index.json");
+  request.send();
+})();

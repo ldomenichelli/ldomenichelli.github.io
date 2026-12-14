@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
-  <title>Matching Pursuit — algorithm notes | lucia's room</title>
+  <title>Matching Pursuit: algorithm notes | lucia's room</title>
   <meta name="description" content="Notes on Matching Pursuit: sparse approximation, greedy projections, residual energy, a worked example, and the difference from Orthogonal Matching Pursuit.">
   <meta name="author" content="Lucia Domenichelli">
   <link rel="canonical" href="https://ldomenichelli.github.io/posts/matching-pursuit/">
@@ -14,13 +14,13 @@
   <link rel="stylesheet" href="/assets/css/notes-editorial.css">
   <link rel="stylesheet" href="/assets/css/matching-pursuit-notes.css">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Matching Pursuit — algorithm notes">
+  <meta property="og:title" content="Matching Pursuit: algorithm notes">
   <meta property="og:description" content="Sparse approximation, greedy projections, residual energy, and a step-by-step comparison with Orthogonal Matching Pursuit.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ldomenichelli.github.io/posts/matching-pursuit/">
   <meta property="og:image" content="https://ldomenichelli.github.io/logo-dithered.png">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Matching Pursuit — algorithm notes","description":"Notes on Matching Pursuit: sparse approximation, greedy projections, residual energy, a worked example, and the difference from Orthogonal Matching Pursuit.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Person","name":"Lucia Domenichelli","url":"https://ldomenichelli.github.io/about/"},"mainEntityOfPage":"https://ldomenichelli.github.io/posts/matching-pursuit/","citation":["https://doi.org/10.1109/78.258082","https://doi.org/10.1109/ACSSC.1993.342465","https://doi.org/10.1109/TIT.2004.834793"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Matching Pursuit: algorithm notes","description":"Notes on Matching Pursuit: sparse approximation, greedy projections, residual energy, a worked example, and the difference from Orthogonal Matching Pursuit.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Person","name":"Lucia Domenichelli","url":"https://ldomenichelli.github.io/about/"},"mainEntityOfPage":"https://ldomenichelli.github.io/posts/matching-pursuit/","citation":["https://doi.org/10.1109/78.258082","https://doi.org/10.1109/ACSSC.1993.342465","https://doi.org/10.1109/TIT.2004.834793"]}</script>
 </head>
 <body class="notes-editorial notes-standalone pursuit-notes">
   <a class="skip-link" href="#reading-map">Skip to the notes</a>
@@ -74,7 +74,7 @@
         <p>A two-dimensional example makes the distinction visible. The dictionary below is a nonorthogonal basis: redundancy is not needed for an atom to be selected again.</p>
         <div class="equation"><span class="math math-display" data-tex="x=\begin{pmatrix}1\\1\end{pmatrix},\qquad d_1=\begin{pmatrix}1\\0\end{pmatrix},\qquad d_2=\begin{pmatrix}3/5\\4/5\end{pmatrix}.">x = (1, 1)ᵀ, d₁ = (1, 0)ᵀ, d₂ = (3/5, 4/5)ᵀ.</span></div>
         <p>Both atoms have norm one. The initial correlations are <span class="math" data-tex="1">1</span> and <span class="math" data-tex="7/5=1.4">7/5 = 1.4</span>, so the first selected atom is <span class="math" data-tex="d_2">d₂</span>. Subtracting <span class="math" data-tex="1.4d_2=(0.84,1.12)^{\mathsf T}">1.4d₂ = (0.84, 1.12)ᵀ</span> leaves <span class="math" data-tex="r^{(1)}=(0.16,-0.12)^{\mathsf T}">r⁽¹⁾ = (0.16, −0.12)ᵀ</span>.</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Matching Pursuit worked example"><table class="pursuit-table"><caption>Matching Pursuit: the first three updates</caption><thead><tr><th scope="col">Step</th><th scope="col">Atom</th><th scope="col">Correction aₖ</th><th scope="col">Residual r⁽ᵏ⁾</th><th scope="col">‖r⁽ᵏ⁾‖²</th></tr></thead><tbody><tr><th scope="row">0</th><td>—</td><td>—</td><td>(1, 1)</td><td>2</td></tr><tr><th scope="row">1</th><td>d₂</td><td>1.4</td><td>(0.16, −0.12)</td><td>0.04</td></tr><tr><th scope="row">2</th><td>d₁</td><td>0.16</td><td>(0, −0.12)</td><td>0.0144</td></tr><tr><th scope="row">3</th><td>d₂</td><td>−0.096</td><td>(0.0576, −0.0432)</td><td>0.005184</td></tr></tbody></table></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Matching Pursuit worked example"><table class="pursuit-table"><caption>Matching Pursuit: the first three updates</caption><thead><tr><th scope="col">Step</th><th scope="col">Atom</th><th scope="col">Correction aₖ</th><th scope="col">Residual r⁽ᵏ⁾</th><th scope="col">‖r⁽ᵏ⁾‖²</th></tr></thead><tbody><tr><th scope="row">0</th><td>None</td><td>n/a</td><td>(1, 1)</td><td>2</td></tr><tr><th scope="row">1</th><td>d₂</td><td>1.4</td><td>(0.16, −0.12)</td><td>0.04</td></tr><tr><th scope="row">2</th><td>d₁</td><td>0.16</td><td>(0, −0.12)</td><td>0.0144</td></tr><tr><th scope="row">3</th><td>d₂</td><td>−0.096</td><td>(0.0576, −0.0432)</td><td>0.005184</td></tr></tbody></table></div>
         <p>After the second step, <span class="math" data-tex="d_1^{\mathsf T}r^{(2)}=0">d₁ᵀr⁽²⁾ = 0</span>, but <span class="math" data-tex="d_2^{\mathsf T}r^{(2)}=-0.096">d₂ᵀr⁽²⁾ = −0.096</span>. Subtracting the contribution along <span class="math" data-tex="d_1">d₁</span> has reintroduced a component along <span class="math" data-tex="d_2">d₂</span>. The third update selects that atom again, reducing its accumulated coefficient from <span class="math" data-tex="1.4">1.4</span> to <span class="math" data-tex="1.304">1.304</span>.</p>
       </div>
       <div class="explorer pursuit-lab" aria-labelledby="lab-title">
@@ -154,9 +154,9 @@ alpha, residual = matching_pursuit(D, [1.0, 1.0], max_iter=2)
       <h2 id="references-title">References</h2>
       <p>The derivations, numerical example and interactive diagram above use finite real vectors. The original papers cover a broader setting.</p>
       <ol class="pursuit-references">
-        <li><strong>Stéphane G. Mallat and Zhifeng Zhang (1993).</strong> <a href="https://www.di.ens.fr/~mallat/papiers/MallatPursuit93.pdf">Matching Pursuits With Time-Frequency Dictionaries</a>. <em>IEEE Transactions on Signal Processing</em>, 41(12), 3397–3415. <a href="https://doi.org/10.1109/78.258082">DOI</a>. The original algorithm, residual-energy decomposition and convergence analysis.</li>
-        <li><strong>Y. C. Pati, R. Rezaiifar and P. S. Krishnaprasad (1993).</strong> <a href="https://user.eng.umd.edu/~krishna/images/pati_reza_psk.pdf">Orthogonal Matching Pursuit: Recursive Function Approximation with Applications to Wavelet Decomposition</a>. <em>27th Asilomar Conference on Signals, Systems and Computers</em>, 40–44. <a href="https://doi.org/10.1109/ACSSC.1993.342465">DOI</a>. The orthogonal extension and its recursive construction.</li>
-        <li><strong>Joel A. Tropp (2004).</strong> <a href="https://authors.library.caltech.edu/records/m0swv-ba672">Greed is Good: Algorithmic Results for Sparse Approximation</a>. <em>IEEE Transactions on Information Theory</em>, 50(10), 2231–2242. <a href="https://doi.org/10.1109/TIT.2004.834793">DOI</a>. Recovery guarantees and the role of dictionary coherence.</li>
+        <li><strong>Stéphane G. Mallat and Zhifeng Zhang (1993).</strong> <a href="https://www.di.ens.fr/~mallat/papiers/MallatPursuit93.pdf">Matching Pursuits With Time-Frequency Dictionaries</a>. <em>IEEE Transactions on Signal Processing</em>, 41(12), 3397-3415. <a href="https://doi.org/10.1109/78.258082">DOI</a>. The original algorithm, residual-energy decomposition and convergence analysis.</li>
+        <li><strong>Y. C. Pati, R. Rezaiifar and P. S. Krishnaprasad (1993).</strong> <a href="https://user.eng.umd.edu/~krishna/images/pati_reza_psk.pdf">Orthogonal Matching Pursuit: Recursive Function Approximation with Applications to Wavelet Decomposition</a>. <em>27th Asilomar Conference on Signals, Systems and Computers</em>, 40-44. <a href="https://doi.org/10.1109/ACSSC.1993.342465">DOI</a>. The orthogonal extension and its recursive construction.</li>
+        <li><strong>Joel A. Tropp (2004).</strong> <a href="https://authors.library.caltech.edu/records/m0swv-ba672">Greed is Good: Algorithmic Results for Sparse Approximation</a>. <em>IEEE Transactions on Information Theory</em>, 50(10), 2231-2242. <a href="https://doi.org/10.1109/TIT.2004.834793">DOI</a>. Recovery guarantees and the role of dictionary coherence.</li>
       </ol>
     </div></section>
   </main>

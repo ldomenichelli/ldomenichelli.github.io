@@ -52,7 +52,7 @@ test("sum pooling is permutation invariant", () => {
   assert.deepEqual(sumPool(vectors), sumPool(permuted));
 });
 
-test("convolutional response shifts with the translated motif", () => {
+test("valid convolution retains partial overlap at the translated motif's boundary", () => {
   const kernel = [
     [1, 0],
     [0, 1]
@@ -68,8 +68,9 @@ test("convolutional response shifts with the translated motif", () => {
     [2, 0],
     [0, 1]
   ]);
+  // The upper-left window still overlaps one diagonal cell after translation.
   assert.deepEqual(convolveValid(shiftedGrid, kernel), [
-    [0, 0],
+    [1, 0],
     [0, 2]
   ]);
 });

@@ -12,21 +12,21 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language><atom:link href="https://ldomenichelli.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Matching Pursuit — algorithm notes</title>
+      <title>Matching Pursuit: algorithm notes</title>
       <link>https://ldomenichelli.github.io/posts/matching-pursuit/</link>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0100</pubDate>
       <guid>https://ldomenichelli.github.io/posts/matching-pursuit/</guid>
       <description>Notes on Matching Pursuit: sparse approximation, greedy projections, residual energy, a worked example, and the difference from Orthogonal Matching Pursuit.</description>
     </item>
     <item>
-      <title>What PCA Can&#x27;t See — The Paper, Explained</title>
+      <title>What PCA Can&#x27;t See: The Paper, Explained</title>
       <link>https://ldomenichelli.github.io/posts/what-pca-cant-see/</link>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0100</pubDate>
       <guid>https://ldomenichelli.github.io/posts/what-pca-cant-see/</guid>
       <description>Notes on Mendes et al. (2026): whitening, nonlinear autoencoders, and the mismatch between reconstruction loss and recovery of a hidden direction.</description>
     </item>
     <item>
-      <title>From Global to Local: Intrinsic Dimensionality as a Lens on Language Model Representation — Officine ItaliaNLP</title>
+      <title>From Global to Local: Intrinsic Dimensionality as a Lens on Language Model Representation: Officine ItaliaNLP</title>
       <link>https://ldomenichelli.github.io/posts/from-global-to-local-officine-italianlp/</link>
       <pubDate>Tue, 20 Oct 2026 00:00:00 +0200</pubDate>
       <guid>https://ldomenichelli.github.io/posts/from-global-to-local-officine-italianlp/</guid>
@@ -46,14 +46,14 @@
       <content:encoded><![CDATA[
         <p>Handwritten lecture notes from the 2026 School on Analytical Connectionism in Gothenburg.</p>
         <ul>
-          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/smolensky/">Paul Smolensky — From Brain Signals to Language</a></li>
-          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/rowland/">Caroline Rowland — The Puzzle of Language Acquisition</a></li>
-          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/biehl/">Michael Biehl — Statistical Physics of Learning</a></li>
-          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/summerfield/">Chris Summerfield — Curriculum Learning in Natural and Artificial Intelligence</a></li>
-          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/misra/">Kanishka Misra — The Role of Input in Shaping Linguistic Generalizations</a></li>
-          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/cagnetta/">Francesco Cagnetta — From Correlations to Grammar</a></li>
-          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/loureiro/">Bruno Loureiro — What Makes Neural Nets Good Learners?</a></li>
-          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/smith/">Kenny Smith — How Learning and Use Shape Evolving Linguistic Systems</a></li>
+          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/smolensky/">Paul Smolensky: From Brain Signals to Language</a></li>
+          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/rowland/">Caroline Rowland: The Puzzle of Language Acquisition</a></li>
+          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/biehl/">Michael Biehl: Statistical Physics of Learning</a></li>
+          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/summerfield/">Chris Summerfield: Curriculum Learning in Natural and Artificial Intelligence</a></li>
+          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/misra/">Kanishka Misra: The Role of Input in Shaping Linguistic Generalizations</a></li>
+          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/cagnetta/">Francesco Cagnetta: From Correlations to Grammar</a></li>
+          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/loureiro/">Bruno Loureiro: What Makes Neural Nets Good Learners?</a></li>
+          <li><a href="https://ldomenichelli.github.io/posts/analytical-connectionism-summer-school-2026/read/smith/">Kenny Smith: How Learning and Use Shape Evolving Linguistic Systems</a></li>
         </ul>
       ]]></content:encoded>
     </item>
@@ -70,10 +70,9 @@
     <item>
       <title>❄️ HPLT × NLPL Winter School</title>
       <link>https://ldomenichelli.github.io/posts/hplt-nlpl-winter-school/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/posts/hplt-nlpl-winter-school/</guid>
-      <description>&lt;h1 id=&#34;-day1--monday-10feb2025&#34;&gt;🗓 Day 1 — Monday, 10 Feb 2025&lt;/h1&gt;
+      <description>&lt;h1 id=&#34;-day1--monday-10feb2025&#34;&gt;🗓 Day 1: Monday, 10 Feb 2025&lt;/h1&gt;
 &lt;h3 id=&#34;-what-is-commoncrawl&#34;&gt;🌍 What Is &lt;strong&gt;Common Crawl&lt;/strong&gt;?&lt;/h3&gt;
 &lt;p&gt;Common Crawl is a &lt;strong&gt;huge, free snapshot of the public web&lt;/strong&gt;.&lt;br&gt;
 A non‑profit updates it every month, storing:&lt;/p&gt;
@@ -84,9 +83,9 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
 &lt;/ul&gt;
 &lt;h4 id=&#34;why-it-matters&#34;&gt;Why It Matters&lt;/h4&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Track language change&lt;/strong&gt; – see how words, memes, and topics shift over time.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Map the web’s link network&lt;/strong&gt; – study which sites connect and why.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Train big ML models&lt;/strong&gt; – use real‑world data instead of tiny toy datasets.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Track language change&lt;/strong&gt;: see how words, memes, and topics shift over time.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Map the web’s link network&lt;/strong&gt;: study which sites connect and why.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Train big ML models&lt;/strong&gt;: use real‑world data instead of tiny toy datasets.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Because each release includes both the &lt;strong&gt;raw HTML&lt;/strong&gt; and a parsed text layer, you can analyze:&lt;/p&gt;</description>
     </item>
@@ -94,7 +93,6 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
     <item>
       <title>Abalone</title>
       <link>https://ldomenichelli.github.io/games/abalone/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/games/abalone/</guid>
       <description>Introduction to Abalone</description>
@@ -103,7 +101,6 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
     <item>
       <title>about this site and me</title>
       <link>https://ldomenichelli.github.io/about/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/about/</guid>
       <description>who am i?</description>
@@ -112,7 +109,6 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
     <item>
       <title>Achi</title>
       <link>https://ldomenichelli.github.io/games/achi/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/games/achi/</guid>
       <description>Introduction to Achi</description>
@@ -121,7 +117,6 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
     <item>
       <title>ACL Vienna 2025 🇦🇹</title>
       <link>https://ldomenichelli.github.io/posts/acl-vienna-2025/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/posts/acl-vienna-2025/</guid>
       <description>&lt;p&gt;Here are the notes from some talks I attented at ACL 2025 in Vienna!&lt;/p&gt;
@@ -129,7 +124,7 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
   &lt;summary&gt;  Eye-tracking &lt;/summary&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Why gaze?&lt;/strong&gt; Eye movements reflect &lt;em&gt;online&lt;/em&gt; processing (not just end products), letting us probe difficulty, attention, and strategies during reading. That’s gold for modeling and evaluation. (&lt;a href=&#34;https://pubmed.ncbi.nlm.nih.gov/9849112/?utm_source=chatgpt.com&#34; title=&#34;Eye movements in reading and information processing - PubMed&#34;&gt;PubMed&lt;/a&gt;)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Data is maturing:&lt;/strong&gt; Multilingual, multi‑lab efforts (e.g., &lt;strong&gt;MECO&lt;/strong&gt;, &lt;strong&gt;MultiplEYE&lt;/strong&gt;) + tooling (e.g., &lt;strong&gt;pymovements&lt;/strong&gt;) have made high‑quality datasets and pipelines more accessible. (&lt;a href=&#34;https://meco-read.com/?utm_source=chatgpt.com&#34; title=&#34;MECO Multilingual Eye-movement Corpus&#34;&gt;meco-read.com&lt;/a&gt;, &lt;a href=&#34;https://multipleye.eu/?utm_source=chatgpt.com&#34; title=&#34;MultiplEYE – Enabling multilingual eye-tracking data collection for ...&#34;&gt;multipleye.eu&lt;/a&gt;, &lt;a href=&#34;https://arxiv.org/abs/2304.09859?utm_source=chatgpt.com&#34; title=&#34;pymovements: A Python Package for Eye Movement Data Processing&#34;&gt;arXiv&lt;/a&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data is maturing:&lt;/strong&gt; Multilingual, multi‑lab efforts (e.g., &lt;strong&gt;MECO&lt;/strong&gt;, &lt;strong&gt;MultiplEYE&lt;/strong&gt;) + tooling (e.g., &lt;strong&gt;pymovements&lt;/strong&gt;) have made high‑quality datasets and pipelines more accessible. (&lt;a href=&#34;https://meco-read.com/?utm_source=chatgpt.com&#34; title=&#34;MECO Multilingual Eye-movement Corpus&#34;&gt;meco-read.com&lt;/a&gt;, &lt;a href=&#34;https://multipleye.eu/?utm_source=chatgpt.com&#34; title=&#34;MultiplEYE: Enabling multilingual eye-tracking data collection for ...&#34;&gt;multipleye.eu&lt;/a&gt;, &lt;a href=&#34;https://arxiv.org/abs/2304.09859?utm_source=chatgpt.com&#34; title=&#34;pymovements: A Python Package for Eye Movement Data Processing&#34;&gt;arXiv&lt;/a&gt;)&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Models &amp;amp; evals:&lt;/strong&gt; Gaze can &lt;strong&gt;improve&lt;/strong&gt; certain NLP tasks and also &lt;strong&gt;evaluate&lt;/strong&gt; systems with behavioral signals (e.g., readability, MT, summarization). But gains are often modest unless modeling is careful or data is task‑aligned. &lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Open debates:&lt;/strong&gt; How well LLM surprisal predicts human reading times varies with model size, layers, and populations; adding &lt;strong&gt;recency biases&lt;/strong&gt; can help fit human behavior. (&lt;a href=&#34;https://aclanthology.org/2023.tacl-1.20/?utm_source=chatgpt.com&#34; title=&#34;Why Does Surprisal From Larger Transformer-Based Language ...&#34;&gt;ACL Anthology&lt;/a&gt;, &lt;a href=&#34;https://www.dfki.de/fileadmin/user_upload/import/14976_frai-07-1391745.pdf?utm_source=chatgpt.com&#34; title=&#34;[PDF] A review of machine learning in scanpath analysis for passive gaze ...&#34;&gt;dfki.de&lt;/a&gt;, &lt;a href=&#34;https://aclanthology.org/2024.cmcl-1.3/?utm_source=chatgpt.com&#34; title=&#34;Locally Biased Transformers Better Align with Human Reading Times&#34;&gt;ACL Anthology&lt;/a&gt;, &lt;a href=&#34;https://aclanthology.org/2025.coling-main.517/?utm_source=chatgpt.com&#34; title=&#34;Linear Recency Bias During Training Improves Transformers&#39; Fit to ...&#34;&gt;ACL Anthology&lt;/a&gt;)&lt;/li&gt;
 &lt;/ul&gt;
@@ -141,7 +136,6 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
     <item>
       <title>Adugo</title>
       <link>https://ldomenichelli.github.io/games/adugo/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/games/adugo/</guid>
       <description>&lt;h1 id=&#34;adugo-the-game-of-the-jaguar-and-dogs&#34;&gt;Adugo: The Game of the Jaguar and Dogs&lt;/h1&gt;
@@ -168,16 +162,14 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
     <item>
       <title>Embeddings space 𖦹ׂ ₊˚⊹⋆</title>
       <link>https://ldomenichelli.github.io/posts/embeddings-space/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/posts/embeddings-space/</guid>
-      <description>&lt;p&gt;Understanding the &lt;strong&gt;curse of dimensionality&lt;/strong&gt; requires more than just examining the representational aspect of data. A key insight lies in the concept of &lt;strong&gt;intrinsic dimensionality (ID)&lt;/strong&gt;—the number of degrees of freedom within a data manifold or subspace. This ID is often independent of the dimensionality of the space in which the data is embedded. As a result, ID serves as a foundation for dimensionality reduction, which improves similarity measures and enhances the scalability of machine learning and data mining methods.&lt;/p&gt;</description>
+      <description>&lt;p&gt;Understanding the &lt;strong&gt;curse of dimensionality&lt;/strong&gt; requires more than just examining the representational aspect of data. A key insight lies in the concept of &lt;strong&gt;intrinsic dimensionality (ID)&lt;/strong&gt;, the number of degrees of freedom within a data manifold or subspace. This ID is often independent of the dimensionality of the space in which the data is embedded. As a result, ID serves as a foundation for dimensionality reduction, which improves similarity measures and enhances the scalability of machine learning and data mining methods.&lt;/p&gt;</description>
     </item>
 
     <item>
       <title>Geometric Deep Learning</title>
       <link>https://ldomenichelli.github.io/posts/geometric-deep-learning/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/posts/geometric-deep-learning/</guid>
       <description>Some notes on geometric deep learning</description>
@@ -186,7 +178,6 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
     <item>
       <title>Optimal Transport 🕷️ and Wasserstein distance</title>
       <link>https://ldomenichelli.github.io/posts/optimal-transport-and-wasserstein-distance/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/posts/optimal-transport-and-wasserstein-distance/</guid>
       <description>One original handwritten Optimal Transport and Wasserstein distance sheet in a continuous scrolling reader, with PDF download.</description>
@@ -195,7 +186,6 @@ A non‑profit updates it every month, storing:&lt;/p&gt;
     <item>
       <title>Pensieri del tè 🍵</title>
       <link>https://ldomenichelli.github.io/random/tea/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/random/tea/</guid>
       <description>&lt;p&gt;&lt;em&gt;L’uomo beve il Tè perché lo angoscia l’uomo.
@@ -223,7 +213,6 @@ Il Tè beve l’uomo, l’erba più amara.&lt;/em&gt;&lt;/p&gt;
     <item>
       <title>Statistical Learning and Large Data 📊</title>
       <link>https://ldomenichelli.github.io/posts/statistical-learning-and-large-data/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/posts/statistical-learning-and-large-data/</guid>
       <description>Original annotated Statistical Learning and Large Data course material in a continuous 172-page reader, with PDF download.</description>
@@ -232,7 +221,6 @@ Il Tè beve l’uomo, l’erba più amara.&lt;/em&gt;&lt;/p&gt;
     <item>
       <title>Time Series 📈</title>
       <link>https://ldomenichelli.github.io/posts/time-series/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/posts/time-series/</guid>
       <description>&lt;h1 id=&#34;predictive-models-for-time-series-analysis&#34;&gt;Predictive Models for Time Series Analysis&lt;/h1&gt;
@@ -249,7 +237,6 @@ where each observation ( x_i ) is recorded at a specific time ( t_i ), usually a
     <item>
       <title>Topological Data Analysis 🌐</title>
       <link>https://ldomenichelli.github.io/posts/topological-data-analysis/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
 
       <guid>https://ldomenichelli.github.io/posts/topological-data-analysis/</guid>
       <description>Original handwritten Topological Data Analysis lecture notes in a continuous scrolling reader, with PDF download.</description>

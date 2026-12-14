@@ -108,7 +108,7 @@ function square(value) {
 }
 
 function formatNumber(value, digits = 2) {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "n/a";
   return Number(value).toFixed(digits);
 }
 

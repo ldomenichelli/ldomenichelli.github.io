@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Embeddings on lucia&#39;s notes</title>
+    <link>https://ldomenichelli.github.io/tags/embeddings/</link>
+    <description>Recent content in Embeddings on lucia&#39;s notes</description>
+    <image>
+      <title>lucia&#39;s notes</title>
+      <url>https://ldomenichelli.github.io/logo-dithered.png</url>
+      <link>https://ldomenichelli.github.io/logo-dithered.png</link>
+    </image>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language><atom:link href="https://ldomenichelli.github.io/tags/embeddings/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Embeddings space 𖦹ׂ ₊˚⊹⋆</title>
+      <link>https://ldomenichelli.github.io/posts/embeddings-space/</link>
+      
+      <guid>https://ldomenichelli.github.io/posts/embeddings-space/</guid>
+      <description>A mathematical notebook on embedding spaces: maps, metrics, normalization, intrinsic dimensionality, anisotropy, contrastive learning, hubness, and practical diagnostics.</description>
+    </item>
+    
+  </channel>
+</rss>

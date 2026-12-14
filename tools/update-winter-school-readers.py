@@ -64,7 +64,7 @@ NOTES = (
         summary=(
             "Lecture material on what factuality means for language models, how "
             "hallucinations arise, and what retrieval, chain-of-thought prompting, and "
-            "evaluation can—and cannot—fix."
+            "evaluation can and cannot fix."
         ),
         topics=(
             "Factuality and hallucination types",
@@ -76,7 +76,7 @@ NOTES = (
     Note(
         slug="fineweb2",
         pdf_name="fine.pdf",
-        title="FineWeb 2 — Multilingual Web Data at Scale",
+        title="FineWeb 2: Multilingual Web Data at Scale",
         speaker="Guilherme Penedo",
         day="Day 2 · 11 February 2025",
         section_anchor="-fineweb2--multilingual-web-data-at-scale",
