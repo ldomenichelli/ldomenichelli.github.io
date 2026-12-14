@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>Matching Pursuit — algorithm notes | lucia's room</title>
+  <meta name="description" content="Notes on Matching Pursuit: sparse approximation, greedy projections, residual energy, a worked example, and the difference from Orthogonal Matching Pursuit.">
+  <meta name="author" content="Lucia Domenichelli">
+  <link rel="canonical" href="https://ldomenichelli.github.io/posts/matching-pursuit/">
+  <link rel="icon" href="/favicon-dithered.ico">
+  <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/autoencoders-notes.css">
+  <link rel="stylesheet" href="/assets/css/notes-editorial.css">
+  <link rel="stylesheet" href="/assets/css/matching-pursuit-notes.css">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Matching Pursuit — algorithm notes">
+  <meta property="og:description" content="Sparse approximation, greedy projections, residual energy, and a step-by-step comparison with Orthogonal Matching Pursuit.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ldomenichelli.github.io/posts/matching-pursuit/">
+  <meta property="og:image" content="https://ldomenichelli.github.io/logo-dithered.png">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Matching Pursuit — algorithm notes","description":"Notes on Matching Pursuit: sparse approximation, greedy projections, residual energy, a worked example, and the difference from Orthogonal Matching Pursuit.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Person","name":"Lucia Domenichelli","url":"https://ldomenichelli.github.io/about/"},"mainEntityOfPage":"https://ldomenichelli.github.io/posts/matching-pursuit/","citation":["https://doi.org/10.1109/78.258082","https://doi.org/10.1109/ACSSC.1993.342465","https://doi.org/10.1109/TIT.2004.834793"]}</script>
+</head>
+<body class="notes-editorial notes-standalone pursuit-notes">
+  <a class="skip-link" href="#reading-map">Skip to the notes</a>
+  <header class="site-nav"><a class="guide-brand" href="/">lucia’s room</a><a class="back-link" href="/posts/">← notes</a></header>
+  <main id="top">
+    <header class="note-heading wrap">
+      <p class="note-date">Algorithm notes · December 2026</p>
+      <h1>Matching Pursuit</h1>
+      <p class="note-byline">Lucia Domenichelli · sparse approximation, one projection at a time</p>
+    </header>
+    <section class="reading-map wrap" id="reading-map" aria-label="About these notes">
+      <p>Suppose I have a signal and a collection of elementary patterns. I want to explain the signal using only a few of them. Matching Pursuit starts with the whole signal, chooses the pattern that best matches what remains, subtracts its contribution, and repeats. What I want to keep track of is what happens after each projection: the residual is orthogonal to the atom just selected, but it need not stay orthogonal to atoms selected earlier. That small distinction explains both the simplicity of the algorithm and the motivation for Orthogonal Matching Pursuit.</p>
+      <nav class="chapter-nav" aria-label="Contents"><a href="#dictionary">1. The algorithm</a><a href="#energy">2. Energy and convergence</a><a href="#example">3. MP and OMP</a><a href="#implementation">4. Implementation and limits</a><a href="#references">References</a></nav>
+    </section>
+
+    <section class="chapter wrap" id="dictionary" aria-labelledby="dictionary-title">
+      <div class="section-index">01 <span>/ SPARSE APPROXIMATION</span></div>
+      <div class="section-intro"><h2 id="dictionary-title">From a dictionary to the greedy step</h2></div>
+      <div class="prose">
+        <p>Let <span class="math" data-tex="x\in\mathbb R^n">x ∈ ℝⁿ</span> be a signal and let <span class="math" data-tex="D=[d_1,\ldots,d_m]\in\mathbb R^{n\times m}">D = [d₁, …, dₘ] ∈ ℝⁿˣᵐ</span> be a matrix whose columns are called <strong>atoms</strong>. Here every atom has unit Euclidean norm. An atom might be a sinusoid, a localized wavelet, an image patch, or a feature direction learned from data.</p>
+        <div class="equation"><span class="math math-display" data-tex="x\approx D\alpha=\sum_{j=1}^{m}\alpha_jd_j,\qquad \|d_j\|_2=1.">x ≈ Dα = ∑ⱼ αⱼdⱼ, with ‖dⱼ‖₂ = 1.</span></div>
+        <p>A dictionary may contain more atoms than the ambient dimension: <span class="math" data-tex="m&gt;n">m &gt; n</span>. Such a dictionary is overcomplete, so its columns cannot all be linearly independent. Unlike an orthonormal basis, it can offer several similar ways to explain the same structure. With a budget of <span class="math" data-tex="s">s</span> nonzero coefficients, the ideal optimization problem is:</p>
+        <div class="equation"><span class="math math-display" data-tex="\min_{\alpha\in\mathbb R^m}\frac12\|x-D\alpha\|_2^2\quad\text{subject to}\quad\|\alpha\|_0\le s.">Minimize ½‖x − Dα‖₂² subject to ‖α‖₀ ≤ s.</span><small>The “ℓ₀ norm” counts nonzero entries; it is not a norm in the usual sense.</small></div>
+        <p>For a general dictionary, searching over all supports means considering up to <span class="math" data-tex="\binom{m}{s}">m choose s</span> subsets of size <span class="math" data-tex="s">s</span>. Matching Pursuit replaces that global search with a sequence of locally best one-atom corrections. A good correction now need not belong to the best final sparse representation.</p>
+        <aside class="margin-note"><span class="micro">Notation used below</span><dl><dt>x</dt><dd>The fixed input signal.</dd><dt>D, dⱼ</dt><dd>The dictionary and its j-th unit atom.</dd><dt>α⁽ᵏ⁾</dt><dd>Accumulated dictionary coefficients after k updates.</dd><dt>x̂⁽ᵏ⁾</dt><dd>The approximation Dα⁽ᵏ⁾.</dd><dt>r⁽ᵏ⁾</dt><dd>The residual x − x̂⁽ᵏ⁾.</dd><dt>aₖ</dt><dd>The scalar correction at update k, not an entire coefficient vector.</dd></dl></aside>
+        <p id="greedy-step">The selection rule comes from a one-dimensional least-squares problem. Fix a residual <span class="math" data-tex="r">r</span> and one unit atom <span class="math" data-tex="d_j">dⱼ</span>. If I am allowed to subtract only a multiple of that atom, the best scalar is obtained by expanding the error:</p>
+        <div class="equation"><span class="math math-display" data-tex="\|r-ad_j\|_2^2=\|r\|_2^2-2a\langle d_j,r\rangle+a^2.">‖r − adⱼ‖₂² = ‖r‖₂² − 2a〈dⱼ,r〉 + a².</span></div>
+        <p>Differentiating with respect to <span class="math" data-tex="a">a</span> gives <span class="math" data-tex="a^\star=\langle d_j,r\rangle">a* = 〈dⱼ,r〉</span>. The error decreases by the square of this inner product. So the best atom is the one with the largest <em>absolute</em> correlation with the residual. A large negative correlation is just as useful: its coefficient will be negative. Initialize <span class="math" data-tex="\alpha^{(0)}=0">α⁽⁰⁾ = 0</span> and <span class="math" data-tex="r^{(0)}=x">r⁽⁰⁾ = x</span>. For <span class="math" data-tex="k=1,2,\ldots">k = 1, 2, …</span>, perform:</p>
+        <div class="equation"><span class="math math-display" data-tex="\begin{aligned}j_k&amp;\in\operatorname*{arg\,max}_{1\le j\le m}|\langle d_j,r^{(k-1)}\rangle|,\\a_k&amp;=\langle d_{j_k},r^{(k-1)}\rangle,\\\alpha^{(k)}&amp;=\alpha^{(k-1)}+a_ke_{j_k},\\r^{(k)}&amp;=r^{(k-1)}-a_kd_{j_k}.\end{aligned}">jₖ = arg maxⱼ |〈dⱼ,r⁽ᵏ⁻¹⁾〉|<br>aₖ = 〈dⱼₖ,r⁽ᵏ⁻¹⁾〉<br>α⁽ᵏ⁾ = α⁽ᵏ⁻¹⁾ + aₖeⱼₖ<br>r⁽ᵏ⁾ = r⁽ᵏ⁻¹⁾ − aₖdⱼₖ</span></div>
+        <p>Here <span class="math" data-tex="e_{j_k}">eⱼₖ</span> is the coordinate vector that changes only entry <span class="math" data-tex="j_k">jₖ</span>. The coefficient update is an <strong>addition</strong>: if an atom is selected again, its new contribution is accumulated. At every step, <span class="math" data-tex="x=D\alpha^{(k)}+r^{(k)}">x = Dα⁽ᵏ⁾ + r⁽ᵏ⁾</span>. This is the finite real-valued version of the pursuit introduced by <a href="https://www.di.ens.fr/~mallat/papiers/MallatPursuit93.pdf">Mallat and Zhang (1993, §III)</a>. Their construction also applies to function dictionaries in Hilbert spaces.</p>
+        <details><summary>What if the atoms are not normalized?</summary><div class="details-body"><p>For a nonzero atom, the best coefficient is <span class="math" data-tex="\langle d_j,r\rangle/\|d_j\|_2^2">〈dⱼ,r〉 / ‖dⱼ‖₂²</span>. The associated error reduction is <span class="math" data-tex="|\langle d_j,r\rangle|^2/\|d_j\|_2^2">|〈dⱼ,r〉|² / ‖dⱼ‖₂²</span>. Select by <span class="math" data-tex="|\langle d_j,r\rangle|/\|d_j\|_2">|〈dⱼ,r〉| / ‖dⱼ‖₂</span>, or normalize the dictionary first. Raw inner products would otherwise favor long atoms simply because of their scale. Zero columns must be removed or rejected.</p></div></details>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="energy" aria-labelledby="energy-title">
+      <div class="section-index">02 <span>/ ENERGY AND CONVERGENCE</span></div>
+      <div class="section-intro"><h2 id="energy-title">Residual energy and convergence</h2></div>
+      <div class="prose">
+        <p>Immediately after selecting an atom, its correlation with the new residual vanishes: <span class="math" data-tex="\langle d_{j_k},r^{(k)}\rangle=\langle d_{j_k},r^{(k-1)}\rangle-a_k=0">〈dⱼₖ,r⁽ᵏ⁾〉 = 〈dⱼₖ,r⁽ᵏ⁻¹⁾〉 − aₖ = 0</span>. The decomposition <span class="math" data-tex="r^{(k-1)}=a_kd_{j_k}+r^{(k)}">r⁽ᵏ⁻¹⁾ = aₖdⱼₖ + r⁽ᵏ⁾</span> is therefore orthogonal. Pythagoras gives the decrease in residual energy at one step; summing over the updates cancels the intermediate residual norms and gives the total energy identity:</p>
+        <div class="equation"><span class="math math-display" data-tex="\begin{aligned}\|r^{(k)}\|_2^2&amp;=\|r^{(k-1)}\|_2^2-|a_k|^2,\\\|x\|_2^2&amp;=\sum_{k=1}^{K}|a_k|^2+\|r^{(K)}\|_2^2.\end{aligned}">‖r⁽ᵏ⁾‖₂² = ‖r⁽ᵏ⁻¹⁾‖₂² − |aₖ|².<br>‖x‖₂² = ∑ₖ₌₁ᴷ |aₖ|² + ‖r⁽ᴷ⁾‖₂².</span></div>
+        <p>The sum is over <em>updates</em>, including repeated atoms. It is generally neither the squared norm of the accumulated coefficient vector nor the squared norm of the approximation. The selected atoms need not be mutually orthogonal, and the final residual need not be orthogonal to the whole approximation. Monotone decrease alone does not prove that the residual tends to zero. For a finite dictionary spanning <span class="math" data-tex="\mathbb R^n">ℝⁿ</span>, we can make the extra argument explicit. The matrix <span class="math" data-tex="DD^{\mathsf T}">DDᵀ</span> is positive definite, so its smallest eigenvalue <span class="math" data-tex="\lambda_{\min}">λₘᵢₙ</span> is positive. Then:</p>
+        <div class="equation"><span class="math math-display" data-tex="\max_j|d_j^{\mathsf T}r|^2\ge\frac{\|D^{\mathsf T}r\|_2^2}{m}\ge\frac{\lambda_{\min}}{m}\|r\|_2^2.">maxⱼ |dⱼᵀr|² ≥ ‖Dᵀr‖₂²/m ≥ (λₘᵢₙ/m)‖r‖₂².</span></div>
+        <p>Combining this bound with the energy identity yields a geometric upper bound, <span class="math" data-tex="\|r^{(k)}\|_2^2\le(1-\lambda_{\min}/m)^k\|x\|_2^2">‖r⁽ᵏ⁾‖₂² ≤ (1 − λₘᵢₙ/m)ᵏ‖x‖₂²</span>. This proves convergence in exact arithmetic, not finite-step termination or recovery of the sparsest coefficients. If the dictionary spans only a subspace, the component of the input orthogonal to that subspace remains. See <a href="https://www.di.ens.fr/~mallat/papiers/MallatPursuit93.pdf#page=4">Mallat and Zhang, Theorem 1</a> for the broader convergence statement.</p>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="example" aria-labelledby="example-title">
+      <div class="section-index">03 <span>/ A WORKED EXAMPLE</span></div>
+      <div class="section-intro"><h2 id="example-title">Matching Pursuit and its orthogonal variant</h2></div>
+      <div class="prose">
+        <p>A two-dimensional example makes the distinction visible. The dictionary below is a nonorthogonal basis: redundancy is not needed for an atom to be selected again.</p>
+        <div class="equation"><span class="math math-display" data-tex="x=\begin{pmatrix}1\\1\end{pmatrix},\qquad d_1=\begin{pmatrix}1\\0\end{pmatrix},\qquad d_2=\begin{pmatrix}3/5\\4/5\end{pmatrix}.">x = (1, 1)ᵀ, d₁ = (1, 0)ᵀ, d₂ = (3/5, 4/5)ᵀ.</span></div>
+        <p>Both atoms have norm one. The initial correlations are <span class="math" data-tex="1">1</span> and <span class="math" data-tex="7/5=1.4">7/5 = 1.4</span>, so the first selected atom is <span class="math" data-tex="d_2">d₂</span>. Subtracting <span class="math" data-tex="1.4d_2=(0.84,1.12)^{\mathsf T}">1.4d₂ = (0.84, 1.12)ᵀ</span> leaves <span class="math" data-tex="r^{(1)}=(0.16,-0.12)^{\mathsf T}">r⁽¹⁾ = (0.16, −0.12)ᵀ</span>.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Matching Pursuit worked example"><table class="pursuit-table"><caption>Matching Pursuit: the first three updates</caption><thead><tr><th scope="col">Step</th><th scope="col">Atom</th><th scope="col">Correction aₖ</th><th scope="col">Residual r⁽ᵏ⁾</th><th scope="col">‖r⁽ᵏ⁾‖²</th></tr></thead><tbody><tr><th scope="row">0</th><td>—</td><td>—</td><td>(1, 1)</td><td>2</td></tr><tr><th scope="row">1</th><td>d₂</td><td>1.4</td><td>(0.16, −0.12)</td><td>0.04</td></tr><tr><th scope="row">2</th><td>d₁</td><td>0.16</td><td>(0, −0.12)</td><td>0.0144</td></tr><tr><th scope="row">3</th><td>d₂</td><td>−0.096</td><td>(0.0576, −0.0432)</td><td>0.005184</td></tr></tbody></table></div>
+        <p>After the second step, <span class="math" data-tex="d_1^{\mathsf T}r^{(2)}=0">d₁ᵀr⁽²⁾ = 0</span>, but <span class="math" data-tex="d_2^{\mathsf T}r^{(2)}=-0.096">d₂ᵀr⁽²⁾ = −0.096</span>. Subtracting the contribution along <span class="math" data-tex="d_1">d₁</span> has reintroduced a component along <span class="math" data-tex="d_2">d₂</span>. The third update selects that atom again, reducing its accumulated coefficient from <span class="math" data-tex="1.4">1.4</span> to <span class="math" data-tex="1.304">1.304</span>.</p>
+      </div>
+      <div class="explorer pursuit-lab" aria-labelledby="lab-title">
+        <div class="experiment-top"><h3 id="lab-title">Follow the residual</h3><span class="micro">x = (1, 1)</span></div>
+        <div class="pursuit-controls"><label for="pursuit-method">Algorithm<select id="pursuit-method" disabled><option value="mp">Matching Pursuit</option><option value="omp">Orthogonal Matching Pursuit</option></select></label><label for="pursuit-dictionary">Dictionary<select id="pursuit-dictionary" disabled><option value="correlated">Correlated atoms · d₂ = (0.6, 0.8)</option><option value="orthogonal">Orthogonal atoms · d₂ = (0, 1)</option></select></label></div>
+        <svg id="pursuit-plot" viewBox="0 0 640 400" role="img" aria-labelledby="pursuit-plot-title pursuit-plot-desc"><title id="pursuit-plot-title">Matching Pursuit in two dimensions</title><desc id="pursuit-plot-desc">The input is (1, 1). The approximation starts at the origin. Advance one step to see the selected atom and the remaining residual.</desc><g id="pursuit-drawing"><path d="M100 310H560M150 360V45" stroke="#dededb" fill="none"/><path d="M150 310L350 110" stroke="#171717" stroke-width="3"/><circle cx="350" cy="110" r="5" fill="#171717"/><text x="365" y="110" font-size="18">x = (1, 1)</text><text x="160" y="335" font-size="16">0</text></g></svg>
+        <div class="pursuit-legend"><span class="legend-input">Input x</span><span class="legend-fit">Approximation x̂</span><span class="legend-residual">Residual r</span><span>Dashed lines: atoms</span></div>
+        <div class="pursuit-readout"><div><span class="micro">Step</span><output id="pursuit-step">0</output></div><div><span class="micro">Residual energy ‖r‖²</span><output id="pursuit-energy">2</output></div><div><span class="micro">Coefficients (α₁, α₂)</span><output id="pursuit-coefficients">(0, 0)</output></div></div>
+        <div class="pursuit-actions"><button id="pursuit-next" type="button" disabled>Next step →</button><button id="pursuit-reset" type="button" disabled>Reset</button></div>
+        <p id="pursuit-status" class="lab-note" aria-live="polite">Start at the zero approximation. The residual is the entire input.</p>
+        <p class="lab-note">Switch to OMP to see the coefficients refitted at step 2. With orthogonal atoms the methods agree; ties select the first atom. The display stops after 8 updates or when the residual norm is below 10⁻¹⁰. Numbers are rounded for display.</p>
+        <noscript><p class="lab-note">JavaScript enables the controls. The worked table above and the OMP calculation below contain the same example.</p></noscript>
+      </div>
+      <div class="prose" id="omp">
+        <p>Repeated corrections to the same atoms suggest a different approach: refit their coefficients together. <strong>Orthogonal Matching Pursuit (OMP)</strong> uses the same absolute-correlation selection rule, applied to its own current residual. It then adds the selected index to a support set <span class="math" data-tex="S_k=S_{k-1}\cup\{j_k\}">Sₖ = Sₖ₋₁ ∪ {jₖ}</span> and recomputes all coefficients on that support:</p>
+        <div class="equation"><span class="math math-display" data-tex="\begin{aligned}\alpha_{S_k}^{(k)}&amp;\in\operatorname*{arg\,min}_{z}\|x-D_{S_k}z\|_2^2,\\\alpha_{S_k^c}^{(k)}&amp;=0,\qquad r^{(k)}=x-D\alpha^{(k)}.\end{aligned}">α⁽ᵏ⁾ on Sₖ minimizes ‖x − Dₛₖz‖₂².<br>Coefficients outside Sₖ are zero; r⁽ᵏ⁾ = x − Dα⁽ᵏ⁾.</span></div>
+        <p>The least-squares normal equations imply <span class="math" data-tex="D_{S_k}^{\mathsf T}r^{(k)}=0">Dₛₖᵀr⁽ᵏ⁾ = 0</span>: the residual is orthogonal to the <strong>entire selected span</strong>. “Orthogonal” describes this residual property; it does not mean that the dictionary atoms themselves become orthogonal. This modification is developed by <a href="https://user.eng.umd.edu/~krishna/images/pati_reza_psk.pdf">Pati, Rezaiifar and Krishnaprasad (1993)</a>. In our example, the first step is identical to MP. At the second step, OMP has both atoms available and solves:</p>
+        <div class="equation"><span class="math math-display" data-tex="\begin{pmatrix}1&amp;3/5\\0&amp;4/5\end{pmatrix}\begin{pmatrix}\alpha_1\\\alpha_2\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix}\quad\Longrightarrow\quad\alpha_1=\frac14,\quad\alpha_2=\frac54.">[1, 3/5; 0, 4/5] α = (1, 1)ᵀ ⇒ α₁ = 1/4, α₂ = 5/4.</span></div>
+        <p>The coefficient of <span class="math" data-tex="d_2">d₂</span> changes from <span class="math" data-tex="1.4">1.4</span> to <span class="math" data-tex="1.25">1.25</span>, while that of <span class="math" data-tex="d_1">d₁</span> becomes <span class="math" data-tex="0.25">0.25</span>. The residual is now zero. MP, by contrast, continues correcting one coefficient at a time.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of MP and OMP"><table class="pursuit-table"><caption>What changes between the two algorithms?</caption><thead><tr><th scope="col">Property</th><th scope="col">MP</th><th scope="col">OMP</th></tr></thead><tbody><tr><th scope="row">Update</th><td>One scalar correction</td><td>Refit the whole selected support</td></tr><tr><th scope="row">Residual orthogonality</th><td>Most recently selected atom</td><td>All selected atoms</td></tr><tr><th scope="row">Repeated selection</th><td>Possible</td><td>No useful repeats in exact arithmetic</td></tr><tr><th scope="row">Main extra work</th><td>Correlation search</td><td>Correlation search and least squares</td></tr><tr><th scope="row">Sparsest solution</th><td>No general guarantee</td><td>Requires recovery assumptions</td></tr></tbody></table></div>
+        <p>On any fixed support, least squares gives the best fit within that span. MP and OMP can follow different support sequences, so this fact alone does not compare every pair of their intermediate iterates. For an orthonormal dictionary, the refit changes nothing: both methods select the largest remaining coefficients.</p>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="implementation" aria-labelledby="implementation-title">
+      <div class="section-index">04 <span>/ IMPLEMENTATION AND LIMITS</span></div>
+      <div class="section-intro"><h2 id="implementation-title">Implementation and dictionary geometry</h2></div>
+      <div class="prose">
+        <p>This NumPy version assumes finite real inputs, <code>x.shape == (n,)</code>, and unit columns in <code>D.shape == (n, m)</code>. It returns the accumulated coefficients and the residual. The iteration cap counts corrections, including repeated atoms.</p>
+        <pre class="pursuit-code" tabindex="0" aria-label="Python implementation of Matching Pursuit"><code>import numpy as np
+
+def matching_pursuit(D, x, max_iter=100, tol=1e-8):
+    """MP for a real dictionary with unit-norm columns."""
+    D = np.asarray(D, dtype=float)
+    x = np.asarray(x, dtype=float)
+    if D.ndim != 2 or x.shape != (D.shape[0],):
+        raise ValueError("Expected D: (n, m) and x: (n,)")
+    if D.shape[1] == 0 or not np.isfinite(D).all():
+        raise ValueError("D must have finite, nonempty columns")
+    if not np.isfinite(x).all():
+        raise ValueError("x must be finite")
+    if not np.allclose(np.linalg.norm(D, axis=0), 1.0):
+        raise ValueError("Normalize dictionary columns first")
+    if max_iter &lt; 0 or not np.isfinite(tol) or tol &lt; 0:
+        raise ValueError("Use a nonnegative budget and tolerance")
+
+    alpha = np.zeros(D.shape[1])
+    residual = x.copy()
+    threshold = tol * np.linalg.norm(x)
+    for _ in range(max_iter):
+        if np.linalg.norm(residual) &lt;= threshold:
+            break
+        correlations = D.T @ residual
+        j = int(np.argmax(np.abs(correlations)))
+        a = correlations[j]
+        if a == 0.0:  # no component remains in the dictionary span
+            break
+        alpha[j] += a
+        residual -= a * D[:, j]
+    return alpha, residual
+
+D = np.array([[1.0, 0.6], [0.0, 0.8]])
+alpha, residual = matching_pursuit(D, [1.0, 1.0], max_iter=2)
+# alpha = [0.16, 1.4]; residual = [0.0, -0.12]
+</code></pre>
+        <p>A direct dense correlation search costs <span class="math" data-tex="O(nm)">O(nm)</span> per iteration, or <span class="math" data-tex="O(Knm)">O(Knm)</span> for <span class="math" data-tex="K">K</span> updates. Structured dictionaries can support faster searches. OMP additionally solves a growing least-squares problem; use QR or an appropriate least-squares solver instead of explicitly inverting a Gram matrix. If <span class="math" data-tex="c^{(k)}=D^{\mathsf T}r^{(k)}">c⁽ᵏ⁾ = Dᵀr⁽ᵏ⁾</span> and <span class="math" data-tex="G=D^{\mathsf T}D">G = DᵀD</span>, then MP updates correlations by <span class="math" data-tex="c^{(k)}=c^{(k-1)}-a_kG_{:,j_k}">c⁽ᵏ⁾ = c⁽ᵏ⁻¹⁾ − aₖG[:,jₖ]</span>. Precomputing the Gram matrix trades repeated products for <span class="math" data-tex="O(m^2)">O(m²)</span> storage and an initial computation. It is unattractive when the dictionary is very large.</p>
+        <p>A relative residual tolerance is useful for numerical approximation. With noisy data <span class="math" data-tex="x=D\alpha^\star+\eta">x = Dα* + η</span>, an absolute threshold related to the noise level can be more meaningful. Continuing until the training residual is tiny may simply fit noise. An iteration budget controls computation; a separate support count is needed if the constraint concerns distinct atoms.</p>
+        <p id="limits">The stopping criterion controls reconstruction error, but exact sparse recovery also depends on the dictionary’s geometry. Very similar atoms can explain almost the same component of a signal. A local correlation test may then select a plausible atom that is absent from the generating support. One measure of this ambiguity is the dictionary’s <strong>mutual coherence</strong>:</p>
+        <div class="equation"><span class="math math-display" data-tex="\mu(D)=\max_{i\ne j}|d_i^{\mathsf T}d_j|.">μ(D) = maxᵢ≠ⱼ |dᵢᵀdⱼ|.</span></div>
+        <p>For unit columns and <span class="math" data-tex="\mu(D)&gt;0">μ(D) &gt; 0</span>, a classical sufficient condition for noiseless OMP to recover an <span class="math" data-tex="s">s</span>-sparse representation is <span class="math" data-tex="s&lt;\frac12(1+\mu(D)^{-1})">s &lt; ½(1 + 1/μ(D))</span>. This is a conservative guarantee, not a necessary condition, and it is an OMP result rather than an unconditional promise for MP. <a href="https://authors.library.caltech.edu/records/m0swv-ba672">Tropp (2004)</a> develops sharper conditions using cumulative coherence. In the two-atom example, <span class="math" data-tex="\mu(D)=0.6">μ(D) = 0.6</span>. The bound guarantees only sparsity below <span class="math" data-tex="4/3">4/3</span>, yet OMP recovers our two-atom signal exactly. Failure to satisfy a sufficient bound is not evidence that recovery must fail.</p>
+        <p>This also connects pursuit to coordinate descent. For <span class="math" data-tex="f(\alpha)=\frac12\|x-D\alpha\|_2^2">f(α) = ½‖x − Dα‖₂²</span>, the gradient is <span class="math" data-tex="\nabla f(\alpha)=-D^{\mathsf T}r">∇f(α) = −Dᵀr</span>. With normalized columns, MP selects the coordinate with the largest gradient magnitude and minimizes exactly along that coordinate. Sparsity comes from stopping early; the loop does not explicitly optimize an ℓ₁ penalty.</p>
+        <p>Pursuit assumes the atoms are already given. Learning a dictionary is a separate problem, often alternating coefficient estimation with updates to the atoms. A sparse decomposition of an embedding or neural activation does not, by itself, establish that each atom has a unique semantic meaning. The inner product specifies what counts as a good match. Rescaling input coordinates changes that geometry, and changing the dictionary changes the available explanations. These choices matter before any greedy step is taken; they connect naturally to the notes on <a href="/posts/embeddings-space/">embedding spaces and similarity</a>.</p>
+      </div>
+    </section>
+
+    <section class="paper-section" id="references" aria-labelledby="references-title"><div class="wrap">
+      <h2 id="references-title">References</h2>
+      <p>The derivations, numerical example and interactive diagram above use finite real vectors. The original papers cover a broader setting.</p>
+      <ol class="pursuit-references">
+        <li><strong>Stéphane G. Mallat and Zhifeng Zhang (1993).</strong> <a href="https://www.di.ens.fr/~mallat/papiers/MallatPursuit93.pdf">Matching Pursuits With Time-Frequency Dictionaries</a>. <em>IEEE Transactions on Signal Processing</em>, 41(12), 3397–3415. <a href="https://doi.org/10.1109/78.258082">DOI</a>. The original algorithm, residual-energy decomposition and convergence analysis.</li>
+        <li><strong>Y. C. Pati, R. Rezaiifar and P. S. Krishnaprasad (1993).</strong> <a href="https://user.eng.umd.edu/~krishna/images/pati_reza_psk.pdf">Orthogonal Matching Pursuit: Recursive Function Approximation with Applications to Wavelet Decomposition</a>. <em>27th Asilomar Conference on Signals, Systems and Computers</em>, 40–44. <a href="https://doi.org/10.1109/ACSSC.1993.342465">DOI</a>. The orthogonal extension and its recursive construction.</li>
+        <li><strong>Joel A. Tropp (2004).</strong> <a href="https://authors.library.caltech.edu/records/m0swv-ba672">Greed is Good: Algorithmic Results for Sparse Approximation</a>. <em>IEEE Transactions on Information Theory</em>, 50(10), 2231–2242. <a href="https://doi.org/10.1109/TIT.2004.834793">DOI</a>. Recovery guarantees and the role of dictionary coherence.</li>
+      </ol>
+    </div></section>
+  </main>
+  <footer class="wrap page-footer"><a href="/posts/">← Back to Lucia’s notes</a><span>December 2026</span><a href="#top">Back to top ↑</a></footer>
+  <script src="/assets/vendor/katex-0.19.1/katex.min.js" defer></script>
+  <script src="/assets/js/matching-pursuit-notes.js" type="module"></script>
+</body>
+</html>

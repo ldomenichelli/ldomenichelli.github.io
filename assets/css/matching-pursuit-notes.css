@@ -1,0 +1,44 @@
+/* Topic-specific tables and controls; typography comes from the existing notes. */
+.pursuit-notes .pursuit-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; line-height: 1.7; margin-block: 12px 24px; }
+.pursuit-table caption { text-align: left; color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+.pursuit-table :is(th, td) { padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pursuit-table thead th { border-bottom-color: var(--ink); }
+.pursuit-table th { font-weight: 600; }
+.pursuit-notes .table-scroll { margin-bottom: 24px; }
+.pursuit-notes .pursuit-lab { max-width: none; }
+.pursuit-lab h3 { margin: 0; font-size: 21px; }
+.pursuit-controls { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+.pursuit-controls label { display: grid; gap: 7px; font-size: 11px; min-width: 0; }
+.pursuit-controls select { width: 100%; min-width: 0; padding: 10px 6px; border: 1px solid #aaa; background: #fff; font-size: 11px; border-radius: 0; }
+#pursuit-plot { width: 100%; height: auto; margin-block: 14px; }
+#pursuit-plot text { font-family: var(--mono); }
+.pursuit-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 10px; }
+.pursuit-legend span::before { content: ''; display: inline-block; vertical-align: middle; width: 16px; border-top: 2px dashed #888; margin-right: 6px; }
+.pursuit-legend .legend-input::before { border-top: 2px solid #171717; }
+.pursuit-legend .legend-fit::before { border-top: 2px solid #41644e; }
+.pursuit-legend .legend-residual::before { border-top: 2px solid #b82020; }
+.pursuit-readout { display: grid; grid-template-columns: .5fr 1fr 1.4fr; gap: 16px; border-block: 1px solid var(--line); padding-block: 16px; margin-block: 20px; }
+.pursuit-readout output { display: block; font-size: 16px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.pursuit-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.pursuit-actions button { padding: 10px 14px; background: #fff; border: 1px solid #888; font-size: 12px; }
+.pursuit-actions button:first-child { background: #171717; border-color: #171717; color: #fff; }
+.pursuit-actions button:hover:not(:disabled) { outline: 1px solid #b82020; }
+.pursuit-notes .pursuit-code { max-width: 100%; overflow-x: auto; background: #f6f6f4; border-left: 2px solid var(--line); padding: 20px; font: 12px/1.8 var(--mono); tab-size: 4; }
+.pursuit-notes code { font-family: var(--mono); font-size: .88em; }
+.pursuit-code code { font-size: inherit; }
+.pursuit-references { padding-left: 22px; font-size: 13px; }
+.pursuit-references li { padding-left: 6px; margin-bottom: 20px; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .pursuit-controls { grid-template-columns: 1fr; gap: 12px; }
+  .pursuit-readout { grid-template-columns: 1fr 2fr; gap: 12px; }
+  .pursuit-readout > :last-child { grid-column: 1 / -1; }
+  .pursuit-notes .pursuit-table { min-width: 520px; }
+  .pursuit-lab .experiment-top { align-items: flex-start; }
+  .pursuit-lab .experiment-top > .micro { white-space: nowrap; }
+}
+@media print {
+  .pursuit-controls, .pursuit-actions { display: none; }
+  .pursuit-notes .pursuit-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pursuit-notes .table-scroll { overflow: visible; }
+  .pursuit-notes .pursuit-table { min-width: 0; }
+}

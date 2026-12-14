@@ -25,3 +25,4 @@ These are brief topic summaries, not paper abstracts. Each publication is a dist
 ## Research notes
 
 - [Notes](https://ldomenichelli.github.io/posts/): Personal study notes; these are distinct from peer-reviewed publications.
+- [Matching Pursuit — algorithm notes](https://ldomenichelli.github.io/posts/matching-pursuit/): Personal study notes on greedy sparse approximation, residual energy, and MP versus OMP, with a worked example and interactive diagram.
