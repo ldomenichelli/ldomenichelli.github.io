@@ -37,8 +37,8 @@ export function buildAlgorithmSwitch(container, currentKey) {
   }
 }
 
-// Some estimates share inputs but answer different questions. Only the five
-// worked examples have standalone routes. Other rows link to the guide.
+// The remaining estimates link to a derivation or a reference in the guide.
+const inlineDerivations = new Set(['pooled', 'mom', 'tle']);
 export const ID_COMPARISONS = [
   ['mle', 'MLE', 'Mean local log-spacing estimates', 'neighbours'],
   ['pooled', 'Pooled MLE', 'Harmonic mean of local MLEs', 'neighbours'],
@@ -65,5 +65,6 @@ export const ID_COMPARISONS = [
 ].map(([key, label, scope, family]) => {
   const page = ID_ALGORITHMS.find(algorithm => algorithm.key === key);
   const fragment = 'id-' + key.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
-  return { key, label, scope, family, fragment, href: page?.href || '/projects/intrinsic-dimensionality/#' + fragment };
+  const target = inlineDerivations.has(key) ? 'math-' + key : fragment;
+  return { key, label, scope, family, fragment, href: page?.href || '/projects/intrinsic-dimensionality/#' + target };
 });

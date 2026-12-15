@@ -24,26 +24,39 @@
   <p>At each point I keep just two distances. The ratio between them is unchanged if I rescale the whole cloud.</p>
 </header>
 <nav id="algorithmSwitch" class="id-method-nav" aria-label="Choose an estimator"><a class="id-method-link" href="/projects/intrinsic-dimensionality/">Overview</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/mle/">MLE</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/ess/">ESS</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/twonn/">TwoNN</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/correlation/">Correlation</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/pca/">PCA / PR</a></nav>
-<section id="experiment" data-id-lab data-method="twonn" aria-label="Interactive dimensionality lab" tabindex="-1">
-  <p class="id-lab-loading">Computing distances…</p>
-  <noscript><p>Enable JavaScript to generate samples and estimate dimension. You can still read the methods and their references below.</p></noscript>
-</section>
 <section class="id-reading" id="method-guide" aria-labelledby="guide-title">
-  <div class="id-section-heading"><div><h2 id="guide-title">Fitting the distribution of distance ratios</h2></div><a href="#experiment" class="id-small">Back to the experiment ↑</a></div>
+  <div class="id-section-heading"><div><h2 id="guide-title">Fitting the distribution of distance ratios</h2></div><a href="#experiment" class="id-small">Try it in the lab ↓</a></div>
   <div class="id-reading-grid">
     <article class="id-explainer">
-      <p>For each point let μ be the distance to the second neighbour divided by the distance to the first. The fitted slope comes from the distribution of μ across the sample.</p>
-      <div class="id-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Mu equals the second neighbour distance divided by the first. Negative log of one minus the cumulative distribution of mu equals dimension times log mu."><mrow><mi>μ</mi><mo>=</mo><mfrac><msub><mi>r</mi><mn>2</mn></msub><msub><mi>r</mi><mn>1</mn></msub></mfrac><mspace width="1em"/><mo>−</mo><mi>log</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>F</mi><mo>(</mo><mi>μ</mi><mo>)</mo><mo>)</mo><mo>=</mo><mi>d</mi><mi>log</mi><mi>μ</mi></mrow></math></div>
-      <p class="id-formula-note">r₁ and r₂ are the first two neighbour distances; F is the cumulative distribution of their ratio.</p>
-      <ol class="id-steps"><li><strong>Keep only two neighbours.</strong><span>Compute μ = r₂ / r₁ for every valid sample.</span></li><li><strong>Order the ratios.</strong><span>Use their empirical cumulative distribution to form the log–log coordinates.</span></li><li><strong>Fit through the origin.</strong><span>The fitted slope is the dimension estimate. The plotted points show how well that relation holds.</span></li></ol>
+      <p>How often is the second neighbour at least twice as far away as the first? Write μ = r₂ / r₁ for the ratio of their distances.</p>
+      <ol class="id-steps">
+        <li><strong>Look inside the second radius.</strong><span>Given r₂, just one neighbour lies inside the ball. Assume uniform sampling on a flat patch of dimension <i>d</i>. The chance that this neighbour lies within half the radius is the fraction of volume there, (1/2)<sup>d</sup>. That is exactly the chance that μ ≥ 2.</span></li>
+        <li><strong>Let the threshold vary.</strong><span>For any t ≥ 1, the event μ &gt; t means r₁ &lt; r₂ / t. The same volume argument gives P(μ &gt; t) = t<sup>−d</sup>. Taking logarithms gives a straight line through the origin, −ln P(μ &gt; t) = d ln t.</span></li>
+        <li><strong>Fit the slope.</strong><span>Sort the N valid ratios. At rank i, the fraction above that rank is 1 − i/N. I plot xᵢ = ln μᵢ and yᵢ = −ln(1 − i/N), then keep the lowest 90% of the ratios. Minimising ∑(yᵢ − d xᵢ)² gives ∑xᵢ(yᵢ − d xᵢ) = 0. Solving for d gives the slope.</span></li>
+      </ol>
+      <div class="id-equation">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The dimension estimate is the sum of x times y divided by the sum of x squared over the retained ranks.">
+          <mover><mi>d</mi><mo>^</mo></mover><mo>=</mo>
+          <mfrac>
+            <mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub></mrow>
+            <mrow><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup></mrow>
+          </mfrac>
+        </math>
+      </div>
+      <p>On the Swiss roll (240 points, seed 42), <a data-example href="?dataset=swissroll&amp;n=240&amp;k=4&amp;seed=42&amp;point=37#experiment">point 37</a> has μ ≈ 1.00464, the fifth smallest ratio. It contributes x ≈ 0.00463 and y = −ln(1 − 5/240) ≈ 0.02105. Using all 216 retained ranks gives 104.14 / 55.21 ≈ <strong>1.89</strong>.</p>
+      <p>The TwoNN likelihood uses a different property of the same model. Since P(ln μ &gt; z) = e<sup>−dz</sup> for z ≥ 0, ln μ has mean 1/d. Taking the reciprocal of its untrimmed sample mean gives <strong>1.90</strong>.</p>
     </article>
     <aside class="id-reading-aside">
-      <section><h3>Implementation</h3><p>The fit uses the lowest 90% of the sorted ratios, following the paper’s tail-trimming convention. The empirical CDF is formed before trimming. No k setting enters this estimate.</p></section>
-      <section><h3>Limitations</h3><p>Duplicates invalidate ratios. Noise at the nearest-neighbour scale, small samples and sharp boundaries can change the slope; a straight-looking fit is not a guarantee.</p></section>
+      <section><h3>Implementation</h3><p>Both fits use only the first two neighbours, whatever the setting of k. Both require r₁ &gt; 0. The regression allows equal distances, while the likelihood requires r₂ &gt; r₁.</p></section>
+      <section><h3>Limitations</h3><p>Noise at the nearest-neighbour scale, small samples and sharp boundaries can change the slope. With few ratios, even one point near the upper end of the fitted range can strongly influence the result.</p></section>
       <section><h3>Example</h3><p>Compare a circle with a plane at zero noise. Then add noise to the circle and see what the two nearest neighbours resolve.</p></section>
-      <section><h3>Reference</h3><a class="id-source" href="https://www.nature.com/articles/s41598-017-11873-y">Estimating the intrinsic dimension of datasets by a minimal neighborhood information ↗</a><p class="id-small">Facco, d’Errico, Rodriguez & Laio · Scientific Reports 2017</p></section>
+      <section><h3>References</h3><a class="id-source" href="https://www.nature.com/articles/s41598-017-11873-y">Estimating the intrinsic dimension of datasets by a minimal neighborhood information ↗</a><p class="id-small">Facco, d’Errico, Rodriguez & Laio · Scientific Reports 2017</p><a class="id-source" href="https://www.nature.com/articles/s41598-022-20991-1">The generalized ratios intrinsic dimension estimator ↗</a><p class="id-small">Denti et al. · Scientific Reports 2022</p></section>
     </aside>
   </div>
+</section>
+<section id="experiment" data-id-lab data-method="twonn" aria-label="Interactive dimensionality lab" tabindex="-1">
+  <p class="id-lab-loading">Computing distances…</p>
+  <noscript><p>Enable JavaScript to generate samples and estimate dimension. You can still read the derivation and references above.</p></noscript>
 </section>
 </main>
 <footer class="footer"><span>© 2026 <a href="/">lucia’s room</a></span><span> · <a href="/privacy/">privacy</a></span></footer>
@@ -54,7 +67,7 @@
 
   import('/assets/js/id-lab.js').catch(() => {
     const target = document.querySelector('[data-id-lab]');
-    target.innerHTML = '<p class="id-lab-loading" role="status">The interactive lab could not load. Please reload this page. The method guide below is still available.</p>';
+    target.innerHTML = '<p class="id-lab-loading" role="status">The interactive lab could not load. Please reload this page. The method guide above is still available.</p>';
   });
 </script>
 </body>

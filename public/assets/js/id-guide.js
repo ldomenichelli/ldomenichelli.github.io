@@ -13,7 +13,7 @@ export function initGuide(guide) {
   const badges = new Map();
   const groups = Array.from(guide.querySelectorAll('details'), group => {
     const title = group.querySelector('summary span').textContent;
-    const rows = Array.from(group.querySelectorAll('tbody tr'), row => {
+    const rows = Array.from(group.querySelectorAll('tbody tr:not(.id-derivation)'), row => {
       const entry = labMethods.get(row.id);
       const text = normalise([title, entry?.label, ...Array.from(row.cells, cell => cell.textContent)].join(' '));
       if (entry) {
@@ -72,18 +72,26 @@ export function initGuide(guide) {
   guide.querySelector('.id-guide-tools').hidden = false;
   filter();
 
-  // A direct link can land in a collapsed or previously filtered family.
-  // Align it once the asynchronous experiment above has its final height.
+  // Keep the method name in view when opening a derivation below its row.
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
-    if (guide.contains(target)) {
-      if (target.closest('[hidden]')) clear();
-      const family = target.closest('details');
+    const row = target.matches('.id-derivation') ? target.previousElementSibling : target;
+    if (guide.contains(row)) {
+      if (row.closest('[hidden]')) clear();
+      const family = row.closest('details');
       if (family) family.open = true;
     }
-    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    row.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
   window.addEventListener('hashchange', revealTarget);
+  // Selecting the same result after a search does not fire hashchange.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-method-results] a');
+    if (link?.href === location.href && location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      revealTarget();
+    }
+  });
   return revealTarget;
 }

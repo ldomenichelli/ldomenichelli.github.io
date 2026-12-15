@@ -24,26 +24,42 @@
   <p>A triangle with a fixed base and side can have almost any area, depending on the angle between them. ESS uses this variation in area to estimate dimension.</p>
 </header>
 <nav id="algorithmSwitch" class="id-method-nav" aria-label="Choose an estimator"><a class="id-method-link" href="/projects/intrinsic-dimensionality/">Overview</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/mle/">MLE</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/ess/">ESS</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/twonn/">TwoNN</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/correlation/">Correlation</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/pca/">PCA / PR</a></nav>
-<section id="experiment" data-id-lab data-method="ess" aria-label="Interactive dimensionality lab" tabindex="-1">
-  <p class="id-lab-loading">Computing distances…</p>
-  <noscript><p>Enable JavaScript to generate samples and estimate dimension. You can still read the methods and their references below.</p></noscript>
-</section>
 <section class="id-reading" id="method-guide" aria-labelledby="guide-title">
-  <div class="id-section-heading"><div><h2 id="guide-title">The area of a parallelogram</h2></div><a href="#experiment" class="id-small">Back to the experiment ↑</a></div>
+  <div class="id-section-heading"><div><h2 id="guide-title">The area of a parallelogram</h2></div><a href="#experiment" class="id-small">Try it in the lab ↓</a></div>
   <div class="id-reading-grid">
     <article class="id-explainer">
-      <p>For a pair of vectors, the area of their parallelogram is the product of their lengths times the sine of the angle between them. Nearly parallel vectors contribute very little area.</p>
-      <div class="id-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The ESS statistic is the sum of pairwise parallelogram areas divided by the sum of products of vector lengths."><mrow><mover><mi>s</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mo>‖</mo><msub><mi>v</mi><mi>i</mi></msub><mo>∧</mo><msub><mi>v</mi><mi>j</mi></msub><mo>‖</mo></mrow><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mo>‖</mo><msub><mi>v</mi><mi>i</mi></msub><mo>‖</mo><mo>‖</mo><msub><mi>v</mi><mi>j</mi></msub><mo>‖</mo></mrow></mfrac></mrow></math></div>
-      <p class="id-formula-note">The vectors are centred on the neighbourhood mean. The wedge magnitude measures a parallelogram’s area.</p>
-      <ol class="id-steps"><li><strong>Centre the neighbourhood.</strong><span>Take a point and its k neighbours, then subtract their common centroid.</span></li><li><strong>Measure each vector pair.</strong><span>Compare the parallelogram area with the product of the two vector lengths.</span></li><li><strong>Read the calibration curve.</strong><span>Match the weighted pair statistic to the theoretical dimension curve.</span></li></ol>
+      <p>I take the selected point and its <i>k</i> neighbours and subtract their common mean.
+        For vectors <i>i</i> and <i>j</i>, let <i>w</i><sub>ij</sub> be the product of their lengths
+        and θ<sub>ij</sub> the angle between them. Base times height gives the area
+        <i>w</i><sub>ij</sub> sin θ<sub>ij</sub>. At a right angle the area reaches its maximum, <i>w</i><sub>ij</sub>.</p>
+      <p>Dividing the total area by the sum of those maxima gives a weighted mean sine.</p>
+      <div class="id-equation">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Estimated skewness equals the sum of pair areas divided by the sum of products of vector lengths.">
+          <mover><mi>s</mi><mo>^</mo></mover><mo>=</mo>
+          <mfrac>
+            <mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>sin</mi><msub><mi>θ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow>
+            <mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow>
+          </mfrac>
+        </math>
+      </div>
+      <ol class="id-steps">
+        <li><strong>Start on a plane.</strong><span>For two independent, uniformly random directions, the angle is uniform from 0 to π. The integral of sin θ over that interval is 2, so the mean sine is 2/π ≈ 0.637.</span></li>
+        <li><strong>Change the dimension.</strong><span>In <i>d</i> dimensions the <a href="https://jmlr.org/papers/v14/cai13a.html">angle density</a> is proportional to sin<sup>d−2</sup> θ for <i>d</i> ≥ 2. To average sin θ I multiply by this weight and divide by the total weight. Writing I<sub>m</sub> for the integral of sin<sup>m</sup> θ from 0 to π gives s(d) = I<sub>d−1</sub> / I<sub>d−2</sub>.</span></li>
+        <li><strong>Read the curve backwards.</strong><span>The mean sine grows as directions cluster closer to a right angle. In three dimensions I get s(3) = (π/2) / 2 = π/4 ≈ 0.785. I solve s(d) = ŝ for each neighbourhood, then average the valid estimates.</span></li>
+      </ol>
+      <p>For a weighted mean sine of 0.70, I look between 2 and 3 on the curve. The local estimate is <strong>2.31</strong>.</p>
     </article>
     <aside class="id-reading-aside">
-      <section><h3>Implementation</h3><p>This is the two-vector ESSa statistic. The calibration is s(d) = Γ(d/2)² / [Γ((d+1)/2)Γ((d−1)/2)], with s(1) = 0. The lab inverts it continuously and averages valid local dimensions.</p></section>
-      <section><h3>Limitations</h3><p>Directional imbalance, curvature and noise can affect this calibration. An estimate beyond the calibration range is reported as unavailable, rather than silently capped.</p></section>
-      <section><h3>Example</h3><p>Choose a ball and raise its dimension. Inspect a vector pair: the displayed projection can look aligned even when the full-dimensional vectors are not.</p></section>
+      <section><h3>Implementation</h3><p>The ESSa reference curve simplifies to s(d) = Γ(d/2)² / [Γ((d+1)/2)Γ((d−1)/2)] for d &gt; 1. On a line every area vanishes, so s(1) = 0. The lab searches the interval from 1 to 24 by bisection.</p></section>
+      <section><h3>Limitations</h3><p>Uneven sampling of directions, curvature and noise can distort the angles. The lab omits neighbourhoods with skewness above s(24).</p></section>
+      <section><h3>Example</h3><p>Choose a ball and raise its dimension. Two vectors that look nearly parallel in the projection can make a wide angle in the full space. The pair inspector shows that angle.</p></section>
       <section><h3>Reference</h3><a class="id-source" href="https://lup.lub.lu.se/record/4622255">Low Bias Local Intrinsic Dimension Estimation from Expected Simplex Skewness ↗</a><p class="id-small">Johnsson, Soneson & Fontes · TPAMI 2015</p></section>
     </aside>
   </div>
+</section>
+<section id="experiment" data-id-lab data-method="ess" aria-label="Interactive dimensionality lab" tabindex="-1">
+  <p class="id-lab-loading">Computing distances…</p>
+  <noscript><p>Enable JavaScript to generate samples and estimate dimension. You can still read the derivation and references above.</p></noscript>
 </section>
 </main>
 <footer class="footer"><span>© 2026 <a href="/">lucia’s room</a></span><span> · <a href="/privacy/">privacy</a></span></footer>
@@ -54,7 +70,7 @@
 
   import('/assets/js/id-lab.js').catch(() => {
     const target = document.querySelector('[data-id-lab]');
-    target.innerHTML = '<p class="id-lab-loading" role="status">The interactive lab could not load. Please reload this page. The method guide below is still available.</p>';
+    target.innerHTML = '<p class="id-lab-loading" role="status">The interactive lab could not load. Please reload this page. The method guide above is still available.</p>';
   });
 </script>
 </body>

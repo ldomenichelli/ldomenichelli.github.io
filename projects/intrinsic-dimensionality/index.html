@@ -32,7 +32,7 @@
       Dividing the last distance by each of the first three gives ratios very close to one.
       The mean of their natural logarithms is about 0.02415. Its reciprocal is <strong>41.4</strong>.</p>
     <p>So 41.4 is one of the 240 numbers I average to get 3.02.
-      For the <a href="#id-pooled">pooled estimate</a>, the number I keep for point 37 is 0.02415.
+      For the <a href="#math-pooled">pooled estimate</a>, the number I keep for point 37 is 0.02415.
       I take the reciprocal only <em>after</em> averaging over all 240 neighbourhoods.</p>
   </div>
   <figure>
@@ -44,13 +44,13 @@
   <a href="#estimators">Estimators and references</a>
   <a href="#experiment">Point clouds</a>
   <a href="#comparison">Results</a>
-  <a href="#methods">Calculations</a>
 </nav>
 <section id="estimators" class="id-guide" aria-labelledby="guide-title">
   <h2 id="guide-title">Estimators and references</h2>
   <p>I’ve included <a href="#spectra">linear rank</a> here because it’s useful to compare the
     two quantities on a curved dataset. On a circle, for example, one angle fixes the position of
     a point, but it takes two principal directions to account for all the variance.</p>
+  <p>Select a <strong>bold method name</strong> to see how the formula follows from its assumptions.</p>
   <div class="id-guide-tools" hidden>
     <label for="id-guide-search">Search</label>
     <input id="id-guide-search" type="search" placeholder="Method or keyword" autocomplete="off">
@@ -64,14 +64,161 @@
     <table aria-label="Local distances and likelihoods">
       <thead><tr><th scope="col">Paper or method</th><th scope="col">Estimate</th><th scope="col">Assumptions and limits</th></tr></thead>
       <tbody>
-        <tr id="id-pettis"><th scope="row"><a href="https://doi.org/10.1109/TPAMI.1979.4766873">Pettis et al.</a></th><td>Estimate dimension from how the mean distance to a neighbour grows with its rank.</td><td>Pooling distances can hide regions of different dimension.</td></tr>
-        <tr id="id-mle"><th scope="row"><a href="https://www.stat.berkeley.edu/~bickel/mldim.pdf">Levina–Bickel maximum likelihood (MLE)</a></th><td>Average local estimates obtained by comparing each inner distance with the neighbourhood radius on a log scale.</td><td>The local Poisson model assumes nearly constant density within each ball.</td></tr>
-        <tr id="id-pooled"><th scope="row"><a href="https://www.inference.org.uk/mackay/dimension/">MacKay–Ghahramani pooled MLE</a></th><td>At a fixed neighbour count, take the harmonic mean of the local Levina–Bickel estimates.</td><td>Small local estimates have greater influence on this global value.</td></tr>
-        <tr id="id-hill"><th scope="row"><a href="https://doi.org/10.1145/2783258.2783405">Hill estimator of local intrinsic dimensionality (LID)</a></th><td>Invert the mean log ratio of a distance cutoff to the distances within it at one query point.</td><td>The lower tail of the distance distribution must follow a local power law.</td></tr>
-        <tr id="id-mom"><th scope="row"><a href="https://doi.org/10.1145/2783258.2783405">Method of moments (MoM)</a></th><td>Divide the mean neighbour distance by the gap between the outer radius and that mean.</td><td>Nearly equal distances make the denominator unstable.</td></tr>
-        <tr id="id-pwm"><th scope="row"><a href="https://doi.org/10.1145/2783258.2783405">Probability-weighted moments (PWM)</a></th><td>Weight each distance by a power of its empirical cumulative probability before matching the model moment.</td><td>Higher powers give the outermost neighbours more influence.</td></tr>
-        <tr id="id-rv"><th scope="row"><a href="https://doi.org/10.1145/2783258.2783405">Regular variation (RV)</a></th><td>Compare log probabilities at small radii to estimate the local growth exponent.</td><td>Very small radii can give empty counts and undefined logarithms.</td></tr>
-        <tr id="id-tle"><th scope="row"><a href="https://arxiv.org/abs/2209.14475">Tight locality estimator (TLE)</a></th><td>Expand balls from neighbours and their reflections, moving the centres to stay inside the query neighbourhood.</td><td>The number of pairwise calculations grows quadratically with the neighbour count.</td></tr>
+        <tr id="id-pettis"><th scope="row"><a class="id-derive" href="#math-pettis">Pettis et al.</a> <a class="id-paper" href="https://doi.org/10.1109/TPAMI.1979.4766873" aria-label="Paper for Pettis et al.">Paper ↗</a></th><td>Estimate dimension from how the mean distance to a neighbour grows with its rank.</td><td>Pooling distances can hide regions of different dimension.</td></tr>
+        <tr class="id-derivation" id="math-pettis">
+          <td colspan="3">
+            <article aria-labelledby="math-pettis-title">
+              <h3 id="math-pettis-title">How fast does the distance grow with rank?</h3>
+              <ol class="id-steps">
+                <li><strong>Count neighbours.</strong><span>On a small, nearly uniform patch of dimension <i>d</i>, the expected count inside radius <i>r</i> is about <i>Cr<sup>d</sup></i>. The constant C depends on the local density. Setting the count equal to rank <i>k</i> gives the rough rule rₖ ≈ (k/C)<sup>1/d</sup>.</span></li>
+                <li><strong>Turn the power into a slope.</strong><span>Average the distance to the kth neighbour across queries to get r̄ₖ. Plot log r̄ₖ against log k. Since log rₖ ≈ (log k − log C)/d, the reciprocal of the fitted slope gives a first estimate of d.</span></li>
+                <li><strong>Correct for small ranks.</strong><span>Under a local Poisson model, Crₖ<sup>d</sup> is the waiting time for the kth arrival at unit rate. It has a gamma distribution with shape k and rate 1. To get the expected distance, take its moment of order 1/d and divide by C<sup>1/d</sup>.</span></li>
+              </ol>
+              <div class="id-equation">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Expected distance to neighbour k equals C to the power minus one over d, times gamma of k plus one over d divided by gamma of k.">
+                  <mi>𝔼</mi><mo>[</mo><msub><mi>r</mi><mi>k</mi></msub><mo>]</mo><mo>=</mo><msup><mi>C</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mi>d</mi></mrow></msup>
+                  <mfrac><mrow><mi>Γ</mi><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>/</mo><mi>d</mi><mo>)</mo></mrow>
+                    <mrow><mi>Γ</mi><mo>(</mo><mi>k</mi><mo>)</mo></mrow></mfrac>
+                </math>
+              </div>
+              <p>To recover the power law, multiply r̄ₖ by k<sup>1/d</sup> Γ(k)/Γ(k + 1/d). Refit the slope and repeat with the new d. For example, if four times the rank doubles the mean radius, the initial slope is log 2 / log 4 = ½, giving d ≈ 2.</p>
+              <a href="#id-pettis" class="id-close">Close derivation ↑</a>
+            </article>
+          </td>
+        </tr>
+        <tr id="id-mle"><th scope="row"><a class="id-derive" href="/projects/intrinsic-dimensionality/mle/">Levina–Bickel maximum likelihood (MLE)</a> <a class="id-paper" href="https://www.stat.berkeley.edu/~bickel/mldim.pdf" aria-label="Paper for Levina–Bickel maximum likelihood (MLE)">Paper ↗</a></th><td>Average local estimates obtained by comparing each inner distance with the neighbourhood radius on a log scale.</td><td>The local Poisson model assumes nearly constant density within each ball.</td></tr>
+        <tr id="id-pooled"><th scope="row"><a class="id-derive" href="#math-pooled">MacKay–Ghahramani pooled MLE</a> <a class="id-paper" href="https://www.inference.org.uk/mackay/dimension/" aria-label="Paper for MacKay–Ghahramani pooled MLE">Paper ↗</a></th><td>At a fixed neighbour count, take the harmonic mean of the local Levina–Bickel estimates.</td><td>Small local estimates have greater influence on this global value.</td></tr>
+        <tr class="id-derivation" id="math-pooled">
+          <td colspan="3">
+            <article aria-labelledby="math-pooled-title">
+              <h3 id="math-pooled-title">Why does pooling give a harmonic mean?</h3>
+              <ol class="id-steps">
+                <li><strong>Keep the mean log ratio.</strong><span>For query i, call the average of log(rₖ / rⱼ) over j &lt; k <i>Lᵢ</i>. The <a href="/projects/intrinsic-dimensionality/mle/">local MLE</a> is d̂ᵢ = 1/Lᵢ.</span></li>
+                <li><strong>Fit one dimension to all the neighbourhoods.</strong><span>Each of the n valid queries contributes k − 1 log ratios. Adding their log likelihoods gives ℓ(d) = (k − 1)(n log d − d Σᵢ Lᵢ), up to a constant. Overlapping neighbourhoods share points, so this treats dependent fits as independent.</span></li>
+                <li><strong>Set the derivative to zero.</strong><span>Divide ℓ′(d) by k − 1 to get n/d − Σᵢ Lᵢ = 0. Solving for d and substituting Lᵢ = 1/d̂ᵢ gives the harmonic mean of the local estimates.</span></li>
+              </ol>
+              <div class="id-equation">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The pooled estimate is n divided by the sum of the reciprocals of the local estimates.">
+                  <mover><mi>d</mi><mo>^</mo></mover><mo>=</mo><mfrac><mi>n</mi><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>L</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo>
+                  <mfrac><mrow><mi>n</mi></mrow>
+                    <mrow><munder><mo>∑</mo><mi>i</mi></munder><mn>1</mn><mo>/</mo><msub><mover><mi>d</mi><mo>^</mo></mover><mi>i</mi></msub></mrow></mfrac>
+                </math>
+              </div>
+              <p>On the Swiss roll with k = 4, <a data-example href="?dataset=swissroll&amp;n=240&amp;k=4&amp;seed=42&amp;point=37#experiment">point 37</a> contributes 0.02415 to the mean of the Lᵢ. Across 240 points that mean is 0.4964, so the estimate is 1 / 0.4964 ≈ 2.01. Averaging the reciprocals gives 3.02.</p>
+              <a href="#id-pooled" class="id-close">Close derivation ↑</a>
+            </article>
+          </td>
+        </tr>
+        <tr id="id-hill"><th scope="row"><a class="id-derive" href="#math-hill">Hill estimator of local intrinsic dimensionality (LID)</a> <a class="id-paper" href="https://doi.org/10.1145/2783258.2783405" aria-label="Paper for Hill estimator of local intrinsic dimensionality (LID)">Paper ↗</a></th><td>Invert the mean log ratio of a distance cutoff to the distances within it at one query point.</td><td>The lower tail of the distance distribution must follow a local power law.</td></tr>
+        <tr class="id-derivation" id="math-hill">
+          <td colspan="3">
+            <article aria-labelledby="math-hill-title">
+              <h3 id="math-hill-title">Why average logarithms?</h3>
+              <ol class="id-steps">
+                <li><strong>Fix a cutoff R.</strong><span>Suppose a random neighbour distance r inside the cutoff follows P(r ≤ uR) = u<sup>d</sup> for 0 ≤ u ≤ 1. Smaller distances tell us about the lower tail of the distance distribution.</span></li>
+                <li><strong>Measure the log gap.</strong><span>Let Y = log(R/r). For y ≥ 0, the event Y ≥ y is the same as r ≤ R exp(−y). Substituting u = exp(−y) gives P(Y ≥ y) = exp(−dy).</span></li>
+                <li><strong>Read off the rate.</strong><span>This is an exponential distribution with mean 1/d. Replace its mean by the average of the m observed gaps and take its reciprocal.</span></li>
+              </ol>
+              <div class="id-equation">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Estimated dimension is m divided by the sum of the log ratios of R to each distance.">
+                  <mover><mi>d</mi><mo>^</mo></mover><mo>=</mo>
+                  <mfrac><mrow><mi>m</mi></mrow>
+                    <mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>log</mi><mo>(</mo><mi>R</mi><mo>/</mo><msub><mi>r</mi><mi>j</mi></msub><mo>)</mo></mrow></mfrac>
+                </math>
+              </div>
+              <p>With R = rₖ and the k − 1 strictly interior distances, this gives the local Levina–Bickel formula. Including the cutoff as an extra observation adds a zero gap but changes the numerator to k.</p>
+              <a href="#id-hill" class="id-close">Close derivation ↑</a>
+            </article>
+          </td>
+        </tr>
+        <tr id="id-mom"><th scope="row"><a class="id-derive" href="#math-mom">Method of moments (MoM)</a> <a class="id-paper" href="https://doi.org/10.1145/2783258.2783405" aria-label="Paper for Method of moments (MoM)">Paper ↗</a></th><td>Divide the mean neighbour distance by the gap between the outer radius and that mean.</td><td>Nearly equal distances make the denominator unstable.</td></tr>
+        <tr class="id-derivation" id="math-mom">
+          <td colspan="3">
+            <article aria-labelledby="math-mom-title">
+              <h3 id="math-mom-title">How does the mean distance give a dimension?</h3>
+              <ol class="id-steps">
+                <li><strong>Scale the distances.</strong><span>Divide a distance r by the cutoff R. In a uniformly sampled d-dimensional ball, U = r/R has distribution P(U ≤ u) = u<sup>d</sup> for 0 ≤ u ≤ 1.</span></li>
+                <li><strong>Find the first moment.</strong><span>Differentiate to get the density d · u<sup>d−1</sup>. Multiply by u and integrate from 0 to 1. This gives E[U] = ∫₀¹ d · u<sup>d</sup> du = d/(d + 1).</span></li>
+                <li><strong>Solve for d.</strong><span>The lab sets R = rₖ and averages all k distances, including rₖ, to get r̄. Equating r̄/R to d/(d + 1) gives r̄(d + 1) = Rd. Collecting the terms in d gives r̄ = (R − r̄)d.</span></li>
+              </ol>
+              <div class="id-equation">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Estimated dimension is the mean distance divided by the cutoff minus that mean.">
+                  <mover><mi>d</mi><mo>^</mo></mover><mo>=</mo>
+                  <mfrac><mrow><mover><mi>r</mi><mo>¯</mo></mover></mrow>
+                    <mrow><mi>R</mi><mo>−</mo><mover><mi>r</mi><mo>¯</mo></mover></mrow></mfrac>
+                </math>
+              </div>
+              <p>At <a data-example href="?dataset=swissroll&amp;n=240&amp;k=4&amp;seed=42&amp;point=37#experiment">point 37</a> on the Swiss roll with k = 4, r̄ ≈ 0.20312 and R ≈ 0.20682. The gap is only 0.00370, which explains the large local estimate of about 54.9.</p>
+              <a href="#id-mom" class="id-close">Close derivation ↑</a>
+            </article>
+          </td>
+        </tr>
+        <tr id="id-pwm"><th scope="row"><a class="id-derive" href="#math-pwm">Probability-weighted moments (PWM)</a> <a class="id-paper" href="https://doi.org/10.1145/2783258.2783405" aria-label="Paper for Probability-weighted moments (PWM)">Paper ↗</a></th><td>Weight each distance by a power of its empirical cumulative probability before matching the model moment.</td><td>Higher powers give the outermost neighbours more influence.</td></tr>
+        <tr class="id-derivation" id="math-pwm">
+          <td colspan="3">
+            <article aria-labelledby="math-pwm-title">
+              <h3 id="math-pwm-title">What changes when the distances get different weights?</h3>
+              <ol class="id-steps">
+                <li><strong>Assign a probability to each distance.</strong><span>For a cutoff R, use the local model F(r) = (r/R)<sup>d</sup>. If r follows this continuous distribution, U = F(r) is uniform on [0, 1] and r = R U<sup>1/d</sup>.</span></li>
+                <li><strong>Compute a weighted moment.</strong><span>Choose a power p ≥ 0 and weight r by U<sup>p</sup>. Its weighted moment is M = E[r U<sup>p</sup>] = R ∫₀¹ u<sup>p+1/d</sup> du = R / (p + 1 + 1/d).</span></li>
+                <li><strong>Replace probabilities by ranks.</strong><span>With k sorted distances, one simple choice is to approximate F(rⱼ) by j/k. Average the products rⱼ(j/k)<sup>p</sup> to get M̂. Rearrange M(p + 1 + 1/d) = R to isolate M/d, then substitute the sample moment M̂.</span></li>
+              </ol>
+              <div class="id-equation">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Estimated dimension is the sample weighted moment divided by R minus p plus one times that moment.">
+                  <mover><mi>d</mi><mo>^</mo></mover><mo>=</mo>
+                  <mfrac><mrow><mover><mi>M</mi><mo>^</mo></mover></mrow>
+                    <mrow><mi>R</mi><mo>−</mo><mo>(</mo><mi>p</mi><mo>+</mo><mn>1</mn><mo>)</mo><mover><mi>M</mi><mo>^</mo></mover></mrow></mfrac>
+                </math>
+              </div>
+              <p>With p = 0 all weights are one and M̂ is the ordinary mean distance. The formula reduces to the method of moments.</p>
+              <a href="#id-pwm" class="id-close">Close derivation ↑</a>
+            </article>
+          </td>
+        </tr>
+        <tr id="id-rv"><th scope="row"><a class="id-derive" href="#math-rv">Regular variation (RV)</a> <a class="id-paper" href="https://doi.org/10.1145/2783258.2783405" aria-label="Paper for Regular variation (RV)">Paper ↗</a></th><td>Compare log probabilities at small radii to estimate the local growth exponent.</td><td>Very small radii can give empty counts and undefined logarithms.</td></tr>
+        <tr class="id-derivation" id="math-rv">
+          <td colspan="3">
+            <article aria-labelledby="math-rv-title">
+              <h3 id="math-rv-title">How do local counts reveal a power law?</h3>
+              <ol class="id-steps">
+                <li><strong>Compare two small radii.</strong><span>Let F(r) be the probability of falling inside radius r. Regular variation means F(ar)/F(r) tends to a<sup>d</sup> as r approaches zero for any fixed multiplier a &gt; 1.</span></li>
+                <li><strong>Cancel the sampling density.</strong><span>If F(r) ≈ Cr<sup>d</sup>, the ratio is approximately C(ar)<sup>d</sup> / (Cr<sup>d</sup>) = a<sup>d</sup>. Taking logarithms gives log F(ar) − log F(r) ≈ d log a.</span></li>
+                <li><strong>Use the observed counts.</strong><span>Both empirical probabilities use the same sample size, so it cancels too. Write N(r) for the number of neighbours within radius r. Dividing the change in log count by the change in log radius gives one estimate. Several such increments can also be combined.</span></li>
+              </ol>
+              <div class="id-equation">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Estimated dimension is the logarithm of the ratio of counts divided by the logarithm of the radius multiplier.">
+                  <mover><mi>d</mi><mo>^</mo></mover><mo>=</mo>
+                  <mfrac><mrow><mi>log</mi><mo>[</mo><mi>N</mi><mo>(</mo><mi>a</mi><mi>r</mi><mo>)</mo><mo>/</mo><mi>N</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>]</mo></mrow>
+                    <mrow><mi>log</mi><mi>a</mi></mrow></mfrac>
+                </math>
+              </div>
+              <p>If doubling the radius raises the count from 5 to 20, the estimate is log(20/5) / log 2 = 2.</p>
+              <a href="#id-rv" class="id-close">Close derivation ↑</a>
+            </article>
+          </td>
+        </tr>
+        <tr id="id-tle"><th scope="row"><a class="id-derive" href="#math-tle">Tight locality estimator (TLE)</a> <a class="id-paper" href="https://arxiv.org/abs/2209.14475" aria-label="Paper for Tight locality estimator (TLE)">Paper ↗</a></th><td>Expand balls from neighbours and their reflections, moving the centres to stay inside the query neighbourhood.</td><td>The number of pairwise calculations grows quadratically with the neighbour count.</td></tr>
+        <tr class="id-derivation" id="math-tle">
+          <td colspan="3">
+            <article aria-labelledby="math-tle-title">
+              <h3 id="math-tle-title">How can a moving ball measure dimension?</h3>
+              <ol class="id-steps">
+                <li><strong>Rescale the neighbourhood.</strong><span>Move the query to zero and divide all offsets by rₖ. For every ordered pair of distinct neighbours u and v, start a ball at c = u. Then repeat from the reflection c = −u.</span></li>
+                <li><strong>Find when the ball reaches v.</strong><span>As the radius t grows from 0 to 1, move the centre to (1 − t)c. The ball stays inside the unit ball since (1 − t)‖c‖ + t ≤ 1. First contact occurs when ‖v − (1 − t)c‖ = t.</span></li>
+                <li><strong>Fit the contact radii.</strong><span>If mass grows like t<sup>d</sup>, the model density is d · t<sup>d−1</sup>. The m = 2k(k − 1) contacts give a log likelihood m log d + (d − 1)Σ log t. Set its derivative m/d + Σ log t to zero and use −log t = log(1/t). The contacts share points, so they are dependent.</span></li>
+              </ol>
+              <div class="id-equation">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Estimated dimension is the number of contacts divided by the sum of the logarithms of the reciprocal contact radii.">
+                  <mover><mi>d</mi><mo>^</mo></mover><mo>=</mo>
+                  <mfrac><mrow><mi>m</mi></mrow>
+                    <mrow><munder><mo>∑</mo><mi>i</mi></munder><mi>log</mi><mo>(</mo><mn>1</mn><mo>/</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo></mrow></mfrac>
+                </math>
+              </div>
+              <p>On a line, neighbours at ½ and 1 give contacts 1, 1, ¼ and ¾. The local estimate is 4 / log(16/3) ≈ 2.39. The lab averages the valid local estimates.</p>
+              <a href="#id-tle" class="id-close">Close derivation ↑</a>
+            </article>
+          </td>
+        </tr>
         <tr id="id-bayesian-lid"><th scope="row"><a href="https://doi.org/10.1016/j.is.2025.102668">Bayesian LID</a></th><td>Combine a prior on local dimension with a likelihood for the nearest distances at each query.</td><td>With very few neighbours the prior can dominate the estimate.</td></tr>
         <tr id="id-geomle"><th scope="row"><a href="https://proceedings.mlr.press/v101/gomtsyan19a.html">Geometry-aware MLE (GeoMLE)</a></th><td>Fit a polynomial to estimates at several neighbourhood sizes and extrapolate to zero radius.</td><td>The intercept depends on the fitted range and polynomial degree.</td></tr>
         <tr id="id-haro"><th scope="row"><a href="https://doi.org/10.1007/s11263-008-0144-6">Translated Poisson mixture</a></th><td>Model the effect of noise on local counts to estimate dimension and density for multiple strata.</td><td>The correction depends on a model for how noise perturbs distances.</td></tr>
@@ -88,7 +235,7 @@
         <tr id="id-mfsa"><th scope="row"><a href="https://peerj.com/articles/cs-790/">Median FSA (mFSA and cmFSA)</a></th><td>Take the median of local doubling estimates and optionally correct finite-sample bias using simulated data.</td><td>The corrected version depends on how well the calibration data represent the sample.</td></tr>
         <tr id="id-mind"><th scope="row"><a href="https://doi.org/10.1007/s10994-012-5294-7">Minimum neighbour distance (MiND_ML)</a></th><td>Fit the likelihood of the nearest distance divided by the radius enclosing a fixed number of interior neighbours.</td><td>The model treats the interior points as uniform samples from a ball.</td></tr>
         <tr id="id-mind-kl"><th scope="row"><a href="https://doi.org/10.1007/s10994-012-5294-7">Minimum neighbour distance (MiND_KL)</a></th><td>Choose the simulated dimension whose normalised nearest distances minimise Kullback–Leibler divergence from the observed distribution.</td><td>Each candidate dimension needs a reference sample of matching size.</td></tr>
-        <tr id="id-twonn"><th scope="row"><a href="https://www.nature.com/articles/s41598-017-11873-y">Two nearest neighbours (TwoNN)</a></th><td>Fit the Pareto slope of second-to-first distance ratios by linear regression on log axes.</td><td>Noise at the first two neighbour distances can dominate the slope.</td></tr>
+        <tr id="id-twonn"><th scope="row"><a class="id-derive" href="/projects/intrinsic-dimensionality/twonn/">Two nearest neighbours (TwoNN)</a> <a class="id-paper" href="https://www.nature.com/articles/s41598-017-11873-y" aria-label="Paper for Two nearest neighbours (TwoNN)">Paper ↗</a></th><td>Fit the Pareto slope of second-to-first distance ratios by linear regression on log axes.</td><td>Noise at the first two neighbour distances can dominate the slope.</td></tr>
         <tr id="id-twonn-mle"><th scope="row"><a href="https://www.nature.com/articles/s41598-022-20991-1">TwoNN likelihood</a></th><td>The uncorrected Pareto fit inverts the mean log ratio of second to first neighbour distances.</td><td>Ratios close to one throughout the sample make the estimate unstable.</td></tr>
         <tr id="id-bayesian-twonn"><th scope="row"><a href="https://www.nature.com/articles/s41598-022-20991-1">Bayesian TwoNN</a></th><td>Update a gamma prior on the common dimension using the sum of log distance ratios.</td><td>Overlapping neighbourhoods can make independence-based credible intervals too narrow.</td></tr>
         <tr id="id-hidalgo"><th scope="row"><a href="https://www.nature.com/articles/s41598-020-72222-0">Heterogeneous intrinsic dimension algorithm (Hidalgo)</a></th><td>Fit a mixture of TwoNN distributions and encourage nearby points to share a component.</td><td>Neighbour agreement can blur boundaries between intersecting manifolds.</td></tr>
@@ -119,7 +266,7 @@
     <table aria-label="Angles and separability">
       <thead><tr><th scope="col">Paper or method</th><th scope="col">Estimate</th><th scope="col">Assumptions and limits</th></tr></thead>
       <tbody>
-        <tr id="id-ess"><th scope="row"><a href="https://doi.org/10.1109/TPAMI.2014.2343220">Expected simplex skewness (ESSa, ESSb)</a></th><td>Compare the shape of simplices built from centred neighbours with isotropic reference values. I use the area-based ESSa here.</td><td>Uneven sampling of directions affects the inversion even on a flat patch.</td></tr>
+        <tr id="id-ess"><th scope="row"><a class="id-derive" href="/projects/intrinsic-dimensionality/ess/">Expected simplex skewness (ESSa, ESSb)</a> <a class="id-paper" href="https://doi.org/10.1109/TPAMI.2014.2343220" aria-label="Paper for Expected simplex skewness (ESSa, ESSb)">Paper ↗</a></th><td>Compare the shape of simplices built from centred neighbours with isotropic reference values. I use the area-based ESSa here.</td><td>Uneven sampling of directions affects the inversion even on a flat patch.</td></tr>
         <tr id="id-abid"><th scope="row"><a href="https://arxiv.org/abs/2006.12880">Angle-based intrinsic dimensionality (ABID)</a></th><td>Take the reciprocal mean of squared cosines between directions from the query to its neighbours, including self-pairs.</td><td>The diagonal contributes one per neighbour and pulls estimates down in small samples.</td></tr>
         <tr id="id-rabid"><th scope="row"><a href="https://arxiv.org/abs/2006.12880">Raw ABID (RABID)</a></th><td>Exclude self-pairs from the squared-cosine average before taking its reciprocal.</td><td>Nearly perpendicular directions can give estimates larger than the ambient dimension.</td></tr>
         <tr id="id-angles-variance"><th scope="row"><a href="https://arxiv.org/abs/1805.01577">Díaz–Quiroz–Velasco angle variance</a></th><td>Match the local mean squared deviation from a right angle to its theoretical value on a sphere of directions.</td><td>The neighbours must sample enough directions in the tangent space.</td></tr>
@@ -137,7 +284,7 @@
       <tbody>
         <tr id="id-box"><th scope="row"><a href="https://www.sciencedirect.com/science/article/pii/0375960189908542">Box-counting dimension (D₀)</a></th><td>Fit the slope of log occupied box count against log inverse box width.</td><td>Once each point has its own box, finer grids give a flat curve.</td></tr>
         <tr id="id-information"><th scope="row"><a href="https://static.renyi.hu/renyi_cikkek/1959_on_the_dimension_and_entropy_of_probability_distributions.pdf">Information dimension (D₁)</a></th><td>Track how the Shannon entropy of box probabilities grows with log inverse box width.</td><td>Rare boxes are easy to miss in a small sample.</td></tr>
-        <tr id="id-correlation"><th scope="row"><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.50.346">Grassberger–Procaccia correlation dimension (D₂, CorrInt)</a></th><td>Fit the log–log slope of the fraction of distinct pairs within a radius as that radius grows.</td><td>Dense regions contribute disproportionately many pairs.</td></tr>
+        <tr id="id-correlation"><th scope="row"><a class="id-derive" href="/projects/intrinsic-dimensionality/correlation/">Grassberger–Procaccia correlation dimension (D₂, CorrInt)</a> <a class="id-paper" href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.50.346" aria-label="Paper for Grassberger–Procaccia correlation dimension (D₂, CorrInt)">Paper ↗</a></th><td>Fit the log–log slope of the fraction of distinct pairs within a radius as that radius grows.</td><td>Dense regions contribute disproportionately many pairs.</td></tr>
         <tr id="id-renyi"><th scope="row"><a href="https://www.sciencedirect.com/science/article/pii/016727898390235X">Generalised Rényi dimensions (D<sub>q</sub>)</a></th><td>Measure entropy growth across finer grids, varying the order <i>q</i> to change how strongly each box probability counts.</td><td>High orders can make a few dense boxes dominate the fit.</td></tr>
         <tr id="id-morisita"><th scope="row"><a href="https://arxiv.org/abs/1408.0369">Multipoint Morisita estimator (MINDID)</a></th><td>Track how often groups of distinct points share a box, relative to uniform sampling, as boxes shrink.</td><td>Each fitted scale needs at least one box containing a full group.</td></tr>
         <tr id="id-packing"><th scope="row"><a href="https://papers.nips.cc/paper_files/paper/2002/hash/1177967c7957072da3dc1db4ceb30e7a-Abstract.html">Kégl’s packing numbers</a></th><td>Estimate how the largest possible subset of mutually separated points grows as the minimum separation shrinks.</td><td>The greedy approximation depends on point order, so it averages over permutations.</td></tr>
@@ -193,7 +340,7 @@
         <tr id="id-fo"><th scope="row"><a href="https://scikit-dimension.readthedocs.io/en/stable/skdim.id.lPCA.html">Fukunaga–Olsen (FO)</a></th><td>Keep eigenvalues exceeding a chosen fraction of the largest eigenvalue.</td><td>One dominant direction can suppress weaker genuine directions.</td></tr>
         <tr id="id-fan"><th scope="row"><a href="https://arxiv.org/abs/1002.2050">Fan et al.</a></th><td>Combine spectra from local patches and look for a drop separating signal from residual variance.</td><td>Aggregating the spectra can hide changes of dimension across patches.</td></tr>
         <tr id="id-rank95"><th scope="row"><a href="https://scikit-dimension.readthedocs.io/en/stable/skdim.id.lPCA.html">Cumulative variance (PCA 95%)</a></th><td>Keep the smallest number of principal components that explain at least the chosen fraction of total variance.</td><td>A small change in the threshold can add a whole axis.</td></tr>
-        <tr id="id-pca"><th scope="row"><a href="https://ganguli-gang.stanford.edu/pdf/17.theory.measurement.pdf">Participation ratio (PR)</a></th><td>For variance shares <i>pᵢ</i>, compute 1 / Σ <i>pᵢ</i>². Equal shares on three axes give a value of three.</td><td>Curvature can spread variance over several global directions.</td></tr>
+        <tr id="id-pca"><th scope="row"><a class="id-derive" href="/projects/intrinsic-dimensionality/pca/">Participation ratio (PR)</a> <a class="id-paper" href="https://ganguli-gang.stanford.edu/pdf/17.theory.measurement.pdf" aria-label="Paper for Participation ratio (PR)">Paper ↗</a></th><td>For variance shares <i>pᵢ</i>, compute 1 / Σ <i>pᵢ</i>². Equal shares on three axes give a value of three.</td><td>Curvature can spread variance over several global directions.</td></tr>
         <tr id="id-effective"><th scope="row"><a href="https://eurasip.org/Proceedings/Eusipco/Eusipco2007/Papers/a5p-h05.pdf">Effective rank</a></th><td>Exponentiate the Shannon entropy of the normalised singular values. Here the matrix is the covariance matrix.</td><td>Applying the same definition to the data matrix gives different weights.</td></tr>
         <tr id="id-stable"><th scope="row"><a href="https://tropp.caltech.edu/conf/Tro09-Column-Subset.pdf">Stable rank</a></th><td>For a centred data matrix, divide total variance by the variance in the first principal component.</td><td>The leading direction alone determines the denominator.</td></tr>
         <tr id="id-gap"><th scope="row"><a href="https://scikit-dimension.readthedocs.io/en/stable/skdim.id.lPCA.html">Maximum eigengap ratio</a></th><td>Cut the ordered spectrum at its largest ratio of consecutive positive eigenvalues.</td><td>Very small trailing eigenvalues can produce a spurious gap.</td></tr>
@@ -238,7 +385,7 @@
       </tbody>
     </table>
   </details>
-  <p class="id-bibliography">The names link to the papers and documentation. I also used
+  <p class="id-bibliography">I also used
     <a href="https://arxiv.org/abs/2507.13887"><cite>A Survey of Dimension Estimation Methods</cite></a>
     and the <a href="https://scikit-dimension.readthedocs.io/en/stable/">scikit-dimension documentation</a>.
     Values marked <strong>Lab</strong> refer to the current sample below.</p>
@@ -253,16 +400,6 @@
   <p class="id-lab-loading">Computing distances…</p>
   <noscript><p>Enable JavaScript to generate samples and estimate dimension. The methods and references are available above.</p></noscript>
 </section>
-</section>
-<section id="methods" aria-labelledby="methods-title">
-  <h2 id="methods-title">Calculations</h2>
-  <p id="algorithmGrid">I’ve written out the calculations for
-    <a href="/projects/intrinsic-dimensionality/mle/">Levina–Bickel MLE</a>,
-    <a href="/projects/intrinsic-dimensionality/ess/">expected simplex skewness</a>,
-    <a href="/projects/intrinsic-dimensionality/twonn/">TwoNN</a>,
-    <a href="/projects/intrinsic-dimensionality/correlation/">correlation dimension</a> and the
-    <a href="/projects/intrinsic-dimensionality/pca/">participation ratio</a>.
-    These links keep the sample and settings you’re using here.</p>
 </section>
 <a class="id-back-to-top" href="#top">Back to the top ↑</a>
 </main>

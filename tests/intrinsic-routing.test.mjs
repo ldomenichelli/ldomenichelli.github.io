@@ -10,6 +10,7 @@ function file(path) {
 }
 
 const methods = ['mle', 'ess', 'twonn', 'correlation', 'pca'];
+const inlineNotes = ['pettis', 'pooled', 'hill', 'mom', 'pwm', 'rv', 'tle'];
 
 test('the five worked examples have distinct standalone routes', () => {
   assert.deepEqual(ID_ALGORITHMS.map((algorithm) => algorithm.key).sort(), [...methods].sort());
@@ -32,6 +33,9 @@ test('all 22 measurements link to a worked example or a section of the estimator
     assert.ok(label && scope, key);
     if (methods.includes(key)) {
       assert.equal(href, `/projects/intrinsic-dimensionality/${key}/`);
+    } else if (inlineNotes.includes(key)) {
+      assert.equal(href, `/projects/intrinsic-dimensionality/#math-${key}`);
+      assert.ok(html.includes(`id="math-${key}"`));
     } else {
       assert.equal(href, `/projects/intrinsic-dimensionality/#${fragment}`);
       assert.ok(html.includes(`id="${fragment}"`), `missing overview anchor for ${key}`);
@@ -48,7 +52,7 @@ test('guide entries have distinct anchors, a source, an explanation and a limita
     for (const [, id, row] of rows) {
       assert.ok(!ids.has(id), id);
       ids.add(id);
-      assert.match(row, /<th scope="row"><a href="https:\/\/[^"]+">.+?<\/a><\/th><td>.+?<\/td><td>.+?<\/td>/);
+      assert.match(row, /<th scope="row">.*?<a [^>]*href="https:\/\/[^"]+"[^>]*>.+?<\/a><\/th><td>.+?<\/td><td>.+?<\/td>/);
     }
   }
   assert.equal(ids.size, 90);
@@ -67,6 +71,9 @@ test('the example link reproduces the four distances and both ways of averaging'
   assert.deepEqual(four.cache[index].slice(0, 4).map(n => n.distance.toFixed(4)),
     ['0.2004', '0.2013', '0.2039', '0.2068']);
   assert.equal(four.mle.localValues[index].toFixed(1), '41.4');
+  assert.equal(four.mom.localValues[index].toFixed(1), '54.9');
+  assert.equal((1 / four.pooled.value).toFixed(4), '0.4964');
+  assert.deepEqual([four.twonn, four.twonnMle].map(r => r.value.toFixed(2)), ['1.89', '1.90']);
   const sixteen = estimateAll(points, 16, {cache: four.cache});
   assert.deepEqual([four.mle, four.pooled, sixteen.mle, sixteen.pooled].map(r => r.value.toFixed(2)),
     ['3.02', '2.01', '2.33', '2.09']);
@@ -87,13 +94,30 @@ test('both builds link the embeddings and seminar notes to sections of the noteb
   }
 });
 
-test('the laboratory overview loads the shared entry point and provides a method directory', () => {
+test('method names lead to worked derivations and retain separate paper links', () => {
   const html = file('projects/intrinsic-dimensionality/index.html');
   assert.match(html, /assets\/js\/id-lab\.js/);
-  assert.match(html, /id="algorithmGrid"/);
+  assert.doesNotMatch(html, /algorithmGrid|#methods|>Calculations</);
   assert.match(html, /data-id-lab/);
   assert.match(html, /id="estimators"/);
-  for (const { href } of ID_ALGORITHMS) assert.ok(html.includes(`href="${href}"`), href);
+  for (const key of [...methods, ...inlineNotes]) {
+    const row = html.split(`<tr id="id-${key}">`)[1].split('</tr>')[0];
+    const href = ID_ALGORITHMS.find(page => page.key === key)?.href || '#math-' + key;
+    assert.ok(row.includes(`class="id-derive" href="${href}"`), key);
+    assert.match(row, /class="id-paper" href="https:\/\//);
+    if (inlineNotes.includes(key)) {
+      const note = html.split(`id="math-${key}">`)[1].split('</tr>')[0];
+      assert.equal(note.match(/<li>/g).length, 3);
+      assert.match(note, /<math [^>]*aria-label=/);
+      assert.ok(note.includes(`href="#id-${key}"`));
+    }
+  }
+});
+
+test('the published notebook contains the same derivations and navigation', () => {
+  const paths = ['assets/js/id-guide.js', 'assets/js/id-algorithms.js', 'assets/css/intrinsic-lab.css',
+    'projects/intrinsic-dimensionality/index.html', ...methods.map(key => `projects/intrinsic-dimensionality/${key}/index.html`)];
+  for (const path of paths) assert.equal(file(path), file('public/' + path), path);
 });
 
 for (const method of methods) {
@@ -103,6 +127,10 @@ for (const method of methods) {
     assert.match(html, /data-id-lab/);
     assert.match(html, new RegExp(`data-method="${method}"`));
     assert.match(html, /id="algorithmSwitch"/);
+    const beforeExperiment = html.split('id="experiment"')[0];
+    assert.match(beforeExperiment, /id="method-guide"/);
+    assert.match(beforeExperiment, /<ol class="id-steps">/);
+    assert.match(beforeExperiment, /<math [^>]*aria-label=/);
     assert.match(html, new RegExp(`rel="canonical"[^>]+/projects/intrinsic-dimensionality/${method}/`));
   });
 }

@@ -24,26 +24,42 @@
   <p>At a fixed radius, points sampled on a plane tend to lie closer to the edge of the neighbourhood than points sampled on a line. The estimate uses this difference.</p>
 </header>
 <nav id="algorithmSwitch" class="id-method-nav" aria-label="Choose an estimator"><a class="id-method-link" href="/projects/intrinsic-dimensionality/">Overview</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/mle/">MLE</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/ess/">ESS</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/twonn/">TwoNN</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/correlation/">Correlation</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/pca/">PCA / PR</a></nav>
-<section id="experiment" data-id-lab data-method="mle" aria-label="Interactive dimensionality lab" tabindex="-1">
-  <p class="id-lab-loading">Computing distances…</p>
-  <noscript><p>Enable JavaScript to generate samples and estimate dimension. You can still read the methods and their references below.</p></noscript>
-</section>
 <section class="id-reading" id="method-guide" aria-labelledby="guide-title">
-  <div class="id-section-heading"><div><h2 id="guide-title">Log ratios of neighbour distances</h2></div><a href="#experiment" class="id-small">Back to the experiment ↑</a></div>
+  <div class="id-section-heading"><div><h2 id="guide-title">Log ratios of neighbour distances</h2></div><a href="#experiment" class="id-small">Try it in the lab ↓</a></div>
   <div class="id-reading-grid">
     <article class="id-explainer">
-      <p>Write Tⱼ for the distance from the query to its jth neighbour. I use the last neighbour to set the radius and the others to estimate the dimension.</p>
-      <div class="id-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Estimated local dimension equals k minus one divided by the sum of log ratios of kth to jth neighbour distance."><mrow><mover><mi>d</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>log</mi><mfrac><msub><mi>T</mi><mi>k</mi></msub><msub><mi>T</mi><mi>j</mi></msub></mfrac></mrow></mfrac></mrow></math></div>
-      <p class="id-formula-note">Tⱼ is the distance to neighbour j; Tₖ is the neighbourhood radius.</p>
-      <ol class="id-steps"><li><strong>Choose a neighbourhood.</strong><span>Sort the distances from the selected point to its k nearest neighbours.</span></li><li><strong>Measure relative spacing.</strong><span>Compare each inner radius with the outer radius through log(Tₖ / Tⱼ).</span></li><li><strong>Invert and aggregate.</strong><span>Estimate each point locally, then take the arithmetic mean of the valid estimates.</span></li></ol>
+      <p>I draw a ball around one point and stop when I reach its <i>k</i>th neighbour, at distance rₖ. Why take logarithms of the other <i>k</i> − 1 distances relative to rₖ?</p>
+      <ol class="id-steps">
+        <li><strong>Start with the volume.</strong><span>Assume uniform sampling on a flat patch of dimension <i>d</i>. Halving the radius keeps half the length on a line and a quarter of the area on a plane. In general, a randomly chosen inner neighbour at distance <i>r</i> satisfies P(r ≤ u rₖ) = u<sup>d</sup> for 0 ≤ u ≤ 1.</span></li>
+        <li><strong>Turn the power into an exponential.</strong><span>Set Z = ln(rₖ / r). For z ≥ 0, the event Z ≥ z means r ≤ e<sup>−z</sup> rₖ. Substituting u = e<sup>−z</sup> gives P(Z ≥ z) = e<sup>−dz</sup>, so Z has density d e<sup>−dz</sup>.</span></li>
+        <li><strong>Find the most likely dimension.</strong><span>Given rₖ, the inner points are independent before sorting. Multiplying their densities and taking the logarithm gives ℓ(d) = (k − 1) ln d − dS, up to a constant, where S is the sum of the log ratios. For S &gt; 0 the derivative ℓ′(d) = (k − 1) / d − S changes from positive to negative when d = (k − 1) / S.</span></li>
+      </ol>
+      <div class="id-equation">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The local dimension estimate is k minus one divided by the sum of the natural log ratios of the outer radius to each inner distance.">
+          <mover><mi>d</mi><mo>^</mo></mover><mo>=</mo>
+          <mfrac>
+            <mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow>
+            <mrow>
+              <munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover>
+              <mi>ln</mi><mfrac><msub><mi>r</mi><mi>k</mi></msub><msub><mi>r</mi><mi>j</mi></msub></mfrac>
+            </mrow>
+          </mfrac>
+        </math>
+      </div>
+      <p>At <a data-example href="?dataset=swissroll&amp;n=240&amp;k=4&amp;seed=42&amp;point=37#experiment">point 37</a> on the Swiss roll (240 points, seed 42, k = 4), the three log ratios add up to 0.03145 + 0.02682 + 0.01419 ≈ 0.07246. The neighbours are almost equally far away, so the estimate is large. I get 3 / 0.07246 ≈ <strong>41.4</strong>.</p>
+      <p>Averaging the 240 local estimates gives <strong>3.02</strong>. For the <a href="/projects/intrinsic-dimensionality/#math-pooled">pooled MLE</a> I average the log ratios first, then take one reciprocal. This gives <strong>2.01</strong>.</p>
     </article>
     <aside class="id-reading-aside">
-      <section><h3>Implementation</h3><p>The displayed MLE uses the k − 1 numerator and an arithmetic mean of local estimates. Other bias corrections and aggregation rules produce different values.</p></section>
-      <section><h3>Limitations</h3><p>Large neighbourhoods can cross bends or density changes. Very small ones are noisy; duplicate points make some distance ratios undefined.</p></section>
-      <section><h3>Example</h3><p>Start with a line and no noise. Add a little noise, then increase k: the scale you inspect changes what the estimator sees.</p></section>
-      <section><h3>Reference</h3><a class="id-source" href="https://papers.nips.cc/paper_files/paper/2004/hash/74934548253bcab8490ebd74afed7031-Abstract.html">Maximum Likelihood Estimation of Intrinsic Dimension ↗</a><p class="id-small">Levina & Bickel · NeurIPS 2004</p></section>
+      <section><h3>Implementation</h3><p>The lab excludes a neighbourhood if any distance is zero or the mean log ratio is indistinguishable from zero at machine precision.</p></section>
+      <section><h3>Limitations</h3><p>Large neighbourhoods can cross bends or density changes. Very small ones give noisy estimates.</p></section>
+      <section><h3>Example</h3><p>Start with a line and no noise. Add a little noise, then increase k. How does the scale affect the estimate?</p></section>
+      <section><h3>References</h3><a class="id-source" href="https://papers.nips.cc/paper_files/paper/2004/hash/74934548253bcab8490ebd74afed7031-Abstract.html">Maximum Likelihood Estimation of Intrinsic Dimension ↗</a><p class="id-small">Levina & Bickel · NeurIPS 2004</p><a class="id-source" href="https://www.inference.org.uk/mackay/dimension/">Pooling the local estimates ↗</a><p class="id-small">MacKay & Ghahramani · 2005</p></section>
     </aside>
   </div>
+</section>
+<section id="experiment" data-id-lab data-method="mle" aria-label="Interactive dimensionality lab" tabindex="-1">
+  <p class="id-lab-loading">Computing distances…</p>
+  <noscript><p>Enable JavaScript to generate samples and estimate dimension. You can still read the derivation and references above.</p></noscript>
 </section>
 </main>
 <footer class="footer"><span>© 2026 <a href="/">lucia’s room</a></span><span> · <a href="/privacy/">privacy</a></span></footer>
@@ -54,7 +70,7 @@
 
   import('/assets/js/id-lab.js').catch(() => {
     const target = document.querySelector('[data-id-lab]');
-    target.innerHTML = '<p class="id-lab-loading" role="status">The interactive lab could not load. Please reload this page. The method guide below is still available.</p>';
+    target.innerHTML = '<p class="id-lab-loading" role="status">The interactive lab could not load. Please reload this page. The method guide above is still available.</p>';
   });
 </script>
 </body>

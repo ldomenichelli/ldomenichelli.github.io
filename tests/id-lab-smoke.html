@@ -81,6 +81,26 @@
           search.value = value;
           search.dispatchEvent(new win.Event('input', { bubbles: true }));
         };
+        assert(!doc.querySelector('#methods, a[href$="#methods"]'), 'there is no separate calculations section or menu link');
+        query('Pettis');
+        const note = doc.getElementById('math-pettis');
+        assert(visible().length === 1 && guide.querySelector('#id-pettis .id-paper').hostname === 'doi.org',
+          'the guide counts methods and keeps paper links separate');
+        guide.querySelector('#id-pettis .id-derive').click();
+        await waitFor(() => note.getClientRects().length && note.querySelectorAll('li').length === 3,
+          'the method name opens its derivation under the row');
+        assert(doc.documentElement.scrollWidth <= width + 1, 'the derivation fits the viewport');
+        query('MLE');
+        assert(!note.getClientRects().length, 'filtering out a method hides its open derivation');
+        lab.querySelector('[data-estimator="mom"] a').click();
+        await waitFor(() => doc.getElementById('math-mom').getClientRects().length && !search.value,
+          'a result opens the matching derivation even when the guide was filtered');
+        query('Pettis');
+        lab.querySelector('[data-estimator="mom"] a').click();
+        await waitFor(() => !search.value && doc.getElementById('math-mom').getClientRects().length,
+          'selecting the same result again reveals it after another search');
+        guide.querySelector('#math-mom .id-close').click();
+        await waitFor(() => !guide.querySelector('.id-derivation:target'), 'closing the derivation returns to its method');
         query('FLIPD');
         assert(visible().length === 1 && visible()[0].id === 'id-flipd', 'search opens the matching family');
         query('not a real method name');
@@ -179,8 +199,8 @@
       await set('dataset', 'swissroll');
       assert(Number.isFinite(numericEstimate()), 'curved manifold experiment calculates successfully');
 
-      const links = [...doc.querySelectorAll('#algorithmGrid a, #algorithmSwitch a')];
-      assert(ID_ALGORITHMS.every(({ href }) => links.some(link => link.pathname === href)), 'all five worked examples are reachable from the navigation');
+      const links = [...doc.querySelectorAll('.id-guide a.id-derive, #algorithmSwitch a')];
+      assert(ID_ALGORITHMS.every(({ href }) => links.some(link => link.pathname === href)), 'all five worked examples are reachable from the method names');
       assert(links.every((a) => a.search.includes('dataset=swissroll')), 'method links preserve the active experiment');
       const generation = lab.dataset.generation;
       const currentEstimate = estimate.textContent;
@@ -229,7 +249,7 @@
       await set('seed', 103);
       assert(lab.dataset.ready === 'true', 'extreme controls finish on an eight-dimensional noisy sample');
       assert(!/NaN|Infinity/.test(lab.innerText), 'degenerate local fits are explained without leaking invalid numbers into the interface');
-      const currentLinks = [...doc.querySelectorAll('#algorithmGrid a, #algorithmSwitch a, [data-method-results] th a')];
+      const currentLinks = [...doc.querySelectorAll('.id-guide a.id-derive, #algorithmSwitch a, [data-method-results] th a')];
       assert(currentLinks.every((link) => Object.entries(latest.state).every(([key, value]) => new URL(link.href).searchParams.get(key) === String(value))), 'method links preserve every active experiment parameter');
 
       action('reset').click();
