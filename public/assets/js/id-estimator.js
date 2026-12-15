@@ -1,3 +1,9 @@
+import { linearFit } from './id-fit.js';
+import { estimateNeighbours, effectiveK, localMleFromSortedDistances } from './id-neighbours.js';
+import { estimateScaling } from './id-scaling.js';
+
+export { localMleFromSortedDistances };
+
 /**
  * Dependency-free intrinsic-dimensionality estimators, shared by browser and tests.
  * All distances use the original coordinates, never a display projection.
@@ -39,10 +45,6 @@ function summarize(localValues, details = {}) {
   };
 }
 
-function effectiveK(k, count) {
-  return Number.isFinite(k) && k >= 2 ? Math.min(Math.floor(k), count) : NaN;
-}
-
 /** Sorted non-self neighbours; exact duplicates remain visible at distance zero. */
 export function sortedNeighborCache(points) {
   const rows = vectors(points);
@@ -65,22 +67,6 @@ export function sortedNeighborCache(points) {
 
 export function pairwiseSortedDistances(points) {
   return sortedNeighborCache(points).map((row) => row.map((p) => p.distance));
-}
-
-export function localMleFromSortedDistances(sortedDistances, k = 12) {
-  if (!Array.isArray(sortedDistances) || sortedDistances.length < 2) return NaN;
-  const kEff = effectiveK(k, sortedDistances.length);
-  if (!(kEff >= 2)) return NaN;
-  const Tk = sortedDistances[kEff - 1];
-  if (!(Tk > 0) || !Number.isFinite(Tk)) return NaN;
-  let sum = 0;
-  for (let j = 0; j < kEff - 1; j += 1) {
-    const Tj = sortedDistances[j];
-    if (!(Tj > 0) || Tj > Tk || (j && Tj < sortedDistances[j - 1])) return NaN;
-    const ratio = Tk / Tj;
-    sum += Number.isFinite(ratio) ? Math.log(ratio) : Math.log(Tk) - Math.log(Tj);
-  }
-  return sum > 0 ? (kEff - 1) / sum : NaN;
 }
 
 export function estimateMle(points, k = 12, options = {}) {
@@ -219,25 +205,6 @@ export function estimateEss(points, k = 12, options = {}) {
   const result = summarize(localValues, { k: kEff, localSkewness, aboveRangeCount, maxDimension, curve: estimateEssDimension(0, maxDimension).curve });
   if (!result.valid && aboveRangeCount) result.status = 'above-range';
   return result;
-}
-
-function linearFit(points, throughOrigin = false) {
-  if (points.length < 3) return null;
-  const xMean = throughOrigin ? 0 : points.reduce((sum, p) => sum + p.x, 0) / points.length;
-  const yMean = throughOrigin ? 0 : points.reduce((sum, p) => sum + p.y, 0) / points.length;
-  let xx = 0;
-  let xy = 0;
-  for (const p of points) {
-    xx += (p.x - xMean) ** 2;
-    xy += (p.x - xMean) * (p.y - yMean);
-  }
-  if (!(xx > 0)) return null;
-  const slope = xy / xx;
-  const intercept = throughOrigin ? 0 : yMean - slope * xMean;
-  const actualYMean = points.reduce((sum, p) => sum + p.y, 0) / points.length;
-  const total = points.reduce((sum, p) => sum + (p.y - actualYMean) ** 2, 0);
-  const residual = points.reduce((sum, p) => sum + (p.y - slope * p.x - intercept) ** 2, 0);
-  return { slope, intercept, r2: total > 0 ? 1 - residual / total : NaN };
 }
 
 export function estimateTwoNN(points, options = {}) {
@@ -393,15 +360,101 @@ export function estimatePca(points) {
   return { value, valid: true, status: 'ok', eigenvalues, explainedVariance, cumulativeVariance, rank95, covariance, totalVariance };
 }
 
+// Amsaleg et al., https://arxiv.org/abs/2209.14475, sections 4.1–4.2.
+// Translate the query to zero and scale its neighbourhood radius to one.
+// A ball of radius t moves from centre c to zero. Solve |v - (1-t)c| = t
+// for the first contact with v. Rationalise the root when b is positive.
+function contactRadius(centre, target, norm, sign) {
+  const a = 1 - norm * norm;
+  let b = 0, c = 0;
+  for (let d = 0; d < centre.length; d++) {
+    const x = sign * centre[d];
+    const delta = target[d] - x;
+    b -= x * delta;
+    c += delta * delta;
+  }
+  if (c === 0) return NaN;
+  const root = Math.sqrt(b * b + a * c);
+  const t = b >= 0 ? c / (b + root) : (root - b) / a;
+  return t > 0 && t <= 1 + 1e-10 ? Math.min(1, t) : NaN;
+}
+
+// Thordsen & Schubert, https://arxiv.org/abs/2006.12880, definitions 1–2.
+// ABID includes the diagonal of the cosine matrix. RABID leaves it out.
+// Share neighbourhood vectors with TLE and the local PCA calculation.
+function estimateLocalGeometry(rows, cache, k) {
+  const local = { abid: [], rabid: [], tle: [], localPca: [] };
+  const n = effectiveK(k, rows.length - 1);
+  if (!(n >= 2)) return Object.fromEntries(Object.keys(local).map(key => [key, invalid('insufficient-neighbors')]));
+  for (let i = 0; i < rows.length; i++) {
+    const neighbours = cache[i].slice(0, n);
+    const points = neighbours.map(neighbour => rows[neighbour.index]);
+    const pca = estimatePca([rows[i], ...points]);
+    local.localPca.push(pca.valid ? pca.rank95 : NaN);
+    const radius = neighbours[n - 1].distance;
+    if (!Number.isFinite(radius) || !(neighbours[0].distance > 0)) {
+      local.abid.push(NaN);
+      local.rabid.push(NaN);
+      local.tle.push(NaN);
+      continue;
+    }
+    const norms = neighbours.map(({ distance }) => distance / radius);
+    const offsets = points.map(point => point.map((v, d) => (v - rows[i][d]) / radius));
+    let squaredCosines = 0, logSum = 0;
+    for (let x = 0; x < n; x++) {
+      for (let v = 0; v < n; v++) {
+        if (x === v) continue;
+        if (v < x) {
+          const cosine = dot(offsets[x], offsets[v]) / (norms[x] * norms[v]);
+          squaredCosines += 2 * cosine * cosine;
+        }
+        // Default TLE uses ordered pairs and reflections, excluding the query.
+        logSum -= Math.log(contactRadius(offsets[x], offsets[v], norms[x], 1));
+        logSum -= Math.log(contactRadius(offsets[x], offsets[v], norms[x], -1));
+      }
+    }
+    const pairs = n * (n - 1);
+    local.abid.push(n * n / (n + squaredCosines));
+    // Rotation can move an exactly orthogonal or equidistant sample a few
+    // ulps away from a zero denominator. Do not invert roundoff.
+    const tolerance = 32 * Number.EPSILON;
+    local.rabid.push(squaredCosines / pairs > tolerance ** 2 ? pairs / squaredCosines : NaN);
+    local.tle.push(Number.isFinite(logSum) && logSum / (2 * pairs) > tolerance ? 2 * pairs / logSum : NaN);
+  }
+  return Object.fromEntries(Object.entries(local).map(([key, values]) => [key, summarize(values, { k: n })]));
+}
+
+function spectralRanks(pca) {
+  const shares = pca.explainedVariance;
+  const rank = value => pca.valid ? { value, valid: true, status: 'ok' } : invalid(pca.status);
+  return {
+    rank95: rank(pca.rank95),
+    effective: rank(Math.exp(-shares.reduce((sum, p) => p > 0 ? sum + p * Math.log(p) : sum, 0))),
+    stable: rank(1 / shares[0])
+  };
+}
+
 /** Supply options.cache to reuse neighbour distances after changing only k. */
 export function estimateAll(points, k = 12, options = {}) {
-  const cache = options.cache || sortedNeighborCache(points);
+  const rows = vectors(points) || [];
+  const cache = options.cache || sortedNeighborCache(rows);
+  const pca = estimatePca(rows);
+  const neighbours = estimateNeighbours(cache, k);
+  const sorted = (neighbours.mada.localValues || []).filter(Number.isFinite).sort((a, b) => a - b);
+  const mfsa = sorted.length ? {
+    ...neighbours.mada, value: quantile(sorted, 0.5),
+    diagnostic: `Median of ${sorted.length}/${rows.length} valid fits · no simulation correction`
+  } : invalid('no-valid-doublings');
   return {
-    mle: estimateMle(points, k, { cache }),
-    ess: estimateEss(points, k, { cache, ...options.ess }),
-    twonn: estimateTwoNN(points, { cache, ...options.twonn }),
-    correlation: estimateCorrelation(points, { cache, ...options.correlation }),
-    pca: estimatePca(points),
+    mle: estimateMle(rows, k, { cache }),
+    ess: estimateEss(rows, k, { cache, ...options.ess }),
+    twonn: estimateTwoNN(rows, { cache, ...options.twonn }),
+    correlation: estimateCorrelation(rows, { cache, ...options.correlation }),
+    pca,
+    ...neighbours, mfsa,
+    ...estimateLocalGeometry(rows, cache, k),
+    ...spectralRanks(pca),
+    ...estimateScaling(rows),
     cache
   };
 }

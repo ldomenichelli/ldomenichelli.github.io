@@ -20,38 +20,36 @@
 <header class="id-detail-heading">
   <a class="id-back" href="/projects/intrinsic-dimensionality/">← The dimensionality notebook</a>
   <p class="id-eyebrow">02 / Local angles</p>
-  <h1>Expected simplex skewness<span aria-hidden="true" style="color:#839674">.</span></h1>
-  <p>Dimension, seen from a different angle.</p>
+  <h1>Expected simplex skewness</h1>
+  <p>A triangle with a fixed base and side can have almost any area, depending on the angle between them. ESS uses this variation in area to estimate dimension.</p>
 </header>
 <nav id="algorithmSwitch" class="id-method-nav" aria-label="Choose an estimator"><a class="id-method-link" href="/projects/intrinsic-dimensionality/">Overview</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/mle/">MLE</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/ess/">ESS</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/twonn/">TwoNN</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/correlation/">Correlation</a><a class="id-method-link" href="/projects/intrinsic-dimensionality/pca/">PCA / PR</a></nav>
 <section id="experiment" data-id-lab data-method="ess" aria-label="Interactive dimensionality lab" tabindex="-1">
-  <p class="id-lab-loading">Preparing the geometry lab…</p>
+  <p class="id-lab-loading">Computing distances…</p>
   <noscript><p>Enable JavaScript to generate samples and estimate dimension. You can still read the methods and their references below.</p></noscript>
 </section>
 <section class="id-reading" id="method-guide" aria-labelledby="guide-title">
-  <div class="id-section-heading"><div><p class="id-eyebrow">Behind the estimate</p><h2 id="guide-title">A little geometry. A clearer picture.</h2></div><a href="#experiment" class="id-small">Back to the experiment ↑</a></div>
+  <div class="id-section-heading"><div><h2 id="guide-title">The area of a parallelogram</h2></div><a href="#experiment" class="id-small">Back to the experiment ↑</a></div>
   <div class="id-reading-grid">
     <article class="id-explainer">
-      <h2>How it works</h2>
-      <p>Nearby vectors become less aligned as dimension grows. ESS translates their geometric spread into a local estimate.</p>
+      <p>For a pair of vectors, the area of their parallelogram is the product of their lengths times the sine of the angle between them. Nearly parallel vectors contribute very little area.</p>
       <div class="id-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The ESS statistic is the sum of pairwise parallelogram areas divided by the sum of products of vector lengths."><mrow><mover><mi>s</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mo>‖</mo><msub><mi>v</mi><mi>i</mi></msub><mo>∧</mo><msub><mi>v</mi><mi>j</mi></msub><mo>‖</mo></mrow><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mo>‖</mo><msub><mi>v</mi><mi>i</mi></msub><mo>‖</mo><mo>‖</mo><msub><mi>v</mi><mi>j</mi></msub><mo>‖</mo></mrow></mfrac></mrow></math></div>
       <p class="id-formula-note">The vectors are centred on the neighbourhood mean. The wedge magnitude measures a parallelogram’s area.</p>
       <ol class="id-steps"><li><strong>Centre the neighbourhood.</strong><span>Take a point and its k neighbours, then subtract their common centroid.</span></li><li><strong>Measure each vector pair.</strong><span>Compare the parallelogram area with the product of the two vector lengths.</span></li><li><strong>Read the calibration curve.</strong><span>Match the weighted pair statistic to the theoretical dimension curve.</span></li></ol>
     </article>
     <aside class="id-reading-aside">
-      <section><h3>The version in this notebook</h3><p>This is the two-vector ESSa statistic. The calibration is s(d) = Γ(d/2)² / [Γ((d+1)/2)Γ((d−1)/2)], with s(1) = 0. The lab inverts it continuously and averages valid local dimensions.</p></section>
-      <section><h3>What to watch for</h3><p>Directional imbalance, curvature and noise can affect this calibration. An estimate beyond the calibration range is reported as unavailable, rather than silently capped.</p></section>
-      <section><h3>Try this</h3><p>Choose a ball and raise its dimension. Inspect a vector pair: the displayed projection can look aligned even when the full-dimensional vectors are not.</p></section>
-      <section><h3>Read the original work</h3><a class="id-source" href="https://lup.lub.lu.se/record/4622255">Low Bias Local Intrinsic Dimension Estimation from Expected Simplex Skewness ↗</a><p class="id-small">Johnsson, Soneson & Fontes · TPAMI 2015</p></section>
+      <section><h3>Implementation</h3><p>This is the two-vector ESSa statistic. The calibration is s(d) = Γ(d/2)² / [Γ((d+1)/2)Γ((d−1)/2)], with s(1) = 0. The lab inverts it continuously and averages valid local dimensions.</p></section>
+      <section><h3>Limitations</h3><p>Directional imbalance, curvature and noise can affect this calibration. An estimate beyond the calibration range is reported as unavailable, rather than silently capped.</p></section>
+      <section><h3>Example</h3><p>Choose a ball and raise its dimension. Inspect a vector pair: the displayed projection can look aligned even when the full-dimensional vectors are not.</p></section>
+      <section><h3>Reference</h3><a class="id-source" href="https://lup.lub.lu.se/record/4622255">Low Bias Local Intrinsic Dimension Estimation from Expected Simplex Skewness ↗</a><p class="id-small">Johnsson, Soneson & Fontes · TPAMI 2015</p></section>
     </aside>
   </div>
-  <p class="id-reading-note">The plot is a view of the data. Distances, angles and covariance are computed in all generated coordinates. Noise, sampling and scale can change an estimate; the underlying noiseless manifold is only a reference.</p>
 </section>
 </main>
 <footer class="footer"><span>© 2026 <a href="/">lucia’s room</a></span><span> · <a href="/privacy/">privacy</a></span></footer>
 <script src="/assets/js/site-shell.js" defer></script>
 <script type="module">
-  import { buildAlgorithmSwitch, buildChooserCards } from '/assets/js/id-algorithms.js';
+  import { buildAlgorithmSwitch } from '/assets/js/id-algorithms.js';
   buildAlgorithmSwitch(document.querySelector('#algorithmSwitch'), 'ess');
 
   import('/assets/js/id-lab.js').catch(() => {

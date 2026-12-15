@@ -1,3 +1,4 @@
+import { ID_COMPARISONS } from './id-algorithms.js';
 import { estimateAll, estimateCorrelation, essStatistic, estimateEssDimension, expectedSimplexSkewness, essPairTerms } from './id-estimator.js';
 import { ID_DATASETS, ID_DEFAULTS, generateIdData } from './id-data.js';
 
@@ -34,6 +35,12 @@ export function readIdState(search = location.search) {
   }
   if (state.correlationLow >= state.correlationHigh) state.correlationLow = state.correlationHigh - 0.005;
   return state;
+}
+
+// Point numbers in the text, the plot and shared links start at one.
+function readPoint(n) {
+  const point = Number(new URLSearchParams(location.search).get('point'));
+  return Number.isInteger(point) && point >= 1 && point <= n ? point - 1 : 0;
 }
 
 function rangeControl(name, label, min, max, step, hint = '') {
@@ -76,7 +83,7 @@ export class IdLab {
     this.root = root;
     this.method = Object.hasOwn(METHODS, root.dataset.method) ? root.dataset.method : 'compare';
     this.state = readIdState();
-    this.selected = 0;
+    this.selected = readPoint(this.state.n);
     this.view = 'perspective';
     this.generation = 0;
     this.resultCache = new Map();
@@ -94,28 +101,28 @@ export class IdLab {
     this.root.classList.add('id-lab');
     this.root.innerHTML = `
       <div class="id-lab-toolbar">
-        <label class="id-dataset-label" for="id-dataset"><span class="id-small">Choose a geometry</span><select id="id-dataset" name="dataset">${Object.entries(ID_DATASETS).map(([key, data]) => `<option value="${key}">${data.name}</option>`).join('')}</select></label>
+        <label class="id-dataset-label" for="id-dataset"><span class="id-small">Dataset</span><select id="id-dataset" name="dataset">${Object.entries(ID_DATASETS).map(([key, data]) => `<option value="${key}">${data.name}</option>`).join('')}</select></label>
         <div class="id-toolbar-actions"><button class="id-button" type="button" data-action="regenerate">New sample <span aria-hidden="true">↻</span></button><button class="id-button id-button-secondary" type="button" data-action="reset">Reset</button><button class="id-button id-button-secondary" type="button" data-action="share">Copy experiment link</button></div>
       </div>
       <div class="id-lab-grid">
         <aside class="id-control-panel" aria-label="Experiment parameters">
-          <div class="id-panel-heading"><h3>Shape the experiment</h3><span class="id-chip" data-seed></span></div>
+          <div class="id-panel-heading"><h3>Sampling</h3><span class="id-chip" data-seed></span></div>
           <p class="id-small" data-dataset-description></p>
           <label class="id-control" data-dimension-control hidden><span class="id-control-heading">Ball dimension</span><select name="dimension" aria-label="Ball dimension">${Array.from({ length: 7 }, (_, i) => `<option value="${i + 2}">${i + 2} dimensions</option>`).join('')}</select></label>
           ${rangeControl('n', 'Sample size', 80, 480, 20)}
-          ${rangeControl('k', isLocal ? 'Neighbours · k' : 'Inspector neighbours · k', 4, 48, 1, isLocal ? 'MLE and ESS use k. Other estimators use the whole sample.' : 'Changes the selected neighbourhood, not this estimator.')}
+          ${rangeControl('k', 'Neighbours · k', 4, 48, 1, isLocal ? 'Sets the scale for local fits and ranked distance ratios. TwoNN always uses two neighbours.' : 'Changes local fits in the comparison and the selected neighbourhood. This page’s main estimate stays fixed.')}
           ${rangeControl('noise', 'Gaussian noise · σ', 0, 0.12, 0.005, 'Added independently to every ambient coordinate.')}
-          <details class="id-advanced"><summary>Stress-test the assumptions</summary>
+          <details class="id-advanced"><summary>Outliers, boundaries and seed</summary>
             ${rangeControl('outliers', 'Outlier probability', 0, 0.3, 0.01, 'Replace samples with a wider uniform cloud.')}
-            ${rangeControl('boundary', 'Boundary cut', 0, 0.18, 0.01, 'Truncate the clean generator before noise or outliers; retain N.')}
-            ${rangeControl('duplicates', 'Exact duplicates', 0, 0.15, 0.01, 'Copy existing points; zero distances can invalidate ratios.')}
+            ${rangeControl('boundary', 'Boundary cut', 0, 0.18, 0.01, 'Cut the sample before adding noise. The sample size stays fixed.')}
+            ${rangeControl('duplicates', 'Exact duplicates', 0, 0.15, 0.01, 'Zero distances can make the ratios undefined.')}
             <label class="id-control"><span class="id-control-heading">Random seed</span><input name="seed" type="number" min="1" max="2147483646" step="1"><small class="id-small">Use the same seed to reproduce an experiment.</small></label>
           </details>
           ${['correlation', 'compare'].includes(this.method) ? `<details class="id-advanced"><summary>Correlation fit interval</summary>${rangeControl('correlationLow', 'Lower distance percentile', 0.005, 0.15, 0.005, 'Choose the scale range using all pair distances.')}${rangeControl('correlationHigh', 'Upper distance percentile', 0.02, 0.5, 0.005, 'The bounds stay ordered. Changing the fit preserves the sample.')}</details>` : ''}
-          <p class="id-small id-reproducibility">The seed fixes the sample. Changing k keeps every point in place.</p>
+          <p class="id-small id-reproducibility">Changing k keeps the sample fixed.</p>
         </aside>
         <div class="id-plot-panel">
-          <div class="id-panel-heading"><div><span class="id-small">Explore the sample</span><h3 data-plot-title>One point, one neighbourhood</h3></div><div class="id-view-switch" aria-label="Projection">${['perspective', 'xy', 'xz', 'yz'].map((view, i) => `<button type="button" class="id-view-button" data-view="${view}" aria-pressed="${i === 0}">${view === 'perspective' ? '3D' : view.toUpperCase()}</button>`).join('')}</div></div>
+          <div class="id-panel-heading"><h3 data-plot-title>Nearest neighbours</h3><div class="id-view-switch" aria-label="Projection">${['perspective', 'xy', 'xz', 'yz'].map((view, i) => `<button type="button" class="id-view-button" data-view="${view}" aria-pressed="${i === 0}">${view === 'perspective' ? '3D' : view.toUpperCase()}</button>`).join('')}</div></div>
           <div class="id-scatter-wrap"><canvas data-scatter tabindex="0" role="img" aria-label="Interactive projected sample. Click to select a point, or use arrow keys, Home and End."></canvas></div>
           <div class="id-plot-legend"><span><i style="background:${COLORS.orange}"></i>Selected point</span><span><i style="background:${COLORS.sage}"></i>Nearest neighbours</span><span><i style="background:#b4beb4"></i>Other samples</span></div>
           <p class="id-small" data-projection-note></p>
@@ -126,8 +133,19 @@ export class IdLab {
         <div class="id-result-panel"><span class="id-small" data-result-label></span><div class="id-estimate-value" data-estimate aria-live="polite">—</div><p class="id-result-meta" data-result-meta></p><div class="id-stat-grid" data-stat-grid></div><p class="id-notice" data-notice role="status"></p></div>
         <div class="id-diagnostic-panel"><div class="id-panel-heading"><h3 data-diagnostic-title></h3><span class="id-chip" data-diagnostic-tag></span></div><svg data-diagnostic class="id-diagnostic" viewBox="0 0 600 260" role="img" aria-label="Estimator diagnostic chart"></svg><p class="id-small" data-diagnostic-caption></p></div>
       </div>
-      <div class="id-method-results"><div class="id-panel-heading"><div><span class="id-small">Five methods · exactly the same points</span><h3>Compare the estimates</h3></div></div><div class="id-table-wrap"><table><thead><tr><th scope="col">Estimator</th><th scope="col">Dimension</th><th scope="col">What it measures</th><th scope="col">Diagnostics</th></tr></thead><tbody data-method-results></tbody></table></div><p class="id-small">PCA measures global linear spread: a curved manifold can need more linear axes than its intrinsic dimension. These are point estimates, not confidence intervals.</p></div>
       <div data-inspector></div>
+      <div class="id-method-results" id="comparison">
+        <div class="id-panel-heading">
+          <h3>Results</h3>
+          <select data-family aria-label="Filter estimates by method family">
+            <option value="">All methods</option><option value="neighbours">Neighbour distances</option>
+            <option value="angles">Angles</option><option value="scaling">Scaling and trees</option>
+            <option value="spectra">PCA and linear rank</option>
+          </select>
+        </div>
+        <div class="id-table-wrap"><table><thead><tr><th scope="col">Estimator</th><th scope="col">Dimension</th><th scope="col">What it measures</th><th scope="col">Diagnostics</th></tr></thead><tbody data-method-results></tbody></table></div>
+        <p class="id-small">A dash means the fit was undefined. The CSV includes all rows. <a href="/projects/intrinsic-dimensionality/#estimators">Method references</a></p>
+      </div>
       <div class="id-export-row"><span class="id-small" data-sample-summary></span><button class="id-button id-button-secondary" type="button" data-action="export">Download results · CSV</button><span class="id-small" data-action-status aria-live="polite"></span></div>`;
     this.canvas = this.root.querySelector('[data-scatter]');
     this.svg = this.root.querySelector('[data-diagnostic]');
@@ -135,6 +153,7 @@ export class IdLab {
   }
 
   bindEvents() {
+    this.root.querySelector('[data-family]').addEventListener('change', () => this.renderComparison());
     this.root.addEventListener('input', event => {
       const key = event.target.name;
       if (!KEYS.includes(key)) return;
@@ -208,7 +227,17 @@ export class IdLab {
       this.select(nearest);
       this.canvas.focus({ preventScroll: true });
     });
-    window.addEventListener('popstate', () => { this.state = readIdState(); this.flushUpdate(true); });
+    window.addEventListener('popstate', () => {
+      const next = readIdState();
+      const point = readPoint(next.n);
+      if (KEYS.some(key => this.state[key] !== next[key])) {
+        this.selected = point;
+        this.state = next;
+        this.flushUpdate(true);
+      } else if (point !== this.selected) {
+        this.select(point);
+      }
+    });
   }
 
   setText(selector, value) { this.root.querySelector(selector).textContent = value; }
@@ -265,14 +294,14 @@ export class IdLab {
       }
       this.results = this.resultCache.get(cacheKey);
       this.selected = Math.min(this.selected, this.data.points.length - 1);
-      this.updateUrl();
       this.renderResults();
       this.select(this.selected, false);
       this.root.dataset.ready = 'true';
       this.root.dataset.generation = String(this.generation);
-      this.root.dispatchEvent(new CustomEvent('idlab:updated', { bubbles: true, detail: { state: { ...this.state }, pointCount: this.data.points.length, selected: this.selected, values: Object.fromEntries(Object.keys(METHODS).map(key => [key, this.results[key].value])) } }));
+      this.root.dispatchEvent(new CustomEvent('idlab:updated', { bubbles: true, detail: { state: { ...this.state }, pointCount: this.data.points.length, selected: this.selected, values: Object.fromEntries(ID_COMPARISONS.map(({ key }) => [key, this.results[key].value])) } }));
     } catch (error) {
       this.setText('[data-estimate]', '—');
+      this.root.querySelector('[data-notice]').hidden = false;
       this.setText('[data-notice]', `This experiment could not be computed. Try resetting the controls. ${error.message}`);
       this.root.dataset.ready = 'error';
       console.error('Intrinsic dimension lab:', error);
@@ -284,30 +313,38 @@ export class IdLab {
   updateUrl() {
     const url = new URL(location.href);
     for (const key of KEYS) url.searchParams.set(key, String(this.state[key]));
+    if (this.selected) url.searchParams.set('point', this.selected + 1);
+    else url.searchParams.delete('point');
     history.replaceState(null, '', url);
-    document.querySelectorAll('a[href]').forEach(link => {
+    document.querySelectorAll('a[href]:not([data-example])').forEach(link => {
       const destination = new URL(link.href, location.href);
       if (destination.origin !== location.origin || !/^\/projects\/intrinsic-dimensionality\/(?:mle\/|ess\/|twonn\/|correlation\/|pca\/)?$/.test(destination.pathname)) return;
       for (const key of KEYS) destination.searchParams.set(key, String(this.state[key]));
+      if (this.selected) destination.searchParams.set('point', this.selected + 1);
+      else destination.searchParams.delete('point');
       link.href = destination.href;
     });
   }
 
   statusFor(result, key) {
+    if (result.diagnostic) return result.diagnostic;
     if (!result.valid || !Number.isFinite(result.value)) return 'No valid estimate';
-    if (key === 'mle' || key === 'ess') {
+    if (Array.isArray(result.localValues)) {
       const valid = result.localValues?.filter(Number.isFinite).length ?? this.data.points.length;
       return `${valid} / ${this.data.points.length} valid local fits`;
     }
     if (key === 'twonn') return `${result.fitPoints?.filter(point => point.inFit !== false).length ?? 0} fitted ratios${result.excludedCount ? ` · ${result.excludedCount} invalid ratios excluded` : ''} · R² ${number(result.r2, 3)}`;
     if (key === 'correlation') return `R² ${number(result.r2, 3)} · selected scale range`;
+    if (key === 'effective') return 'Exponential of Shannon entropy';
+    if (key === 'stable') return 'Centred data matrix';
+    if (key === 'rank95') return 'Whole sample · centred covariance';
     return `${result.rank95 ?? '—'} axes retain 95% variance`;
   }
 
   renderResults() {
     const selectedMethod = this.method === 'compare' ? 'mle' : this.method;
     const result = this.results[selectedMethod];
-    this.setText('[data-result-label]', this.method === 'compare' ? 'Start with a local estimate · MLE' : selectedMethod === 'pca' ? 'Effective linear dimension' : 'Estimated intrinsic dimension');
+    this.setText('[data-result-label]', this.method === 'compare' ? 'Mean local MLE' : selectedMethod === 'pca' ? 'Effective linear dimension' : 'Estimated intrinsic dimension');
     this.setText('[data-estimate]', result.valid ? number(result.value) : '—');
     this.setText('[data-result-meta]', selectedMethod === 'pca' ? 'PCA participation ratio · global covariance' : `${METHODS[selectedMethod].name} · ${this.statusFor(result, selectedMethod)}`);
     this.root.querySelector('[data-stat-grid]').innerHTML = `<div><span class="id-small">Underlying manifold</span><strong>${this.data.dimension}D</strong></div><div><span class="id-small">Ambient coordinates</span><strong>${this.data.ambientDimension}D</strong></div><div><span class="id-small">Sample size</span><strong>${this.data.points.length}</strong></div><div><span class="id-small">Neighbourhood</span><strong>k = ${this.state.k}</strong></div>`;
@@ -318,10 +355,27 @@ export class IdLab {
     if (this.state.boundary > 0) warnings.push(`The clean generator is cut at x₁ ≥ ${number(-1 + this.state.boundary * 6)} before noise and outliers, which can cross that boundary. Edge effects can bias local estimates.`);
     if (selectedMethod === 'ess' && result.aboveRangeCount) warnings.push(`${result.aboveRangeCount} local skewness values exceed the inverse curve’s 24D limit and are excluded, rather than clamped to 24.`);
     if (!result.valid) warnings.push('The current sample does not support a valid estimate for this method.');
-    if (!warnings.length) warnings.push('Finite samples, curvature, boundaries and neighbourhood size can move an estimate away from the generating dimension.');
+    if (selectedMethod === 'mle' && this.results.pooled.valid) {
+      warnings.push(`Pooling the log ratios before taking the reciprocal gives ${number(this.results.pooled.value)}.`);
+    }
+    this.root.querySelector('[data-notice]').hidden = !warnings.length;
     this.setText('[data-notice]', warnings.join(' '));
-    this.root.querySelector('[data-method-results]').innerHTML = Object.entries(METHODS).map(([key, method]) => `<tr${key === this.method ? ' class="is-current"' : ''}><th scope="row"><a href="/projects/intrinsic-dimensionality/${key}/">${method.short}${key === this.method ? ' <span aria-label="current method">↗</span>' : ''}</a></th><td class="id-table-number">${this.results[key].valid ? number(this.results[key].value) : '—'}</td><td>${method.scope}</td><td class="id-small">${escape(this.statusFor(this.results[key], key))}</td></tr>`).join('');
-    this.setText('[data-sample-summary]', `Reproducible sample · seed ${this.state.seed} · all distances use ${this.data.ambientDimension} coordinates.`);
+    this.renderComparison();
+    this.setText('[data-sample-summary]', `Seed ${this.state.seed} · Distances use all ${this.data.ambientDimension} coordinates.`);
+  }
+
+  renderComparison() {
+    const family = this.root.querySelector('[data-family]').value;
+    const methods = ID_COMPARISONS.filter(method => !family || method.family === family);
+    this.root.querySelector('[data-method-results]').innerHTML = methods.map(({ key, href, label, scope }) => {
+      const result = this.results[key];
+      const current = key === this.method;
+      return `<tr data-estimator="${key}"${current ? ' class="is-current"' : ''}>
+        <th scope="row"><a href="${href}"${current ? ' aria-current="page"' : ''}>${label}</a></th>
+        <td class="id-table-number">${result.valid ? number(result.value) : '—'}</td>
+        <td>${scope}</td><td class="id-small">${escape(this.statusFor(result, key))}</td>
+      </tr>`;
+    }).join('');
     this.updateUrl();
   }
 
@@ -336,7 +390,10 @@ export class IdLab {
     this.renderInspector();
     this.renderDiagnostic();
     this.drawScatter();
-    if (announce) this.root.dispatchEvent(new CustomEvent('idlab:selection', { bubbles: true, detail: { selected: this.selected } }));
+    if (announce) {
+      this.updateUrl();
+      this.root.dispatchEvent(new CustomEvent('idlab:selection', { bubbles: true, detail: { selected: this.selected } }));
+    }
   }
 
   rawProject(point) {
@@ -520,7 +577,7 @@ export class IdLab {
       const terms = this.neighbours.slice(0, -1).map((neighbour, index) => ({ rank: index + 1, ...neighbour, term: neighbour.distance > 0 && radius > 0 ? Math.log(radius / neighbour.distance) : NaN }));
       const valid = terms.every(term => Number.isFinite(term.term));
       const sum = valid ? terms.reduce((total, term) => total + term.term, 0) : NaN;
-      target.innerHTML = `<details class="id-inspector"${wasOpen ? ' open' : ''}><summary>Open the calculation for point ${this.selected + 1}</summary><p>Local MLE = (k − 1) / Σⱼ ln(rₖ / rⱼ). Here rₖ = ${number(radius, 5)}, the sum is ${number(sum, 5)}, and the local estimate is <strong>${number(this.results.mle.localValues[this.selected])}</strong>.</p><div class="id-table-wrap"><table><thead><tr><th>Neighbour rank · j</th><th>Sample</th><th>Distance · rⱼ</th><th>ln(rₖ / rⱼ)</th></tr></thead><tbody>${terms.map(term => `<tr><td>${term.rank}</td><td>${term.index + 1}</td><td>${number(term.distance, 5)}</td><td>${number(term.term, 5)}</td></tr>`).join('')}</tbody></table></div><p class="id-small">The k-th radius is the reference. The sum uses the other k − 1 radii. Zero radii invalidate this local fit; no epsilon is substituted.</p></details>`;
+      target.innerHTML = `<details class="id-inspector"${wasOpen ? ' open' : ''}><summary>Calculation for point ${this.selected + 1}</summary><p>Local MLE = (k − 1) / Σⱼ ln(rₖ / rⱼ). Here rₖ = ${number(radius, 5)}, the sum is ${number(sum, 5)}, and the local estimate is <strong>${number(this.results.mle.localValues[this.selected])}</strong>.</p><div class="id-table-wrap"><table><thead><tr><th>Neighbour rank · j</th><th>Sample</th><th>Distance · rⱼ</th><th>ln(rₖ / rⱼ)</th></tr></thead><tbody>${terms.map(term => `<tr><td>${term.rank}</td><td>${term.index + 1}</td><td>${number(term.distance, 5)}</td><td>${number(term.term, 5)}</td></tr>`).join('')}</tbody></table></div><p class="id-small">The k-th radius is the reference. The sum uses the other k − 1 radii. Zero radii invalidate this local fit; no epsilon is substituted.</p></details>`;
     } else if (this.method === 'ess') {
       const neighbourhood = [this.selected, ...this.neighbours.map(neighbour => neighbour.index)];
       this.essLocal = essStatistic(neighbourhood.map(index => this.data.points[index]));
@@ -542,12 +599,12 @@ export class IdLab {
 
   exportCsv() {
     const header = ['dataset', 'underlying_dimension', 'ambient_dimension', 'sample_size', 'k', 'noise_sigma', 'outlier_probability', 'actual_outliers', 'boundary_cut', 'duplicate_fraction', 'seed', 'correlation_lower_quantile', 'correlation_upper_quantile', 'estimator', 'dimension_estimate', 'status'];
-    const rows = [header, ...Object.entries(METHODS).map(([key]) => [this.state.dataset, this.data.dimension, this.data.ambientDimension, this.data.points.length, this.state.k, this.state.noise, this.state.outliers, this.data.outlierIndices.size, this.state.boundary, this.state.duplicates, this.state.seed, this.state.correlationLow, this.state.correlationHigh, key, this.results[key].valid ? this.results[key].value : '', this.statusFor(this.results[key], key)])];
+    const rows = [header, ...ID_COMPARISONS.map(({ key }) => [this.state.dataset, this.data.dimension, this.data.ambientDimension, this.data.points.length, this.state.k, this.state.noise, this.state.outliers, this.data.outlierIndices.size, this.state.boundary, this.state.duplicates, this.state.seed, this.state.correlationLow, this.state.correlationHigh, key, this.results[key].valid ? this.results[key].value : '', this.statusFor(this.results[key], key)])];
     const csv = rows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\r\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const anchor = document.createElement('a'); anchor.href = url; anchor.download = `intrinsic-dimension-${this.state.dataset}-seed-${this.state.seed}.csv`; anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    this.setText('[data-action-status]', 'Results exported for all five methods.');
+    this.setText('[data-action-status]', 'Results exported for all methods.');
   }
 }
 

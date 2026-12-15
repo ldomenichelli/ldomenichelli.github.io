@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ID_ALGORITHMS } from '../assets/js/id-algorithms.js';
+import { estimateAll } from '../assets/js/id-estimator.js';
+import { generateIdData } from '../assets/js/id-data.js';
+import { ID_ALGORITHMS, ID_COMPARISONS } from '../assets/js/id-algorithms.js';
 
 function file(path) {
   return readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -9,7 +11,7 @@ function file(path) {
 
 const methods = ['mle', 'ess', 'twonn', 'correlation', 'pca'];
 
-test('the intrinsic-dimensionality registry exposes five distinct estimator routes', () => {
+test('the five worked examples have distinct standalone routes', () => {
   assert.deepEqual(ID_ALGORITHMS.map((algorithm) => algorithm.key).sort(), [...methods].sort());
   assert.equal(new Set(ID_ALGORITHMS.map((algorithm) => algorithm.href)).size, methods.length);
   for (const algorithm of ID_ALGORITHMS) {
@@ -18,11 +20,80 @@ test('the intrinsic-dimensionality registry exposes five distinct estimator rout
   }
 });
 
+test('all 22 measurements link to a worked example or a section of the estimator guide', () => {
+  const html = file('projects/intrinsic-dimensionality/index.html');
+  assert.equal(ID_COMPARISONS.length, 22);
+  const keys = new Set(ID_COMPARISONS.map(entry => entry.key));
+  assert.equal(keys.size, 22);
+  for (const method of methods) assert.ok(keys.has(method), method);
+  assert.deepEqual(new Set(ID_COMPARISONS.map(entry => entry.family)),
+    new Set(['neighbours', 'angles', 'scaling', 'spectra']));
+  for (const { key, label, scope, href, fragment } of ID_COMPARISONS) {
+    assert.ok(label && scope, key);
+    if (methods.includes(key)) {
+      assert.equal(href, `/projects/intrinsic-dimensionality/${key}/`);
+    } else {
+      assert.equal(href, `/projects/intrinsic-dimensionality/#${fragment}`);
+      assert.ok(html.includes(`id="${fragment}"`), `missing overview anchor for ${key}`);
+    }
+  }
+});
+
+test('guide entries have distinct anchors, a source, an explanation and a limitation', () => {
+  const overview = file('projects/intrinsic-dimensionality/index.html');
+  const ids = new Set();
+  for (const [, family, table] of overview.matchAll(/<details id="([^"]+)">([\s\S]*?)<\/details>/g)) {
+    const rows = [...table.matchAll(/<tr id="([^"]+)">([\s\S]*?)<\/tr>/g)];
+    assert.equal(rows.length, Number(table.match(/class="id-guide-total">(\d+)/)[1]), family);
+    for (const [, id, row] of rows) {
+      assert.ok(!ids.has(id), id);
+      ids.add(id);
+      assert.match(row, /<th scope="row"><a href="https:\/\/[^"]+">.+?<\/a><\/th><td>.+?<\/td><td>.+?<\/td>/);
+    }
+  }
+  assert.equal(ids.size, 90);
+  for (const { fragment } of ID_COMPARISONS) assert.ok(ids.has(fragment), fragment);
+});
+
+test('the example link reproduces the four distances and both ways of averaging', () => {
+  const overview = file('projects/intrinsic-dimensionality/index.html');
+  const example = overview.match(/data-example href="([^"]+)">point 37/)[1];
+  const url = new URL(example.replaceAll('&amp;', '&'), 'https://example.test/');
+  const state = Object.fromEntries([...url.searchParams].map(([key, value]) =>
+    [key, key === 'dataset' ? value : Number(value)]));
+  const { points } = generateIdData(state);
+  const index = state.point - 1;
+  const four = estimateAll(points, state.k);
+  assert.deepEqual(four.cache[index].slice(0, 4).map(n => n.distance.toFixed(4)),
+    ['0.2004', '0.2013', '0.2039', '0.2068']);
+  assert.equal(four.mle.localValues[index].toFixed(1), '41.4');
+  const sixteen = estimateAll(points, 16, {cache: four.cache});
+  assert.deepEqual([four.mle, four.pooled, sixteen.mle, sixteen.pooled].map(r => r.value.toFixed(2)),
+    ['3.02', '2.01', '2.33', '2.09']);
+});
+
+test('both builds link the embeddings and seminar notes to sections of the notebook', () => {
+  for (const root of ['', 'public/']) {
+    const overview = file(root + 'projects/intrinsic-dimensionality/index.html');
+    for (const post of ['embeddings-space', 'from-global-to-local-officine-italianlp']) {
+      const article = file(root + 'posts/' + post + '/index.html');
+      const targets = [...article.matchAll(/href="\/projects\/intrinsic-dimensionality\/#([\w-]+)"/g)].map(m => m[1]);
+      assert.ok(targets.includes('estimators') && targets.includes('comparison'));
+      for (const anchor of targets) {
+        const source = anchor === 'comparison' ? file(root + 'assets/js/id-lab.js') : overview;
+        assert.ok(source.includes('id="' + anchor + '"'), anchor);
+      }
+    }
+  }
+});
+
 test('the laboratory overview loads the shared entry point and provides a method directory', () => {
   const html = file('projects/intrinsic-dimensionality/index.html');
   assert.match(html, /assets\/js\/id-lab\.js/);
   assert.match(html, /id="algorithmGrid"/);
   assert.match(html, /data-id-lab/);
+  assert.match(html, /id="estimators"/);
+  for (const { href } of ID_ALGORITHMS) assert.ok(html.includes(`href="${href}"`), href);
 });
 
 for (const method of methods) {

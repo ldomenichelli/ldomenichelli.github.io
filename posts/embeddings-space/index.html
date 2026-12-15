@@ -568,64 +568,103 @@
 
               <section class="tda-section" id="intrinsic-dimension" data-tda-section data-tda-label="6. Intrinsic Dimensionality">
                 <header class="tda-section-header">
-                  <p class="tda-lecture-meta">Section 6 • Ambient dimension is not the same as complexity</p>
+                  <p class="tda-lecture-meta">Section 6 • Local geometry</p>
                   <h2>Intrinsic dimensionality</h2>
                   <p class="tda-section-intro">
-                    The ambient dimension \(d\) of an embedding space says how many coordinates are available. The
-                    intrinsic dimension asks how many degrees of freedom the data actually uses.
+                    Suppose I’ve saved the distances from a token embedding \(x\) to its four nearest neighbors
+                    and thrown away the vectors. The file contains just one row, \(1, 2, 3, 4\).
+                    Which of these two drawings did it come from?
                   </p>
                 </header>
-
-                <div class="tda-grid-two">
-                  <article class="tda-callout is-definition">
-                    <p class="tda-callout-label">DefinitionBox</p>
-                    <strong class="tda-callout-title">Ambient versus intrinsic dimension</strong>
-                    <p>
-                      A dataset can live in \(\mathbb{R}^{768}\) while being concentrated near a lower-dimensional
-                      object: a line, a plane, a curved manifold, or a union of several such structures. Intrinsic
-                      dimension is a statement about data geometry, not about the length of the vectors.
-                    </p>
-                  </article>
-
-                  <article class="tda-callout is-remark">
-                    <p class="tda-callout-label">RemarkBox</p>
-                    <strong class="tda-callout-title">Local versus global ID</strong>
-                    <p>
-                      Local estimators measure dimension in a neighborhood around a point or scale. Global surrogates
-                      summarize the whole cloud. They are useful for different questions and need not agree numerically.
-                    </p>
-                  </article>
+                <figure>
+                  <svg viewBox="0 0 640 224" width="640" role="img" aria-labelledby="four-neighbors-title" style="display:block;width:100%;max-width:640px;height:auto;margin:1em auto">
+                    <title id="four-neighbors-title">The four distances to x are 1, 2, 3 and 4 in both drawings. On the left all four neighbors lie on a line. On the right two are on each axis.</title>
+                    <g fill="none" stroke="currentColor">
+                      <path d="M37 106H295 M350 84H538 M474 20V206" opacity=".55" stroke-width="1.5"/>
+                      <path d="M74 101v10 M102 101v10 M130 101v10 M158 101v10 M186 101v10 M214 101v10 M242 101v10 M270 101v10
+                               M390 79v10 M418 79v10 M446 79v10 M502 79v10 M469 28h10 M469 56h10 M469 112h10 M469 140h10 M469 168h10 M469 196h10" opacity=".5"/>
+                    </g>
+                    <g fill="currentColor">
+                      <circle cx="186" cy="106" r="5"/><circle cx="102" cy="106" r="5"/><circle cx="74" cy="106" r="5"/><circle cx="270" cy="106" r="5"/>
+                      <circle cx="502" cy="84" r="5"/><circle cx="474" cy="28" r="5"/><circle cx="390" cy="84" r="5"/><circle cx="474" cy="196" r="5"/>
+                    </g>
+                    <g font-family="Georgia, serif" font-size="21" fill="currentColor" text-anchor="middle">
+                      <text x="186" y="91">1</text><text x="102" y="91">2</text><text x="74" y="91">3</text><text x="270" y="91">4</text>
+                      <text x="502" y="69">1</text><text x="492" y="35">2</text><text x="390" y="69">3</text><text x="492" y="203">4</text>
+                      <g fill="#b82020" font-style="italic" font-size="24">
+                        <circle cx="158" cy="106" r="6"/><text x="158" y="134">x</text>
+                        <circle cx="474" cy="84" r="6"/><text x="457" y="106">x</text>
+                      </g>
+                    </g>
+                  </svg>
+                </figure>
+                <p>
+                  Either one would do. The numbers next to the points are their distances from \(x\).
+                  On the left I can describe the position of each point with one coordinate.
+                  On the right the neighbors are spread along two perpendicular axes.
+                </p>
+                <p>
+                  By intrinsic dimension \(m\) I mean the number of coordinates needed locally to
+                  describe the underlying manifold. A circle in \(\mathbb R^{768}\) still takes just one angle.
+                  If points are roughly uniform in a small \(m\)-dimensional ball, halving its radius
+                  leaves a fraction \(2^{-m}\) of the mass. That’s why distances alone can tell us
+                  something about \(m\).
+                </p>
+                <p>
+                  Write \(T_j\) for the distance to neighbor \(j\), in increasing order.
+                  The local maximum likelihood estimate of Levina and Bickel uses only the numbers in my file.
+                  With \(k=4\) I get
+                </p>
+                <div class="tda-formula">
+                  <p>$$\widehat m_{\rm ML} = \frac{k-1}{\sum_{j=1}^{k-1} \log(T_k/T_j)}
+                     = \frac{3}{\log(32/3)} \simeq 1.27.$$</p>
                 </div>
-
-                <div class="tda-grid-two">
-                  <article class="tda-callout is-definition">
-                    <p class="tda-callout-label">FormulaBlock</p>
-                    <strong class="tda-callout-title">Local MLE-style estimator</strong>
-                    <div class="tda-formula">
-                      <p>$$ \widehat{m}_k(x)=\left[\frac{1}{k-1}\sum_{j=1}^{k-1}\log\frac{T_k(x)}{T_j(x)}\right]^{-1}, $$</p>
-                    </div>
-                    <p>
-                      where \(T_j(x)\) is the distance from \(x\) to its \(j\)-th nearest neighbor. This probes local
-                      distance growth around \(x\).
-                    </p>
-                  </article>
-
-                  <article class="tda-callout is-example">
-                    <p class="tda-callout-label">ExampleBox</p>
-                    <strong class="tda-callout-title">Different estimators measure different structure</strong>
-                    <p>
-                      Neighbor-based ID estimates local expansion. PCA-based approximations measure linear variance
-                      concentration. A curved 1D manifold can have local ID near \(1\) while needing two or more global
-                      principal components to describe its position in space.
-                    </p>
-                  </article>
-                </div>
+                <p>
+                  The <a href="https://doi.org/10.1145/2783258.2783405">method of moments</a>
+                  gives a different value. The mean of the four distances is \(\bar T=2.5\), so
+                  \(\widehat m_{\rm MoM}=\bar T/(T_k-\bar T)=2.5/1.5 \simeq 1.67\).
+                  Moving the points from the first drawing to the second changes neither calculation.
+                </p>
+                <p>
+                  For <a href="/projects/intrinsic-dimensionality/#angles">ABID</a> I have to go back to the vectors.
+                  I take the squared cosine between each pair of directions from \(x\), average, then take
+                  the reciprocal. On the line, even two vectors pointing in opposite directions give
+                  \(\cos^2(\pi)=1\). On the right, eight of the sixteen ordered pairs are perpendicular.
+                  The other eight include the four self-pairs. So ABID goes from \(1\) to \(16/8=2\).
+                </p>
+                <p>
+                  Four neighbors are very few for estimating a dimension. I chose four because I can
+                  count the pairs by hand. The point about what gets lost when I save only distances
+                  holds for any \(k\).
+                </p>
+                <h3>Changing the neighborhood</h3>
+                <p>
+                  There’s another choice hidden in that file. How many neighbors did I save for each token?
+                  Two columns are enough for <a href="/projects/intrinsic-dimensionality/#id-twonn">TwoNN</a>,
+                  which uses \(T_2/T_1\) across the sample. With eight I can also fit
+                  <a href="/projects/intrinsic-dimensionality/#id-gride">GRIDE</a> using \(T_8/T_4\).
+                  I can then compare the two scales on the same tokens.
+                  <a href="/projects/intrinsic-dimensionality/#id-tle">TLE</a> needs distances
+                  between the neighbors themselves as well.
+                </p>
+                <p>
+                  When comparing layers, I’d also keep the token IDs. Even at fixed \(k\), the eight nearest
+                  neighbors in one layer can be quite different from the eight in the next. Normalizing the
+                  vectors to unit length can change the list again. A change in the estimate is easier
+                  to interpret if I know which tokens have entered or left the neighborhood.
+                </p>
+                <p>
+                  The <a href="/projects/intrinsic-dimensionality/#id-hidalgo">Hidalgo model</a> is useful
+                  if I suspect that different groups of tokens have different dimensions. I’ve kept the
+                  <a href="/projects/intrinsic-dimensionality/#estimators">other estimators and papers</a>
+                  in a separate notebook, with a <a href="/projects/intrinsic-dimensionality/#comparison">comparison
+                  on the same point cloud</a>.
+                </p>
 
                 <section class="tda-widget" data-widget="id-demo">
                   <div class="tda-widget-head">
                     <div>
-                      <p class="tda-widget-kicker">InteractiveWidgetShell</p>
-                      <h3>Intrinsic-dimensionality demo</h3>
+                      <h3>Local MLE and the covariance spectrum</h3>
                     </div>
                     <div class="tda-widget-controls">
                       <button class="tda-widget-button is-active" type="button" data-id-preset="line">line in 3D</button>
@@ -636,7 +675,7 @@
                   </div>
 
                   <div class="tda-slider-wrap">
-                    <label for="emb-id-k">local neighborhood k</label>
+                    <label for="emb-id-k">neighbors (k)</label>
                     <input id="emb-id-k" class="tda-slider" type="range" min="4" max="18" value="8" data-id-k>
                     <span data-id-k-label>8</span>
                   </div>
@@ -1349,10 +1388,14 @@
                   <article class="emb-reference-card">
                     <strong>Intrinsic dimensionality</strong>
                     <p>
-                      <a href="https://dblp.org/rec/conf/nips/LevinaB04" target="_blank" rel="noopener">Levina &amp; Bickel 2004</a>,
-                      <a href="https://www.nature.com/articles/s41598-017-11873-y" target="_blank" rel="noopener">Facco et al. 2017</a>,
-                      and
-                      <a href="https://link.springer.com/chapter/10.1007/978-3-319-68474-1_5" target="_blank" rel="noopener">Houle 2017</a>.
+                      <a href="https://www.stat.berkeley.edu/~bickel/mldim.pdf">Levina &amp; Bickel (MLE)</a>,
+                      <a href="https://doi.org/10.1145/2783258.2783405">Amsaleg et al. (moments)</a>,
+                      <a href="https://www.nature.com/articles/s41598-017-11873-y">Facco et al. (TwoNN)</a>,
+                      <a href="https://www.nature.com/articles/s41598-022-20991-1">Denti et al. (GRIDE)</a>,
+                      <a href="https://arxiv.org/abs/2209.14475">Amsaleg et al. (TLE)</a>,
+                      <a href="https://arxiv.org/abs/2006.12880">Thordsen &amp; Schubert (ABID)</a>,
+                      <a href="https://doi.org/10.1103/PhysRevLett.50.346">Grassberger &amp; Procaccia (correlation dimension)</a>
+                      and <a href="https://link.springer.com/chapter/10.1007/978-3-319-68474-1_5">Houle (local dimension)</a>.
                     </p>
                   </article>
 
