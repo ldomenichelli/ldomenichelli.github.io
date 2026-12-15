@@ -10,16 +10,6 @@ body[data-notebook-layout] {
   --nb-rule: #4f241f;
   --nb-accent: #1f5b6d;
 }
-body[data-notebook-layout] > .header {
-  margin: 0 !important;
-  width: 100% !important;
-  max-width: none !important;
-  border-bottom: 1px solid #b1b8aa !important;
-}
-body[data-notebook-layout] > .header .nav {
-  max-width: calc(var(--nb-frame) + 2 * var(--nb-gutter));
-  padding-inline: var(--nb-gutter);
-}
 body[data-notebook-layout] > main,
 body[data-notebook-layout].notes-editorial > main {
   box-sizing: border-box;
@@ -64,7 +54,7 @@ body[data-notebook-layout] :is(.notes-masthead, .post-header, .note-heading, .po
   text-underline-offset: .18em;
 }
 body[data-notebook-layout] main > .post-single > .post-content,
-body[data-notebook-layout].notes-standalone main :is(.reading-map, .chapter > .wrap, .encoder-section > .wrap, .results-section > .wrap, .limits-section > .wrap, .paper-section > .wrap) {
+body[data-notebook-layout].notes-standalone main :is(.reading-map, .chapter.wrap, .chapter > .wrap, .encoder-section > .wrap, .results-section > .wrap, .limits-section > .wrap, .paper-section > .wrap) {
   width: min(100%, var(--nb-reading)) !important;
   max-width: var(--nb-reading);
   margin-inline: auto !important;

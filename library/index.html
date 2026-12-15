@@ -56,9 +56,8 @@
       border-bottom: 1px solid var(--site-border);
     }
 
-    body.library-page .main,
-    body.library-page .footer {
-      max-width: min(980px, calc(100vw - 40px));
+    body.library-page .main {
+      max-width: 980px;
     }
 
     body.library-page .post-single {
@@ -412,16 +411,6 @@
     }
 
     @media screen and (max-width: 899px) {
-      body.library-page .main,
-      body.library-page .footer {
-        max-width: var(--mobile-content-width);
-        width: var(--mobile-content-width);
-      }
-
-      body.library-page .header {
-        box-sizing: border-box;
-      }
-
       .library-board {
         padding: 0.55rem;
       }
@@ -450,16 +439,6 @@
     }
 
     @media screen and (max-width: 520px) {
-      body.library-page .header {
-        width: min(100%, 390px);
-      }
-
-      body.library-page .main,
-      body.library-page .footer {
-        max-width: min(var(--mobile-content-width), 354px);
-        width: min(var(--mobile-content-width), 354px);
-      }
-
       .library-page-shell {
         max-width: 100%;
       }

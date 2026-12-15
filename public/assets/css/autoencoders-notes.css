@@ -369,7 +369,7 @@ input[type="range"] { width: 100%; accent-color: #b7c994; cursor: pointer; margi
   .explorer { padding: 14px; }
   .plot-readout { grid-template-columns: 1fr; }
   .plot-readout > div { display: flex; align-items: center; justify-content: space-between; }
-  .segmented button { padding-inline: 10px; font-size: 11px; }
+  .segmented button { padding-inline: 6px; font-size: 11px; }
   h2 { font-size: 36px; }
   .closing-insight > p { font-size: 36px; }
   .piecewise p { font-size: 14px; }

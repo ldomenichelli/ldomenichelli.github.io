@@ -406,11 +406,13 @@ a:hover,
 .hobby-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 0.85rem 0 0;
+  gap: 0.8rem;
+  margin: 1.25rem 0 0;
 }
 
 .hobby-buttons .button {
+  font-size: 0.94rem;
+  margin: 0;
   align-items: center;
   display: inline-flex;
   justify-content: center;
@@ -547,13 +549,13 @@ textarea {
 .project-link-card small {
   color: var(--secondary);
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   line-height: 1.6;
 }
 
 .project-link-card strong {
   color: var(--primary);
-  font-size: 0.98rem;
+  font-size: 1.1rem;
 }
 
 .project-link-card:hover {
@@ -668,20 +670,6 @@ textarea {
 }
 
 @media screen and (max-width: 768px) {
-  .menu {
-    align-items: flex-start;
-    background: rgba(14, 19, 17, 0.96);
-    border: 1px solid var(--site-border);
-    border-radius: var(--site-radius-md);
-    box-shadow: var(--site-shadow);
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 0.8rem;
-    position: absolute;
-    right: var(--gap);
-    top: calc(100% - 0.2rem);
-  }
-
   :root {
     --gap: 14px;
   }
@@ -955,7 +943,8 @@ a:hover,
   color: #7f9149;
   content: " _            _       _       \A| |_   _  ___(_) __ _ ( )___  \A| | | | |/ __| |/ _  ||// __| \A| | |_| | (__| | (_| |  \\__ \\ \A|_|\\__,_|\\___|_|\\__,_|  |___/ \A      notes / projects / games";
   display: block;
-  font: 11px/1.15 var(--site-font-stack);
+  font: 700 clamp(10px, 2.8vw, 12px)/1.1 var(--site-font-stack);
+  letter-spacing: 0;
   margin: 0 0 1rem;
   overflow-x: auto;
   text-align: left;
@@ -1117,7 +1106,20 @@ textarea:hover,
 }
 
 .project-link-card {
-  padding: 0.72rem 0.85rem;
+  padding: clamp(16px, 2.2vw, 22px);
+  grid-template-columns: 1fr auto;
+  box-shadow: var(--site-shadow-soft);
+}
+
+.project-link-card::after {
+  content: "→";
+  color: var(--site-accent);
+  grid-area: 1 / 2 / 3;
+  font-size: 1.3rem;
+}
+
+.project-link-card :is(strong, small) {
+  grid-column: 1;
 }
 
 .project-link-card strong,
@@ -1279,13 +1281,6 @@ button.ghost,
 }
 
 @media screen and (min-width: 900px) {
-  .header {
-    margin: 28px auto 0 var(--gap);
-    max-width: calc(100vw - var(--gap) * 2);
-    padding: 0;
-    width: fit-content;
-  }
-
   .nav {
     display: flex;
     flex-direction: row;
@@ -1338,68 +1333,6 @@ button.ghost,
     font-size: 14px;
   }
 
-  .header {
-  background:
-      radial-gradient(circle at 24% 20%, rgba(148, 164, 91, 0.16) 0 1px, transparent 1px),
-      radial-gradient(circle at 74% 42%, rgba(207, 232, 92, 0.12) 0 1px, transparent 1px),
-      #101110;
-    background-size: 8px 8px, 12px 12px, auto;
-    border-bottom: 2px solid var(--site-border-strong);
-    padding: 0.75rem var(--gap);
-    position: sticky;
-    top: 0;
-  }
-
-  .nav {
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: flex-start;
-    width: 100%;
-  }
-
-  .logo a {
-    border: 2px solid var(--site-border-strong);
-    padding: 0.35rem 0.55rem;
-  }
-
-  #menu-trigger {
-    display: none !important;
-  }
-
-  #menu-trigger svg {
-    display: none;
-  }
-
-  #menu-trigger::before {
-    background: currentColor;
-    box-shadow:
-      0 -6px 0 currentColor,
-      0 6px 0 currentColor;
-    content: "";
-    display: block;
-    height: 2px;
-    width: 18px;
-  }
-
-  .menu {
-    align-items: flex-start;
-    background: transparent;
-    border: 0;
-    border-radius: var(--site-radius-sm);
-    box-shadow: none;
-    display: flex !important;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.18rem 0.45rem;
-    margin-top: 0.45rem;
-    padding: 0;
-    position: static;
-  }
-
-  .menu.hidden {
-    display: flex !important;
-  }
-
   .main,
   .games-landing {
     padding-top: 1rem;
@@ -1412,17 +1345,17 @@ button.ghost,
     font-size: 1.45rem;
   }
 
-  .profile_inner::before {
-    font-size: 9px;
-  }
+}
+
+body.list .main:has(> .profile) {
+  display: grid;
+  align-items: center;
+  padding-block: 2rem;
 }
 
 body.list .main .profile {
-  align-items: center;
-  display: block;
-  justify-content: center;
   min-height: auto;
-  padding-top: clamp(0.5rem, 2vh, 1.25rem);
+  padding: 0;
   text-align: center;
 }
 
@@ -1434,6 +1367,7 @@ body.list .profile_inner {
   margin-right: auto;
   max-width: 620px;
   min-width: 0;
+  padding: clamp(18px, 3.5vw, 36px);
   width: 100%;
 }
 
@@ -1442,7 +1376,10 @@ body.list .profile_inner img {
 }
 
 body.list .profile_inner h1 {
+  font-size: clamp(21px, 6vw, 32px);
+  line-height: 1.2;
   order: 2;
+  padding: 0 0 0.6rem;
   text-transform: none;
 }
 
@@ -1455,9 +1392,46 @@ body.list .profile_inner .social-icons {
   order: 5;
 }
 
-body.list .profile_inner > div:last-child {
+body.list .profile_inner .social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.profile-links {
   order: 6;
   text-align: center;
+  width: 100%;
+}
+
+.profile-links nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(0.75rem, 4vw, 1.4rem);
+  justify-content: center;
+}
+
+.profile-links nav a {
+  font-weight: 700;
+  padding-block: 0.6rem;
+}
+
+@media (max-width: 360px) {
+  .profile-links nav a { font-size: 13px; }
+  .hobby-buttons .button { flex: 1 1 100%; }
+}
+
+.profile-links > a {
+  border-top: 1px solid var(--site-border);
+  display: block;
+  font-size: max(13px, 0.86rem);
+  margin-top: 0.65rem;
+  padding-top: 1rem;
+  text-wrap: balance;
 }
 
 body.list .profile_inner::after {
@@ -1470,7 +1444,7 @@ body.list .profile_inner::before {
   max-width: 100%;
   order: 3;
   margin-top: 0.2rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.8rem;
   width: max-content;
 }
 
@@ -1478,13 +1452,12 @@ body.list .profile_inner::before {
   html,
   body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   :root,
   .dark {
     --gap: 18px;
-    --mobile-content-width: min(354px, calc(100vw - 72px));
   }
 
   body,
@@ -1494,85 +1467,7 @@ body.list .profile_inner::before {
   body.abalone-page {
     background-size: 18px 18px, 18px 18px, auto;
     font-size: 14px;
-    width: 100vw;
-  }
-
-  .header {
-    box-sizing: border-box;
-    overflow-x: hidden;
-    padding: 0.75rem calc(var(--gap) + 16px) 0.75rem var(--gap);
     width: 100%;
-  }
-
-  .nav {
-    gap: 0.5rem;
-    margin: 0;
-    max-width: 100%;
-    padding: 0;
-    width: 100%;
-  }
-
-  .logo {
-    margin: 0;
-    max-width: 100%;
-  }
-
-  .logo a {
-    max-width: 100%;
-  }
-
-  .menu,
-  .menu.hidden,
-  #menu {
-    display: flex !important;
-    flex-wrap: wrap;
-    gap: 0.1rem 0.38rem;
-    line-height: 1.45;
-    margin: 0.35rem 0 0;
-    max-width: 100%;
-    overflow: visible;
-    padding: 0;
-    position: static;
-    white-space: normal;
-    width: 100%;
-  }
-
-  .menu li,
-  #menu li,
-  .menu li + li,
-  #menu li + li {
-    margin: 0;
-  }
-
-  .menu a,
-  #menu a {
-    font-size: 0.9rem;
-    padding: 0.18rem 0.22rem;
-  }
-
-  .main,
-  .games-landing,
-  .game-shell-wrap,
-  .abalone-wrap,
-  .footer {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    max-width: var(--mobile-content-width);
-    width: var(--mobile-content-width);
-  }
-
-  .main,
-  .games-landing,
-  .game-shell-wrap,
-  .abalone-wrap {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .footer {
-    padding-bottom: 1.5rem;
-    padding-left: 0;
-    padding-right: 0;
   }
 
   .post-single,
@@ -1589,22 +1484,11 @@ body.list .profile_inner::before {
     width: auto;
   }
 
-  body.list .profile_inner {
-    max-width: min(354px, 100%);
-  }
-
   .profile_inner h1,
   .page-header h1,
   .post-title,
   .hero-title {
     font-size: clamp(1.35rem, 6vw, 1.65rem);
-  }
-
-  .profile_inner::before {
-    font-size: clamp(7px, 2.2vw, 9px);
-    max-width: 100%;
-    overflow-x: hidden;
-    width: 100%;
   }
 
   .profile img {
@@ -1669,18 +1553,9 @@ body.list .profile_inner::before {
     min-width: 0;
   }
 
-  .about-hero {
-    display: block;
-  }
-
   .about-copy,
   .lead {
     width: 100%;
-  }
-
-  .hero-links a {
-    flex: 1 1 100%;
-    text-align: center;
   }
 
   .timeline-head {
@@ -1695,32 +1570,6 @@ body.list .profile_inner::before {
     --gap: 16px;
   }
 
-  .main,
-  .games-landing,
-  .game-shell-wrap,
-  .abalone-wrap,
-  .footer {
-    margin-left: var(--gap) !important;
-    margin-right: var(--gap) !important;
-    max-width: calc(100vw - var(--gap) * 2);
-    width: calc(100vw - var(--gap) * 2);
-  }
-
-  .menu,
-  .menu.hidden,
-  #menu {
-    gap: 0.05rem 0.28rem;
-  }
-
-  .menu a,
-  #menu a {
-    font-size: 0.84rem;
-    padding-inline: 0.12rem;
-  }
-
-  .profile_inner::before {
-    font-size: 7px;
-  }
 }
 
 body.list {
@@ -1948,8 +1797,62 @@ textarea:hover,
 
 .about-redesign .post-title,
 .about-redesign .about-copy h2,
-.about-redesign .about-section h3 {
+.about-redesign .about-section h3,
+.page-header h1,
+.post-header .post-title,
+.section-hobbies .post-content :is(h2, h3, h4) {
   text-transform: none;
+}
+
+.terms-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.terms-tags li { margin: 0; }
+.terms-tags a { padding: 6px 12px; }
+.tag-entry .entry-content { display: block; }
+.tag-entry .entry-content p { margin: 0; }
+
+.main:has(> .not-found) {
+  display: grid;
+  place-items: center;
+}
+
+.main .not-found {
+  position: static;
+  height: auto;
+  flex-direction: column;
+  font: inherit;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(70px, 16vw, 124px);
+  line-height: 1;
+}
+
+.not-found p { margin: 1rem 0; }
+.not-found a, .archive-list a, .browse-links a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.archive-list {
+  list-style: none;
+  margin-block: 0.8rem 1.5rem;
+}
+
+.archive-list a {
+  display: block;
+  padding: .5rem 0;
+}
+
+.browse-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
 }
 
 ::-webkit-scrollbar-track {
@@ -1966,20 +1869,6 @@ textarea:hover,
 }
 
 @media screen and (max-width: 520px) {
-  :root,
-  .dark {
-    --mobile-content-width: calc(100vw - 48px);
-  }
-
-  .main,
-  .games-landing {
-    margin-left: 24px !important;
-    margin-right: 24px !important;
-    max-width: var(--mobile-content-width) !important;
-    padding-inline: 0 !important;
-    width: var(--mobile-content-width) !important;
-  }
-
   .post-single,
   .profile_inner,
   .panel,
@@ -1991,9 +1880,6 @@ textarea:hover,
     width: 100% !important;
   }
 
-  .main .profile {
-    justify-content: flex-start !important;
-  }
 }
 
 body.notes-index .main {
@@ -2127,7 +2013,7 @@ body.notes-index #menu .active {
 }
 
 body.notes-index {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media screen and (max-width: 520px) {

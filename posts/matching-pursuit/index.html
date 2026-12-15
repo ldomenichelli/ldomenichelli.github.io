@@ -11,9 +11,11 @@
   <link rel="icon" href="/favicon-dithered.ico">
   <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css">
   <link rel="stylesheet" href="/assets/css/autoencoders-notes.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
   <link rel="stylesheet" href="/assets/css/notes-editorial.css">
+  <link rel="stylesheet" href="/assets/css/notebook-layout.css">
   <link rel="stylesheet" href="/assets/css/matching-pursuit-notes.css">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#dfe6d8">
   <meta property="og:title" content="Matching Pursuit: algorithm notes">
   <meta property="og:description" content="Sparse approximation, greedy projections, residual energy, and a step-by-step comparison with Orthogonal Matching Pursuit.">
   <meta property="og:type" content="article">
@@ -22,9 +24,22 @@
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Matching Pursuit: algorithm notes","description":"Notes on Matching Pursuit: sparse approximation, greedy projections, residual energy, a worked example, and the difference from Orthogonal Matching Pursuit.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"en","author":{"@type":"Person","name":"Lucia Domenichelli","url":"https://ldomenichelli.github.io/about/"},"mainEntityOfPage":"https://ldomenichelli.github.io/posts/matching-pursuit/","citation":["https://doi.org/10.1109/78.258082","https://doi.org/10.1109/ACSSC.1993.342465","https://doi.org/10.1109/TIT.2004.834793"]}</script>
 </head>
-<body class="notes-editorial notes-standalone pursuit-notes">
+<body data-notebook-layout class="notes-editorial notes-standalone pursuit-notes">
   <a class="skip-link" href="#reading-map">Skip to the notes</a>
-  <header class="site-nav"><a class="guide-brand" href="/">lucia’s room</a><a class="back-link" href="/posts/">← notes</a></header>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <div class="logo"><a href="/" accesskey="h" title="lucia's room (Alt + H)">lucia's room</a></div>
+      <button id="menu-trigger" type="button" aria-controls="site-menu" aria-label="Toggle menu" aria-expanded="false">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <ul class="menu" id="site-menu">
+        <li><a href="/about/"><span>about</span></a></li>
+        <li><a href="/posts/" aria-current="page"><span class="active">notes</span></a></li>
+        <li><a href="/projects/"><span>projects</span></a></li>
+        <li><a href="/random/"><span>hobbies</span></a></li>
+      </ul>
+    </nav>
+  </header>
   <main id="top">
     <header class="note-heading wrap">
       <p class="note-date">Algorithm notes · December 2026</p>
@@ -160,8 +175,10 @@ alpha, residual = matching_pursuit(D, [1.0, 1.0], max_iter=2)
       </ol>
     </div></section>
   </main>
-  <footer class="wrap page-footer"><a href="/posts/">← Back to Lucia’s notes</a><span>December 2026</span><a href="#top">Back to top ↑</a></footer>
+  <nav class="wrap page-footer" aria-label="Reading shortcuts"><a href="/posts/">← Back to Lucia’s notes</a><span>December 2026</span><a href="#top">Back to top ↑</a></nav>
+  <footer class="footer"><span>© 2025–2026 <a href="/">lucia's room</a></span><span aria-hidden="true">•</span><a href="/privacy/">privacy</a></footer>
   <script src="/assets/vendor/katex-0.19.1/katex.min.js" defer></script>
   <script src="/assets/js/matching-pursuit-notes.js" type="module"></script>
+  <script src="/assets/js/site-shell.js" defer></script>
 </body>
 </html>

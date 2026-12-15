@@ -49,9 +49,8 @@
       border-bottom: 1px solid var(--site-border);
     }
 
-    body.chamber-page .main,
-    body.chamber-page .footer {
-      max-width: min(1060px, calc(100vw - 40px));
+    body.chamber-page .main {
+      max-width: 1060px;
     }
 
     body.chamber-page .post-single {
@@ -103,8 +102,6 @@
     }
 
     .chamber-link-box {
-      display: grid;
-      justify-items: center;
       width: 100%;
     }
 
@@ -119,6 +116,21 @@
 
     .chamber-link-box > summary::-webkit-details-marker {
       display: none;
+    }
+
+    .chamber-toggle {
+      margin-top: 1rem;
+      padding: .5rem .85rem;
+      color: var(--chamber-green);
+      border: 1px solid currentColor;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .chamber-toggle::before { content: "▸ "; }
+    .chamber-link-box[open] .chamber-toggle::before { content: "▾ "; }
+    .chamber-link-box > summary:hover .chamber-toggle {
+      background: var(--chamber-paper-soft);
     }
 
     .chamber-link-box > summary:focus-visible .chamber-instrument {
@@ -168,7 +180,8 @@
 
     .chamber-link-list a {
       color: var(--site-accent);
-      overflow-wrap: anywhere;
+      text-decoration: underline;
+      text-underline-offset: .2em;
     }
 
     .chamber-empty-note {
@@ -189,16 +202,6 @@
     }
 
     @media screen and (max-width: 899px) {
-      body.chamber-page .main,
-      body.chamber-page .footer {
-        max-width: var(--mobile-content-width);
-        width: var(--mobile-content-width);
-      }
-
-      body.chamber-page .header {
-        box-sizing: border-box;
-      }
-
       .chamber-intro {
         padding-inline: 0;
         text-align: left;
@@ -207,16 +210,6 @@
     }
 
     @media screen and (max-width: 520px) {
-      body.chamber-page .header {
-        width: min(100%, 390px);
-      }
-
-      body.chamber-page .main,
-      body.chamber-page .footer {
-        max-width: min(var(--mobile-content-width), 354px);
-        width: min(var(--mobile-content-width), 354px);
-      }
-
       .chamber-room,
       .chamber-empty-note {
         max-width: 100%;
@@ -270,20 +263,19 @@
   <article class="post-single">
     <header class="chamber-intro">
       <h1>Chamber of Music</h1>
-
-
     </header>
 
     <section class="chamber-room" aria-label="Music chamber">
       <div class="chamber-panel">
         <details class="chamber-link-box">
-          <summary aria-label="Show doumbek links">
+          <summary>
             <img class="chamber-instrument" src="img/doumbek-dithered.png" alt="Dithered black doumbek drum">
+            <span class="chamber-toggle">Doumbek · 2 videos</span>
           </summary>
           <nav class="chamber-link-list" aria-label="Doumbek links">
             <ol>
-              <li><a href="https://www.youtube.com/watch?v=LR511iAedYU" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=LR511iAedYU</a></li>
-              <li><a href="https://www.youtube.com/watch?v=ReI05rhEvDA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=ReI05rhEvDA</a></li>
+              <li><a href="https://www.youtube.com/watch?v=LR511iAedYU" target="_blank" rel="noopener noreferrer">Watch video 1 on YouTube ↗</a></li>
+              <li><a href="https://www.youtube.com/watch?v=ReI05rhEvDA" target="_blank" rel="noopener noreferrer">Watch video 2 on YouTube ↗</a></li>
             </ol>
           </nav>
         </details>

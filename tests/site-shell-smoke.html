@@ -42,16 +42,24 @@
 
     const routes = [
       { path: '/', active: null },
+      { path: '/about/', active: 'about' },
       { path: '/posts/', active: 'notes', intro: true },
+      { path: '/posts/page/2/', active: 'notes', intro: true },
+      { path: '/archives/', active: 'notes' },
+      { path: '/tags/', active: 'notes' },
+      { path: '/search/', active: 'notes' },
+      { path: '/404.html', active: null },
       { path: '/projects/', active: 'projects', intro: true },
       { path: '/random/', active: 'hobbies', intro: true },
       { path: '/games/', active: 'projects', standalone: true },
       { path: '/projects/intrinsic-dimensionality/', active: 'projects', standalone: true },
       { path: '/posts/what-pca-cant-see/', active: 'notes', check: 'pca', standalone: true },
+      { path: '/posts/matching-pursuit/', active: 'notes', check: 'editorial', standalone: true },
       { path: '/posts/analytical-connectionism-summer-school-2026/', active: 'notes', check: 'editorial' },
       { path: '/posts/acl-san-diego-2026/', active: 'notes', check: 'editorial' },
       { path: '/posts/embeddings-space/', active: 'notes' },
       { path: '/chamber-of-music/', active: 'hobbies', check: 'chamber' },
+      { path: '/library/', active: 'hobbies' },
       { path: '/random/tea/', active: 'hobbies', check: 'tea' },
       { path: '/random/quantum/', active: 'hobbies', check: 'quantum' },
       { path: '/privacy/', active: null }
@@ -134,6 +142,9 @@
 
       assert(Boolean(header && nav && menu), `${route} exposes the normalized primary navigation`);
       assert(isVisible(logo, win), `${route} keeps the site logo visible`);
+      const bounds = header.getBoundingClientRect();
+      assert(bounds.top === 0 && bounds.left === 0 && bounds.width === doc.documentElement.clientWidth,
+        `${route} header reaches both edges at the top of the viewport`);
       assert(logo.textContent.trim().toLowerCase() === "lucia's room" && pathOf(logo) === '/', `${route} uses the canonical home logo`);
       assert(links.length === canonicalNav.length, `${route} has exactly four primary links`);
       assert(links.every((link, index) => {
@@ -158,6 +169,12 @@
         );
         trigger.click();
         assert(isVisible(menu, win), `${route} opens its mobile menu from the shared control`);
+        assert(Math.abs(logo.getBoundingClientRect().left - (doc.documentElement.clientWidth - triggerRect.right)) < 2,
+          `${route} uses matching outer margins on the mobile header`);
+        assert(links.every(link => {
+          const rect = link.getBoundingClientRect();
+          return rect.top >= triggerRect.bottom && rect.left >= 0 && rect.right <= win.innerWidth;
+        }), `${route} keeps open menu links below the trigger and inside the viewport`);
         doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         assert(!isVisible(menu, win) && doc.activeElement === trigger, `${route} closes its mobile menu with Escape and restores focus`);
         trigger.click();
@@ -282,6 +299,23 @@
       checkAssets(doc, config.path, config.standalone);
       checkNavigation(doc, win, config.path, config.active);
       checkFooter(doc, win, config.path);
+
+      if (config.path === '/posts/embeddings-space/' || config.path === '/random/quantum/') {
+        assert(doc.querySelector('main .katex') && !doc.querySelector('.katex-error'),
+          `${config.path} renders the equations successfully`);
+      }
+      if (config.path === '/') {
+        assert(doc.documentElement.scrollHeight <= win.innerHeight + 1, 'home fits the test screen including its footer');
+      }
+      if (config.path === '/library/' || config.path === '/chamber-of-music/') {
+        assert(doc.querySelector('main article').offsetWidth >= Math.min(700, frameWidth - 48),
+          `${config.path} uses the available width on tablets`);
+      }
+      if (config.path === '/posts/' || config.path === '/posts/page/2/') {
+        const summaries = Array.from(doc.querySelectorAll('.entry-content'));
+        assert(summaries.length && summaries.every(el => el.scrollHeight <= el.clientHeight + 1),
+          `${config.path} displays full summaries`);
+      }
 
       if (config.intro) checkSectionIntro(doc, win, config.path);
       if (config.check === 'chamber') checkChamber(doc, win);

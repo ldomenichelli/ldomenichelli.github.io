@@ -30,6 +30,11 @@ body.notes-index .notes-deck {
   margin: 0.85rem 0 0;
 }
 
+body.notes-index .browse-links {
+  margin-top: .8rem;
+  font-size: max(.85rem, 13px);
+}
+
 body.notes-index .notes-catalog {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -38,6 +43,8 @@ body.notes-index .notes-catalog {
 
 body.notes-index .post-entry {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   min-width: 0;
   margin: 0;
@@ -79,13 +86,11 @@ body.notes-index .post-entry:focus-within .entry-header h2 {
 }
 
 body.notes-index .entry-content {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+  display: block;
   margin: 0.75rem 0 0;
-  overflow: hidden;
+  overflow: visible;
   color: var(--shell-muted);
-  font: 0.84rem/1.75 var(--site-font-stack);
+  font: max(13px, 0.84rem)/1.7 var(--site-font-stack);
   white-space: normal;
   text-overflow: clip;
 }
@@ -101,9 +106,10 @@ body.notes-index .entry-content p {
 
 body.notes-index .entry-footer {
   display: block;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
   color: var(--shell-muted);
-  font: 0.72rem/1.6 var(--site-font-stack);
+  font: max(11px, 0.72rem)/1.6 var(--site-font-stack);
 }
 
 body.notes-index .entry-link {
@@ -142,9 +148,6 @@ body.notes-index .pagination a:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  body.notes-index .entry-content {
-    -webkit-line-clamp: 3;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

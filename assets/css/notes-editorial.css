@@ -83,6 +83,7 @@ body.notes-editorial .post-single {
 body.notes-editorial .post-single::after { content: none; }
 body.notes-editorial .post-header {
   border-bottom: 2px solid #222;
+  margin-top: 0;
   margin-bottom: 2rem;
   padding-bottom: 1.75rem;
 }
@@ -126,6 +127,29 @@ body.notes-editorial :is(.toc, .paginav, .share-buttons, .post-tags a) { border-
 body.notes-editorial .toc { border: 0; border-bottom: 1px solid #dededb; padding: 0 0 1.5rem; }
 body.notes-editorial .toc a { color: #343434; font-size: 12px; }
 body.notes-editorial .toc a:hover { color: #b82020; }
+body.notes-editorial .toc li:has(> ul:only-child) { list-style: none; }
+body.notes-editorial .toc li > ul:only-child { margin-inline-start: 0; }
+body.notes-editorial .post-content > details[id^="talk-"] {
+  border-top: 1px solid var(--note-border);
+  padding: 0.8rem 0;
+}
+body.notes-editorial .post-content > details[id^="talk-"] > summary {
+  color: var(--note-text);
+  cursor: pointer;
+  font-weight: 700;
+}
+body.notes-editorial .post-content > details[id^="talk-"][open] > summary {
+  margin-bottom: 1rem;
+}
+body.notes-editorial .paginav a {
+  padding: .8rem 1rem;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+body.notes-editorial .paginav .title { font-size: 11px; }
+body.notes-editorial .paginav a + a { border-inline-start: 1px solid var(--note-border); }
 body.notes-editorial .post-content table:not(.highlighttable) thead { background: #eee; }
 
 /* Interactive notebooks: serif hierarchy, mono marginalia, neutral paper.
@@ -134,12 +158,31 @@ body.notes-editorial.note-page.tda-notes-page .main { max-width: 1120px !importa
 body.notes-editorial.note-page.tda-notes-page .post-single { border: 0 !important; padding: 0 !important; }
 body.notes-editorial.note-page.tda-notes-page .post-header { border: 0; padding: 0; margin-bottom: 1.5rem; }
 body.notes-editorial.note-page.tda-notes-page .tda-display {
+  margin: 0;
   font-family: var(--editorial-serif);
   font-size: clamp(2.65rem, 5vw, 4rem) !important;
   font-weight: 700;
   line-height: 1.08 !important;
   letter-spacing: -0.03em;
   text-transform: none;
+}
+body.notes-editorial.note-page.tda-notes-page .tda-hero-copy > p {
+  margin-block: 0;
+}
+body.notes-editorial.embeddings-notes-page .tda-hero-copy {
+  display: grid !important;
+}
+body.notes-editorial.note-page.tda-notes-page .tda-hero-copy > .tda-kicker {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+body.notes-editorial .post-content .katex-display {
+  max-width: 100%;
+  overflow: auto hidden;
+  padding-block: .3em;
+}
+body.notes-editorial .post-content .katex-display > .katex {
+  min-width: max-content;
 }
 body.notes-editorial.note-page.tda-notes-page .tda-hero {
   border-bottom: 2px solid #222 !important;
@@ -269,6 +312,14 @@ body.notes-editorial.notes-standalone :is(.explorer, .concept-panel) { border-ra
   body.notes-editorial.note-page.tda-notes-page :is(.post-content, .post-content p, .post-content li, .post-content dd, .post-content dt) { font-size: 14px; }
   body.notes-editorial .post-content h2 { font-size: 1.75rem; }
   body.notes-editorial.note-page.tda-notes-page .tda-display { font-size: 2.65rem !important; }
+  body.embeddings-notes-page .tda-slider-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 0.7rem;
+    width: 100%;
+  }
+  body.embeddings-notes-page .tda-slider-wrap label { grid-column: 1 / -1; }
+  body.embeddings-notes-page .tda-slider { min-width: 0; width: 100%; }
 }
 
 /* Note interiors use the same sage graph paper as the site, without a second
@@ -298,6 +349,7 @@ body.notes-editorial.notes-standalone :is(.explorer, .concept-panel) { border-ra
   body.notes-editorial .post-header { border-bottom-width: 1px; }
   body.notes-editorial.note-page.tda-notes-page .tda-hero { border-bottom: 1px solid var(--note-border) !important; }
   body.notes-editorial.note-page.tda-notes-page .tda-progress {
+    z-index: 101;
     background: #dfe6d8f5 !important;
     border-bottom-color: var(--note-border) !important;
   }
@@ -331,5 +383,14 @@ body.notes-editorial.notes-standalone :is(.explorer, .concept-panel) { border-ra
   }
   body.notes-editorial :is(.ws-reader-summary, .ac-reader-summary) li {
     border-left-color: var(--note-border);
+  }
+}
+
+/* The fixed 250px contents column needs space beside the reading frame. */
+@media screen and (min-width: 1350px) and (max-width: 1460px) {
+  body.notes-editorial .toc.side {
+    position: static;
+    width: auto;
+    max-height: none;
   }
 }

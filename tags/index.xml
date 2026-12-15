@@ -18,7 +18,7 @@
       <guid>https://ldomenichelli.github.io/tags/1-vs-1/</guid>
       <description></description>
     </item>
-    
+
     <item>
       <title>Abalone</title>
       <link>https://ldomenichelli.github.io/tags/abalone/</link>
@@ -26,7 +26,7 @@
       <guid>https://ldomenichelli.github.io/tags/abalone/</guid>
       <description></description>
     </item>
-    
+
     <item>
       <title>Abstract</title>
       <link>https://ldomenichelli.github.io/tags/abstract/</link>
@@ -34,7 +34,7 @@
       <guid>https://ldomenichelli.github.io/tags/abstract/</guid>
       <description></description>
     </item>
-    
+
     <item>
       <title>Achi</title>
       <link>https://ldomenichelli.github.io/tags/achi/</link>
@@ -42,7 +42,28 @@
       <guid>https://ldomenichelli.github.io/tags/achi/</guid>
       <description></description>
     </item>
-    
+
+    <item>
+      <title>ACL</title>
+      <link>https://ldomenichelli.github.io/tags/acl/</link>
+      <guid>https://ldomenichelli.github.io/tags/acl/</guid>
+      <description></description>
+    </item>
+
+    <item>
+      <title>Computational Linguistics</title>
+      <link>https://ldomenichelli.github.io/tags/computational-linguistics/</link>
+      <guid>https://ldomenichelli.github.io/tags/computational-linguistics/</guid>
+      <description></description>
+    </item>
+
+    <item>
+      <title>Datasets</title>
+      <link>https://ldomenichelli.github.io/tags/datasets/</link>
+      <guid>https://ldomenichelli.github.io/tags/datasets/</guid>
+      <description></description>
+    </item>
+
     <item>
       <title>Deep Learning</title>
       <link>https://ldomenichelli.github.io/tags/deep-learning/</link>
@@ -50,12 +71,19 @@
       <guid>https://ldomenichelli.github.io/tags/deep-learning/</guid>
       <description></description>
     </item>
-        
+
     <item>
       <title>Embeddings</title>
       <link>https://ldomenichelli.github.io/tags/embeddings/</link>
       <guid>https://ldomenichelli.github.io/tags/embeddings/</guid>
       <description>Notes on embedding spaces and their geometry.</description>
+    </item>
+
+    <item>
+      <title>Factuality</title>
+      <link>https://ldomenichelli.github.io/tags/factuality/</link>
+      <guid>https://ldomenichelli.github.io/tags/factuality/</guid>
+      <description></description>
     </item>
 
     <item>
@@ -65,7 +93,7 @@
       <guid>https://ldomenichelli.github.io/tags/geneo/</guid>
       <description></description>
     </item>
-    
+
     <item>
       <title>Geometric</title>
       <link>https://ldomenichelli.github.io/tags/geometric/</link>
@@ -73,15 +101,7 @@
       <guid>https://ldomenichelli.github.io/tags/geometric/</guid>
       <description></description>
     </item>
-    
-    <item>
-      <title>History</title>
-      <link>https://ldomenichelli.github.io/tags/history/</link>
-      
-      <guid>https://ldomenichelli.github.io/tags/history/</guid>
-      <description></description>
-    </item>
-    
+
     <item>
       <title>Hobby</title>
       <link>https://ldomenichelli.github.io/tags/hobby/</link>
@@ -89,7 +109,7 @@
       <guid>https://ldomenichelli.github.io/tags/hobby/</guid>
       <description></description>
     </item>
-    
+
     <item>
       <title>Homology</title>
       <link>https://ldomenichelli.github.io/tags/homology/</link>
@@ -97,7 +117,35 @@
       <guid>https://ldomenichelli.github.io/tags/homology/</guid>
       <description></description>
     </item>
-    
+
+    <item>
+      <title>LLMs</title>
+      <link>https://ldomenichelli.github.io/tags/llms/</link>
+      <guid>https://ldomenichelli.github.io/tags/llms/</guid>
+      <description></description>
+    </item>
+
+    <item>
+      <title>Mechanistic</title>
+      <link>https://ldomenichelli.github.io/tags/mechanistic/</link>
+      <guid>https://ldomenichelli.github.io/tags/mechanistic/</guid>
+      <description></description>
+    </item>
+
+    <item>
+      <title>NLP</title>
+      <link>https://ldomenichelli.github.io/tags/nlp/</link>
+      <guid>https://ldomenichelli.github.io/tags/nlp/</guid>
+      <description></description>
+    </item>
+
+    <item>
+      <title>Open Problems</title>
+      <link>https://ldomenichelli.github.io/tags/open-problems/</link>
+      <guid>https://ldomenichelli.github.io/tags/open-problems/</guid>
+      <description></description>
+    </item>
+
     <item>
       <title>Optimal Transport</title>
       <link>https://ldomenichelli.github.io/tags/optimal-transport/</link>
@@ -105,7 +153,21 @@
       <guid>https://ldomenichelli.github.io/tags/optimal-transport/</guid>
       <description></description>
     </item>
-        
+
+    <item>
+      <title>Pretraining</title>
+      <link>https://ldomenichelli.github.io/tags/pretraining/</link>
+      <guid>https://ldomenichelli.github.io/tags/pretraining/</guid>
+      <description></description>
+    </item>
+
+    <item>
+      <title>Quantum</title>
+      <link>https://ldomenichelli.github.io/tags/quantum/</link>
+      <guid>https://ldomenichelli.github.io/tags/quantum/</guid>
+      <description></description>
+    </item>
+
     <item>
       <title>Tea</title>
       <link>https://ldomenichelli.github.io/tags/tea/</link>
@@ -113,14 +175,20 @@
       <guid>https://ldomenichelli.github.io/tags/tea/</guid>
       <description></description>
     </item>
-    
+
     <item>
-      <title>Wsdistance</title>
+      <title>Winter school</title>
+      <link>https://ldomenichelli.github.io/tags/winterschool/</link>
+      <guid>https://ldomenichelli.github.io/tags/winterschool/</guid>
+      <description></description>
+    </item>
+
+    <item>
+      <title>Wasserstein distance</title>
       <link>https://ldomenichelli.github.io/tags/wsdistance/</link>
       
       <guid>https://ldomenichelli.github.io/tags/wsdistance/</guid>
       <description></description>
     </item>
-    
   </channel>
 </rss>
