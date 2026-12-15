@@ -51,7 +51,11 @@
       { path: '/404.html', active: null },
       { path: '/projects/', active: 'projects', intro: true },
       { path: '/random/', active: 'hobbies', intro: true },
-      { path: '/games/', active: 'projects', standalone: true },
+      { path: '/games/', active: 'projects', intro: true },
+      { path: '/games/achi/', active: 'projects', standalone: true },
+      { path: '/games/abalone/', active: 'projects', standalone: true },
+      { path: '/games/adugo/', active: 'projects', standalone: true },
+      { path: '/games/alta/', active: 'projects', standalone: true },
       { path: '/projects/intrinsic-dimensionality/', active: 'projects', standalone: true },
       { path: '/posts/what-pca-cant-see/', active: 'notes', check: 'pca', standalone: true },
       { path: '/posts/matching-pursuit/', active: 'notes', check: 'editorial', standalone: true },
@@ -145,7 +149,11 @@
       const bounds = header.getBoundingClientRect();
       assert(bounds.top === 0 && bounds.left === 0 && bounds.width === doc.documentElement.clientWidth,
         `${route} header reaches both edges at the top of the viewport`);
-      assert(logo.textContent.trim().toLowerCase() === "lucia's room" && pathOf(logo) === '/', `${route} uses the canonical home logo`);
+      assert(logo.getAttribute('aria-label') === "Lucia's room — Home" && pathOf(logo) === '/' && logo.accessKey === 'h',
+        `${route} keeps a labelled home link with its keyboard shortcut`);
+      const wordmark = win.getComputedStyle(logo, '::before');
+      assert(wordmark.content.includes('/ /_  _______(_)___') && !wordmark.content.includes('projects') && wordmark.whiteSpace === 'pre',
+        `${route} shows the slanted ASCII logo without the subtitle`);
       assert(links.length === canonicalNav.length, `${route} has exactly four primary links`);
       assert(links.every((link, index) => {
         const [label, path] = canonicalNav[index];
@@ -209,12 +217,13 @@
 
       const bounded = [
         doc.querySelector('body > .header'),
-        doc.querySelector('body > .main, body > .games-landing'),
+        doc.querySelector('body > .main'),
         doc.querySelector('body > .footer'),
         doc.querySelector('.section-intro'),
         doc.querySelector('body > .main > .post-single'),
         doc.querySelector('body > .main > .post-entry'),
-        doc.querySelector('body > .games-landing > .game-card')
+        doc.querySelector('.game-detail'),
+        ...doc.querySelectorAll('#collection .project-link-card')
       ].filter(Boolean);
 
       assert(bounded.every((element) => {
@@ -251,14 +260,11 @@
     function checkEditorial(doc, win, route) {
       const title = doc.querySelector('main h1');
       const header = doc.querySelector('body > .header');
-      const logo = header.querySelector('.logo a');
       const menuLink = header.querySelector('#site-menu a');
       const footer = doc.querySelector('body > .footer');
       const headerStyle = win.getComputedStyle(header);
-      const logoStyle = win.getComputedStyle(logo);
       assert(isVisible(title, win) && /\bserif$/.test(win.getComputedStyle(title).fontFamily), `${route} keeps a serif reading title`);
       assert(headerStyle.backgroundColor === 'rgba(223, 230, 216, 0.96)', `${route} uses the shared sage masthead`);
-      assert(logoStyle.borderTopWidth === '2px' && logoStyle.fontFamily === headerStyle.fontFamily, `${route} uses the shared boxed monospace logo`);
       assert(win.getComputedStyle(menuLink).textTransform === 'lowercase', `${route} uses the shared lowercase menu`);
       const activeLabel = header.querySelector('#site-menu a[aria-current="page"] span');
       assert(Boolean(activeLabel) && win.getComputedStyle(activeLabel).textDecorationLine.includes('underline'), `${route} underlines the active navigation section`);
@@ -305,6 +311,8 @@
           `${config.path} renders the equations successfully`);
       }
       if (config.path === '/') {
+        assert(win.getComputedStyle(doc.querySelector('.profile_inner'), '::before').content === 'none',
+          'home displays the logo only in the header');
         assert(doc.documentElement.scrollHeight <= win.innerHeight + 1, 'home fits the test screen including its footer');
       }
       if (config.path === '/library/' || config.path === '/chamber-of-music/') {

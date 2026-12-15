@@ -36,7 +36,6 @@ const turnEl = document.querySelector('[data-turn]');
 const capturedEl = document.querySelector('[data-captured]');
 const remainingEl = document.querySelector('[data-remaining]');
 const captureProgressEl = document.querySelector('[data-capture-progress]');
-const captureRemainingEl = document.querySelector('[data-capture-remaining]');
 const objectiveEl = document.querySelector('[data-objective]');
 const statusEl = document.querySelector('[data-status]');
 const thinkingEl = document.querySelector('[data-thinking]');
@@ -204,8 +203,8 @@ function annotateHistory() {
 
 function currentObjectiveText() {
   return state.mode === MODE.HVC
-    ? (state.humanSide === SIDES.JAGUAR ? 'You are the jaguar. Find the gaps and capture all 14 dogs.' : 'You are the dogs. Close the gaps until the jaguar cannot move.')
-    : 'One hunter against a whole pack. The jaguar captures; the dogs surround.';
+    ? (state.humanSide === SIDES.JAGUAR ? 'Jump over a dog to capture it. The jaguar wins by capturing all 14.' : 'Move the dogs along the lines to trap the jaguar.')
+    : 'The jaguar must capture all 14 dogs before they trap it.';
 }
 
 function highlightLegalTargets() {
@@ -263,26 +262,25 @@ function updateStatusPanel() {
   moveCountEl.textContent = `${state.game.history.length} ${state.game.history.length === 1 ? 'move' : 'moves'}`;
   capturedEl.textContent = String(state.game.capturedDogs);
   remainingEl.textContent = String(remaining);
-  captureRemainingEl.textContent = `${remaining} ${remaining === 1 ? 'dog' : 'dogs'} left to capture`;
   captureProgressEl.style.width = `${progressPct}%`;
   objectiveEl.textContent = currentObjectiveText();
 
   shellEl.dataset.turn = state.game.turn;
 
   if (state.game.winner) {
-    statusEl.textContent = state.game.winner === SIDES.JAGUAR ? 'The jaguar captured the whole pack.' : 'The dogs have surrounded the jaguar.';
+    statusEl.textContent = state.game.winner === SIDES.JAGUAR ? 'The jaguar captured all 14 dogs.' : 'The jaguar has no legal moves.';
     bannerEl.hidden = false;
-    bannerEl.textContent = `${state.game.winner === SIDES.JAGUAR ? 'The jaguar wins' : 'The dogs win'}. Well played! Try the other side?`;
+    bannerEl.textContent = `${state.game.winner === SIDES.JAGUAR ? 'The jaguar wins' : 'The dogs win'}.`;
   } else if (state.isThinking) {
-    statusEl.textContent = `The computer is thinking for ${prettySide(state.game.turn)}…`;
+    statusEl.textContent = `The computer plays the ${prettySide(state.game.turn).toLowerCase()}.`;
     bannerEl.hidden = true;
   } else if (state.game.chainCaptureFrom != null) {
-    statusEl.textContent = 'Another jump! Choose a marked point to keep capturing.';
+    statusEl.textContent = 'Choose a marked point for the next jump.';
     bannerEl.hidden = true;
   } else {
     statusEl.textContent = state.selected != null
-      ? `${coordLabel(state.selected)} selected · choose a marked destination.`
-      : `${state.mode === MODE.HVC ? 'Your turn' : prettySide(state.game.turn) + ' to play'} · select ${state.game.turn === SIDES.JAGUAR ? 'the golden jaguar' : 'a dog'} to see its moves.`;
+      ? `${coordLabel(state.selected)} selected. Choose a marked point.`
+      : `Select ${state.game.turn === SIDES.JAGUAR ? 'the jaguar' : 'a dog'} to see its moves.`;
     bannerEl.hidden = true;
   }
 

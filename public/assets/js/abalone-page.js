@@ -145,7 +145,7 @@ function setupPlayableBoard() {
   function renderHistory() {
     historyEl.innerHTML = '';
     if (!state.history.length) {
-      historyEl.innerHTML = '<li class="history-empty">Your first move starts the story.</li>';
+      historyEl.innerHTML = '<li class="history-empty">No moves yet.</li>';
       return;
     }
     state.history.slice().reverse().forEach((entry, index) => {
@@ -173,14 +173,14 @@ function setupPlayableBoard() {
       redraw();
     }, isHumanTurn() && !aiThinking);
 
-    turn.textContent = state.winner ? `${playerName(state.winner)} wins!` : aiThinking ? 'Computer’s turn' : settings.mode === 'hvc' ? `Your turn · ${playerName(state.turn)}` : `${playerName(state.turn)} to move`;
+    turn.textContent = state.winner ? `${playerName(state.winner)} wins` : aiThinking ? 'Computer’s turn' : settings.mode === 'hvc' ? `Your turn · ${playerName(state.turn)}` : `${playerName(state.turn)} to move`;
     turn.dataset.player = state.turn;
     score.innerHTML = [BLACK, WHITE].map((side) => `<div class="abalone-score ${state.turn === side ? 'is-current' : ''}"><span class="abalone-score-name"><i class="score-marble ${side === BLACK ? 'black' : 'white'}"></i>${playerName(side)}</span><span class="capture-pips" aria-hidden="true">${Array.from({length:6}, (_,i) => `<i class="${i < state.captured[side] ? 'is-filled' : ''}"></i>`).join('')}</span><strong>${state.captured[side]}<small> / 6</small></strong></div>`).join('');
     if (state.winner) {
-      status.textContent = `${playerName(state.winner)} has captured six marbles. Well played.`;
-      gameOverBanner.textContent = status.textContent;
-    } else if (aiThinking) status.textContent = 'Finding the next move…';
-    else if (selected.length) status.textContent = moves.length ? 'Choose a glowing space or use a direction below.' : 'This group is blocked. Try another marble or a larger group.';
+      status.textContent = 'Use Undo to return to your last turn.';
+      gameOverBanner.textContent = `${playerName(state.winner)} pushed six marbles off the board.`;
+    } else if (aiThinking) status.textContent = `${playerName(state.turn)} to move.`;
+    else if (selected.length) status.textContent = moves.length ? 'Select a marked space or use the arrows below.' : 'This group is blocked. Try another marble or a larger group.';
     else status.textContent = 'Select 1–3 neighbouring marbles in a straight line.';
     gameOverBanner.classList.toggle('hidden', !state.winner);
     thinking.classList.toggle('hidden', !aiThinking);
@@ -191,8 +191,8 @@ function setupPlayableBoard() {
     difficultySelect.disabled = settings.mode !== 'hvc';
     undoBtn.disabled = !state.history.length || (settings.mode === 'hvc' && settings.humanSide === WHITE && state.history.length === 1 && !aiThinking);
     clearBtn.disabled = !selected.length;
-    selectionLabel.textContent = selected.length ? `${selected.length} marble${selected.length === 1 ? '' : 's'} selected` : 'Choose your marbles';
-    selectionHelp.textContent = selected.length ? `${moves.length} available direction${moves.length === 1 ? '' : 's'}.` : 'Tap up to 3 in a straight line.';
+    selectionLabel.textContent = selected.length ? `${selected.length} marble${selected.length === 1 ? '' : 's'} selected` : 'Move marbles';
+    selectionHelp.textContent = selected.length ? `${moves.length} available direction${moves.length === 1 ? '' : 's'}.` : 'Select marbles to enable the arrows.';
     directionButtons.forEach((button) => {
       const index = Number(button.dataset.direction);
       const move = moves.find((item) => keyOf(item.direction) === keyOf(DIRECTIONS[index]));
@@ -200,7 +200,7 @@ function setupPlayableBoard() {
       button.title = `Move ${directionLabels[index]}${move?.pushCount ? ` · push ${move.pushCount}` : ''}${move?.ejected ? ' · capture 1' : ''}`;
     });
     sideStatus.textContent = settings.mode === 'hvc' ? `You play ${playerName(settings.humanSide)}. The computer plays ${playerName(aiSide())}.` : 'Pass the board between turns.';
-    historySummary.textContent = `${state.history.length} moves played`;
+    historySummary.textContent = `${state.history.length} ${state.history.length === 1 ? 'move' : 'moves'} played`;
     renderHistory();
   }
 

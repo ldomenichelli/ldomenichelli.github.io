@@ -1,8 +1,3 @@
-/* Board and game-specific controls. The shared room layout lives in games-room.css. */
-body.achi-page { --achi-accent: #285747; --achi-muted: #647264; }
-.achi-shell { color: inherit; }
-.achi-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
-.achi-board-wrap, .achi-side { min-width: 0; display: grid; gap: 24px; }
 .achi-board {
   --achi-node-size: clamp(56px, 8vw, 76px);
   position: relative;
@@ -11,15 +6,13 @@ body.achi-page { --achi-accent: #285747; --achi-muted: #647264; }
   width: min(100%, 480px);
   margin: 18px auto 22px;
   overflow: hidden;
-  border: 1px solid rgba(63, 83, 55, .15);
-  border-radius: 16px;
-  background: radial-gradient(ellipse at 30% 15%, #ffffff36, transparent 70%), #dfe7d9;
-  box-shadow: inset 0 0 0 7px #ffffff18, 0 3px 0 rgba(37, 62, 41, .05);
+  border: 1px solid var(--shell-rule-soft);
+  background: var(--shell-canvas);
   touch-action: manipulation;
 }
 .achi-lines { position: absolute; inset: 0; pointer-events: none; }
 .achi-line { position: absolute; height: 1.5px; background: #77896a; opacity: .65; transform-origin: 0 0; }
-.achi-coordinate { position: absolute; color: #65745f; font: 500 10px/1 ui-sans-serif, system-ui, sans-serif; pointer-events: none; transform: translate(-50%, -50%); }
+.achi-coordinate { position: absolute; color: var(--shell-muted); font-size: 12px; line-height: 1; pointer-events: none; transform: translate(-50%, -50%); }
 .achi-node {
   position: absolute;
   width: var(--achi-node-size);
@@ -48,56 +41,10 @@ body.achi-page { --achi-accent: #285747; --achi-muted: #647264; }
 .achi-node[aria-disabled='true'] { cursor: default; }
 .achi-board[aria-busy='true'] .achi-node { cursor: progress; }
 .achi-node .piece { position: absolute; inset: 5px; border-radius: 50%; z-index: 3; pointer-events: none; }
-.achi-node .piece.white, .achi-node .piece.dog {
+.achi-node .piece.white {
   background: radial-gradient(circle at 34% 24%, #fffefa, #f2eee0 65%, #d5cfb7);
   border: 1px solid #fffef1;
   box-shadow: inset 0 -3px 2px #bbb59d75, 0 3px 3px #384a322b, 0 1px 1px #293e352b;
 }
 .achi-node .piece.black { background: radial-gradient(circle at 34% 24%, #5a7160, #304d3d 65%, #203729); border: 1px solid #45624e; box-shadow: inset 0 -3px 2px #11261b6b, 0 3px 3px #233d323b; }
-.achi-node .piece.jaguar { background: radial-gradient(circle at 34% 24%, #f4ce77, #c79539 65%, #9d6e21); border: 1px solid #e7be62; box-shadow: inset 0 -3px 2px #99712475, 0 3px 3px #384a323b; }
-.achi-node .piece.jaguar::after { content: '✦'; position: absolute; inset: 0; display: grid; place-items: center; color: #714918; font-size: 23px; line-height: 1; }
-.achi-node.is-chain::after { border-radius: 3px; background: #a4712f; transform: translate(-50%, -50%) rotate(45deg); }
 .achi-win-line { position: absolute; height: 4px; border-radius: 3px; background: #285747; transform-origin: 0 0; z-index: 1; pointer-events: none; }
-.achi-progress-wrap { height: 5px; background: #dfe4d6; border-radius: 10px; overflow: hidden; margin: 18px 0 8px; }
-.achi-progress { width: 0; height: 100%; background: #507756; border-radius: inherit; transition: width 180ms ease; }
-.achi-field { display: grid; gap: 8px; min-width: 0; }
-.achi-setup-grid { display: grid; gap: 17px; }
-.achi-field-stack { margin-top: 17px; }
-.achi-field label { font-size: 12px; font-weight: 600; color: #526151; }
-.achi-select { width: 100%; min-width: 0; min-height: 46px; border: 1px solid #cdd5c6; border-radius: 9px; background: #fbfaf4; color: #263c30; padding: 10px 12px; font: inherit; font-size: 13px; }
-.achi-select:focus-visible, .achi-tab:focus-visible { outline: 3px solid #285747; outline-offset: 3px; }
-.achi-select:disabled { opacity: .55; cursor: not-allowed; }
-.achi-stat { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 10px 0; }
-.achi-thinking { margin: 0; color: #596f50; font-size: 12px; }
-.achi-thinking[hidden], .achi-win-banner[hidden], .achi-win-line[hidden] { display: none; }
-.achi-history { list-style: none; padding: 12px 0 0; margin: 0; max-height: 220px; overflow: auto; }
-.achi-history-item { padding: 9px 0; border-top: 1px solid #d8ded0; font-size: 12px; font-variant-numeric: tabular-nums; }
-.achi-empty-history { font-size: 12px; color: #657361; }
-.achi-tab-list { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 22px; border-bottom: 1px solid #cbd4c3; }
-.achi-tab-list li { padding: 0; margin: 0; }
-.achi-tab { min-height: 44px; padding: 7px 0 12px; margin: 0 0 -1px; border: 0; border-bottom: 2px solid transparent; color: #64715e; background: transparent; cursor: pointer; font: inherit; font-size: 13px; }
-.achi-tab[aria-selected='true'] { color: #285747; border-bottom-color: #285747; font-weight: 600; }
-.achi-tab-panel { padding-top: 16px; font-size: 14px; line-height: 1.7; color: #52614d; }
-.achi-tab-panel[hidden] { display: none; }
-.achi-tab-panel p { margin: 0 0 12px; }
-.achi-page .game-players { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.achi-page .game-player { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; }
-.achi-page .game-player small { display: block; font-size: 11px; font-weight: 400; color: #64715e; margin-top: 3px; }
-.achi-page .game-player-divider { font: italic 14px Georgia, serif; color: #8b9583; }
-.achi-page .game-piece-key { display: inline-block; width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%; box-shadow: 0 2px 2px #223b2a1a; }
-.achi-page .key-white { background: #f6f1df; border: 1px solid #d9d0b5; }
-.achi-page .key-black { background: #365743; border: 1px solid #264732; }
-.achi-page .key-jaguar { background: #d9af58; border: 1px solid #b89146; }
-@media (max-width: 850px) {
-  .achi-main { grid-template-columns: 1fr; }
-  .achi-board { width: min(100%, 480px); }
-  .achi-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .achi-card-history, .achi-side > .game-sidebar-note { grid-column: 1 / -1; }
-}
-@media (max-width: 560px) {
-  .achi-side { grid-template-columns: 1fr; }
-  .achi-board { border-radius: 12px; }
-  .achi-tab-list { gap: 17px; }
-  .achi-tab { font-size: 12px; }
-}
-@media (prefers-reduced-motion: reduce) { .achi-node, .achi-progress { transition: none; } }

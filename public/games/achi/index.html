@@ -6,12 +6,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
   <meta name="robots" content="index, follow">
   <title>Achi | lucia's room</title>
-  <meta name="description" content="Playable Achi with human vs human and human vs computer modes.">
+  <meta name="description" content="Play Achi against the computer or another player. Line up three of your pieces horizontally, vertically or diagonally.">
   <link crossorigin="anonymous" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css" rel="preload stylesheet" as="style">
-  <link rel="stylesheet" href="/assets/css/achi.css">
-
-<link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
   <link rel="stylesheet" href="/assets/css/games-room.css">
+  <link rel="stylesheet" href="/assets/css/game-shell.css">
+  <link rel="stylesheet" href="/assets/css/achi.css">
+  <meta name="theme-color" content="#dfe6d8">
 </head>
 <body class="page game-room achi-page" id="top">
 <a class="room-skip" href="#achi-board">Skip to the board</a>
@@ -26,84 +27,104 @@
 </header>
 
 <main class="main">
-  <article class="post-single game-detail">
-    <header class="post-header game-heading">
-      <a class="game-back" href="/games/">← All games</a>
-      <p class="game-eyebrow">The game room / Achi</p>
-      <h1 class="post-title">Achi<span class="game-title-dot" aria-hidden="true">.</span></h1>
-      <p class="game-tagline">Three in a row. Always one move ahead.</p>
-      <p class="game-meta"><span>Alignment</span><span>3 × 3 board</span><span>White moves first</span></p>
+  <article class="game-detail">
+    <header class="game-heading">
+      <nav aria-label="Game links">
+        <a href="/games/">← All games</a>
+        <a href="#achi-settings">Settings</a>
+        <a href="#achi-guide">How to play</a>
+      </nav>
+      <h1 id="achi-title">Achi</h1>
+      <p>Line up three of your pieces horizontally, vertically or diagonally.</p>
     </header>
-    <div class="post-content">
-      <section class="achi-shell" aria-label="Achi game">
-        <div class="achi-main game-layout">
-          <div class="achi-board-wrap">
-            <section class="game-stage" aria-label="Play Achi">
-              <div class="game-stage-header">
-                <div class="game-turn"><span class="game-turn-dot" aria-hidden="true"></span><strong data-turn>White</strong><span data-turn-label>to play</span></div>
-                <span class="game-phase" data-phase>Placement</span>
-              </div>
-              <p class="achi-status game-live-status" data-status role="status" aria-live="polite" aria-atomic="true"></p>
-              <p class="achi-thinking" data-thinking hidden>Thinking<span aria-hidden="true">…</span></p>
-              <p class="achi-win-banner game-win-banner" data-win-banner role="status" hidden></p>
-              <div class="achi-board" id="achi-board" tabindex="-1" data-achi-board role="group" aria-label="Achi board" aria-describedby="achi-board-help"></div>
-              <div class="game-board-actions">
-                <button type="button" class="achi-button game-button game-button-secondary" data-undo disabled><span aria-hidden="true">↶</span> Undo</button>
-                <button type="button" class="achi-button game-button game-button-primary" data-new-game>New game <span aria-hidden="true">↗</span></button>
-              </div>
-              <p class="game-board-help" id="achi-board-help">Tap a point to play. Keyboard: arrow keys to explore, Enter to choose, Esc to deselect.<br><a href="#achi-settings">Game settings</a> · <a href="#achi-guide">How to play</a></p>
-            </section>
-            <section class="achi-tabs game-howto" id="achi-guide" tabindex="-1" aria-label="Learn to play">
-              <h2>A minute to learn.</h2>
-              <ul class="achi-tab-list" role="tablist" aria-label="Achi guide">
-                <li role="presentation"><button class="achi-tab" type="button" role="tab" aria-selected="true" data-tab-button="rules">The rules</button></li>
-                <li role="presentation"><button class="achi-tab" type="button" role="tab" aria-selected="false" data-tab-button="play">The controls</button></li>
-                <li role="presentation"><button class="achi-tab" type="button" role="tab" aria-selected="false" data-tab-button="tips">A little strategy</button></li>
-              </ul>
-              <section class="achi-tab-panel" data-tab-panel="rules" role="tabpanel"><ol class="game-rule-steps">
-                  <li><strong>Place your pieces.</strong> Take turns placing one piece on an empty point. Each player has four.</li>
-                  <li><strong>Make a line of three.</strong> Horizontal, vertical or diagonal: a complete line wins, even while you are still placing.</li>
-                  <li><strong>Then keep moving.</strong> Once all eight pieces are down, slide one piece along a line to a neighbouring empty point. No jumping.</li>
-                </ol></section>
-              <section class="achi-tab-panel" data-tab-panel="play" role="tabpanel" hidden>
-                <p>Select a piece to reveal its moves, then choose a marked point. A ring shows your selection; a small dot shows a legal destination.</p>
-                <p>Use <strong>Undo</strong> to try another idea. Against the computer, it takes you back to your previous turn. <strong>New game</strong> starts fresh with your current settings.</p>
-                <p>Keyboard players can use the arrow keys on the board, Enter or Space to select, and Escape to clear a selection.</p>
-              </section>
-              <section class="achi-tab-panel" data-tab-panel="tips" role="tabpanel" hidden><p><strong>Own the centre.</strong> It connects to every other point, so it gives you more room to respond.</p><p><strong>Look for two threats.</strong> Build a position that can make a line in two different ways. Your opponent can only block one.</p></section>
-            </section>
-          </div>
-          <aside class="achi-side game-sidebar" id="achi-settings" tabindex="-1" aria-label="Game settings and progress">
-            <section class="achi-card achi-card-setup game-panel">
-              <p class="game-eyebrow">Make yourself at home</p>
-              <h2>Your game</h2>
-              <div class="achi-grid2 achi-setup-grid">
-                <div class="achi-field"><label for="achi-mode">Play with</label><select id="achi-mode" class="achi-select" data-mode><option value="HUMAN_VS_COMPUTER" selected>The computer</option><option value="HUMAN_VS_HUMAN">A friend · same device</option></select></div>
-                <div class="achi-field"><label for="achi-side">Your side</label><select id="achi-side" class="achi-select" data-side><option value="WHITE">White · first move</option><option value="BLACK">Black · second move</option></select></div>
-              </div>
-              <div class="achi-field achi-field-stack"><label for="achi-difficulty">Difficulty</label><select id="achi-difficulty" class="achi-select" data-difficulty><option value="Easy">Easy · find your feet</option><option value="Medium" selected>Medium · a little challenge</option><option value="Hard">Hard · think ahead</option></select></div>
-              <p class="game-small-note">Changing the opponent or your side starts a new game.</p>
-            </section>
-            <section class="achi-card achi-card-status game-panel">
-              <h2>On the board</h2>
-              <div class="game-players">
-                  <div class="game-player achi-player-white"><span class="game-piece-key key-white" aria-hidden="true"></span><span>White <small data-white-count>0 / 4</small></span></div>
-                  <span class="game-player-divider" aria-hidden="true">vs</span>
-                  <div class="game-player achi-player-black"><span class="game-piece-key key-black" aria-hidden="true"></span><span>Black <small data-black-count>0 / 4</small></span></div>
-                </div>
-                <div class="achi-progress-wrap" aria-hidden="true"><div class="achi-progress" data-placement-progress></div></div>
-                <p class="game-small-note" data-placement-remaining>8 pieces to place</p>
-              <p class="achi-status-note game-small-note" data-objective></p>
-            </section>
-            <details class="achi-card achi-card-history game-panel game-history-panel">
-              <summary>Move notebook <span data-move-count>0 moves</span></summary>
-              <ol class="achi-history" data-history aria-label="Move history"></ol>
-            </details>
-            <p class="game-sidebar-note">No clock. No rush.<br>Just one good move at a time.</p>
-          </aside>
+
+    <div class="game-layout achi-shell">
+      <section class="game-stage" aria-label="Play Achi">
+        <div class="game-stage-header">
+          <p class="game-turn"><strong data-turn>White</strong> <span data-turn-label>to play</span></p>
+          <span class="game-phase" data-phase>Placement</span>
+          <span class="thinking" data-thinking hidden>Thinking…</span>
         </div>
+        <p class="game-status" data-status role="status" aria-atomic="true"></p>
+        <p class="game-banner" data-win-banner role="status" hidden></p>
+        <div class="achi-board" id="achi-board" tabindex="-1" data-achi-board role="group" aria-label="Achi board" aria-describedby="achi-board-help"></div>
+        <div class="game-board-actions">
+          <button type="button" data-undo disabled>Undo</button>
+          <button type="button" data-new-game>New game</button>
+        </div>
+        <p class="game-board-help" id="achi-board-help">Use the arrow keys to move, Enter to select and Esc to clear the selection.</p>
       </section>
+
+      <aside class="game-sidebar achi-side" id="achi-settings" tabindex="-1" aria-label="Game settings and progress">
+        <section>
+          <h2>Settings</h2>
+          <div class="game-fields achi-setup-grid">
+            <div class="achi-field">
+              <label for="achi-mode">Opponent</label>
+              <select id="achi-mode" data-mode>
+                <option value="HUMAN_VS_COMPUTER" selected>Computer</option>
+                <option value="HUMAN_VS_HUMAN">Second player</option>
+              </select>
+            </div>
+            <div class="achi-field">
+              <label for="achi-side">Your side</label>
+              <select id="achi-side" data-side>
+                <option value="WHITE">White</option>
+                <option value="BLACK">Black</option>
+              </select>
+            </div>
+            <div class="achi-field">
+              <label for="achi-difficulty">Difficulty</label>
+              <select id="achi-difficulty" data-difficulty>
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+          <p>Changing your side or opponent starts a new game.</p>
+        </section>
+
+        <section>
+          <h2>Pieces on the board</h2>
+          <div class="game-players">
+            <span><i class="piece-key key-white"></i>White <b data-white-count>0 / 4</b></span>
+            <span><i class="piece-key key-black"></i>Black <b data-black-count>0 / 4</b></span>
+          </div>
+          <div class="game-progress" aria-hidden="true"><div data-placement-progress></div></div>
+          <p data-placement-remaining>0 of 8 pieces placed</p>
+          <p data-objective></p>
+        </section>
+
+        <details class="game-history">
+          <summary>Move history <span data-move-count>0 moves</span></summary>
+          <ol data-history aria-label="Move history"></ol>
+        </details>
+      </aside>
     </div>
+
+    <section class="game-howto" id="achi-guide" tabindex="-1" aria-label="How to play Achi">
+      <div role="tablist" aria-label="Achi guide">
+        <button type="button" data-tab-button="rules" role="tab" aria-selected="true">Rules</button>
+        <button type="button" data-tab-button="play" role="tab" aria-selected="false">Controls</button>
+        <button type="button" data-tab-button="tips" role="tab" aria-selected="false">Strategy</button>
+      </div>
+      <div data-tab-panel="rules" role="tabpanel">
+        <ol>
+          <li>White goes first. Take turns placing one piece on an empty point. Each player has four pieces.</li>
+          <li>A row, column or diagonal of three wins immediately, even during placement.</li>
+          <li>If all eight pieces are on the board, slide one of yours along a line to the empty neighbouring point. You can’t jump over another piece.</li>
+        </ol>
+      </div>
+      <div data-tab-panel="play" role="tabpanel" hidden>
+        <p>To place a piece, select an empty point. Once all eight pieces are down, select one of yours to see its legal moves, then choose a marked point. Press Enter or Space to select a point with the keyboard.</p>
+        <p>Against the computer, <strong>Undo</strong> takes you back to your previous turn. <strong>New game</strong> keeps your current settings.</p>
+      </div>
+      <div data-tab-panel="tips" role="tabpanel" hidden>
+        <p>The centre belongs to four possible lines. Each corner belongs to three, and each edge point to two.</p>
+        <p>Look for a move that gives you two ways to finish a line. During placement, your opponent can block only one of them.</p>
+      </div>
+    </section>
   </article>
 </main>
 <footer class="footer" style="padding-top:18px;padding-bottom:18px">

@@ -96,25 +96,39 @@ body > .header .logo img {
 }
 
 body > .header .logo a {
-  background: var(--shell-paper) !important;
-  border: 2px solid var(--shell-rule) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  color: var(--shell-ink) !important;
   display: inline-flex;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1;
-  padding: 11px 12px;
+  align-items: center;
+  min-height: 44px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #2e6b52 !important;
+  font-size: 0;
+  padding: 0;
   text-decoration: none;
-  text-transform: lowercase;
-  white-space: nowrap;
+}
+
+/* The home link keeps its text label. Only the artwork is monospaced. */
+body > .header .logo a::before {
+  content:
+    "    __           _      _\A"
+    "   / /_  _______(_)___ ( )____\A"
+    "  / / / / / ___/ / __ `/|/ ___/\A"
+    " / / /_/ / /__/ / /_/ / (__  )\A"
+    "/_/\\__,_/\\___/_/\\__,_/ /____/";
+  display: block;
+  white-space: pre;
+  direction: ltr;
+  text-align: left;
+  letter-spacing: 0;
+  font: 700 10px/0.95 "Liberation Mono", "Courier New", monospace;
+  -webkit-text-stroke: 0.21px;
+  /* The first row contains only underscores, at the baseline. */
+  transform: translateY(-0.4em);
 }
 
 body > .header .logo a:hover,
 body > .header .logo a:focus-visible {
-  background: var(--shell-paper-deep) !important;
   color: var(--shell-accent) !important;
 }
 
@@ -268,8 +282,7 @@ body > .footer a:hover {
 }
 
 /* Shared section landing vocabulary. */
-body.section-landing > .main,
-body.section-landing > .games-landing {
+body.section-landing > .main {
   max-width: calc(920px + var(--gap) * 2);
 }
 
@@ -373,7 +386,7 @@ body.acl26-page .post-single {
   body > .header .nav {
     min-height: 66px;
     row-gap: 0;
-    padding-block: 12px;
+    padding-block: 6px;
   }
 
   body > .header #menu-trigger {
@@ -413,9 +426,7 @@ body.acl26-page .post-single {
     display: none !important;
   }
 
-  body:has(> .header) > .main,
-  body:has(> .header) > .games-landing,
-  body:has(> .header) > .game-shell-wrap {
+  body:has(> .header) > .main {
     box-sizing: border-box;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -465,7 +476,6 @@ body.acl26-page .post-single {
   }
 
   html body.section-landing > .main,
-  html body.game-room > .games-landing,
   html body > .main:has(> .about-redesign),
   html body.notes-editorial:not(.tda-notes-page, .ws-reader-page, .ac-reader-page) > .main {
     box-sizing: border-box;
@@ -477,8 +487,7 @@ body.acl26-page .post-single {
 
   body.section-landing .section-intro h1,
   body.section-landing .section-intro h2,
-  body .about-redesign > .post-header > h1,
-  body.game-room .games-landing .room-intro h1 {
+  body .about-redesign > .post-header > h1 {
     font-size: var(--notebook-title) !important;
     line-height: 1.12;
     letter-spacing: -0.035em;
@@ -486,7 +495,6 @@ body.acl26-page .post-single {
     text-transform: none;
     text-wrap: balance;
   }
-  body.game-room .games-landing .room-intro h1 em { font-weight: inherit; }
 
   html body.notes-editorial:has(> .header)
     :is(.post-header > .post-title, .note-heading h1, .tda-hero .tda-display) {
@@ -506,19 +514,5 @@ body.acl26-page .post-single {
   /* These articles hide the duplicate post header and use their own hero. */
   body.notes-standalone .note-heading .standfirst {
     max-width: 68ch;
-  }
-
-  body.game-room .games-landing .room-game {
-    background: var(--shell-paper);
-    border: 1px solid var(--shell-rule);
-    border-radius: 0;
-    box-shadow: none;
-  }
-  body.game-room .games-landing .room-game:hover {
-    box-shadow: 4px 4px 0 rgba(79, 36, 31, 0.13);
-  }
-  body.game-room .games-landing .room-game-badge,
-  body.game-room .games-landing .room-card-badge {
-    border-radius: 0;
   }
 }

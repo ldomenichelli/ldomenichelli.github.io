@@ -134,7 +134,7 @@ function renderHistory() {
   historyEl.innerHTML = '';
 
   if (!state.game.history.length) {
-    historyEl.innerHTML = '<li class="game-shell-history-empty">No moves yet. Your connection starts here.</li>';
+    historyEl.innerHTML = '<li class="game-shell-history-empty">No moves yet.</li>';
     return;
   }
 
@@ -155,42 +155,41 @@ function renderStatus() {
   const blueCount = countSwitches(state.game, PLAYERS.BLUE);
 
   turnEl.textContent = state.game.winner
-    ? `${playerLabel(state.game.winner)} wins!`
-    : state.isThinking ? 'Computer’s turn' : state.mode === MODE.HVC ? `Your turn · ${playerLabel(state.game.turn)}` : `${playerLabel(state.game.turn)} to move`;
+    ? `${playerLabel(state.game.winner)} wins`
+    : state.isThinking ? 'Computer’s turn' : state.mode === MODE.HVC ? 'Your turn' : 'Two players';
 
   redCountEl.textContent = String(redCount);
   blueCountEl.textContent = String(blueCount);
   legalCountEl.textContent = String(legalMoves.length);
-  historySummaryEl.textContent = `Moves played: ${state.game.history.length}`;
+  historySummaryEl.textContent = `${state.game.history.length} ${state.game.history.length === 1 ? 'move' : 'moves'} played`;
   turnSummaryEl.textContent = state.mode === MODE.HVC
-    ? `You are ${playerLabel(state.humanSide)} · Computer is ${playerLabel(otherPlayer(state.humanSide))}`
-    : 'Both sides are human-controlled.';
+    ? `You play ${playerLabel(state.humanSide)}. The computer plays ${playerLabel(otherPlayer(state.humanSide))}.`
+    : 'Two players on the same device.';
   sideStatusEl.textContent = state.mode === MODE.HVC
-    ? `You play ${playerLabel(state.humanSide)}. ${state.humanSide === PLAYERS.BLUE ? 'Connect the top and bottom edges.' : 'Connect the left and right edges.'}`
-    : 'Pass the board between turns.';
+    ? (state.humanSide === PLAYERS.BLUE ? 'Connect the top and bottom edges.' : 'Connect the left and right edges.')
+    : 'Blue connects top to bottom. Red connects left to right.';
 
   if (state.game.winner) {
-    const winnerText = `${playerLabel(state.game.winner)} wins by connecting both goal edges.`;
-    statusEl.textContent = winnerText;
-    bannerEl.textContent = winnerText;
+    statusEl.textContent = 'The winning path is highlighted.';
+    bannerEl.textContent = `${playerLabel(state.game.winner)} connected both edges.`;
     bannerEl.classList.remove('hidden');
-    placementHelpEl.textContent = 'Winning path highlighted. Start a new game or undo to continue exploring.';
+    placementHelpEl.textContent = 'Undo the last move or start a new game.';
   } else if (state.isThinking) {
-    statusEl.textContent = 'Computer is evaluating placements and toggles…';
+    statusEl.textContent = `${playerLabel(state.game.turn)} to move.`;
     bannerEl.classList.add('hidden');
-    placementHelpEl.textContent = 'A new connection is taking shape.';
+    placementHelpEl.textContent = 'You can place or flip a switch on your turn.';
   } else if (!isHumanTurn()) {
-    statusEl.textContent = 'Computer turn: the board will unlock after the move resolves.';
+    statusEl.textContent = `The computer plays ${playerLabel(state.game.turn)}.`;
     bannerEl.classList.add('hidden');
-    placementHelpEl.textContent = 'The computer is choosing its next switch.';
+    placementHelpEl.textContent = 'Wait for the computer to move.';
   } else if (state.selectedCell) {
-    statusEl.textContent = `Choose the diagonal for ${state.selectedCell}.`;
+    statusEl.textContent = `${playerLabel(state.game.turn)} to move. Choose a diagonal for ${state.selectedCell}.`;
     bannerEl.classList.add('hidden');
     placementHelpEl.textContent = 'Choose Rising / or Falling \\ to place your switch.';
   } else {
-    statusEl.textContent = `${playerLabel(state.game.turn)} to move. Place on an empty square or toggle one of your own switches.`;
+    statusEl.textContent = `${playerLabel(state.game.turn)} to move. Place a switch or flip one of your own.`;
     bannerEl.classList.add('hidden');
-    placementHelpEl.textContent = 'Then pick a diagonal, or tap your own switch to flip it.';
+    placementHelpEl.textContent = 'Then choose a rising or falling diagonal.';
   }
 
   thinkingEl.classList.toggle('hidden', !(state.mode === MODE.HVC && state.isThinking));
@@ -198,7 +197,7 @@ function renderStatus() {
   difficultyEl.disabled = state.mode !== MODE.HVC;
   undoEl.disabled = !canUndo();
 
-  placementLabelEl.textContent = state.selectedCell ? `Place a switch at ${state.selectedCell}` : state.game.winner ? 'A connection completed' : state.isThinking ? 'Over to the computer' : 'Choose an empty square';
+  placementLabelEl.textContent = state.selectedCell ? `Place a switch at ${state.selectedCell}` : state.game.winner ? 'Game over' : state.isThinking ? 'Computer’s turn' : 'Choose an empty square';
   placementBarEl.classList.toggle('has-selection', Boolean(state.selectedCell));
   placementBarEl.dataset.player = state.game.turn;
   cancelSelectionEl.disabled = !state.selectedCell;

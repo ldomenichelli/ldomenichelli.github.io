@@ -220,8 +220,8 @@ function updateWinLine() {
 
 function currentObjectiveText() {
   return getPhase(state.game) === PHASES.PLACEMENT
-    ? 'Four pieces each. A line of three wins at any time.'
-    : 'All pieces are down. Slide along a line to make three in a row.';
+    ? 'You can win during placement by making a line of three.'
+    : 'Slide a piece along a line to the empty point.';
 }
 
 function renderHistory() {
@@ -320,7 +320,7 @@ function updateStatus() {
   blackCountEl.textContent = `${blackCount} / ${GAME_CONFIG.piecesPerPlayer}`;
   placementProgressEl.style.width = `${placementPct}%`;
   placementRemainingEl.textContent = phase === PHASES.PLACEMENT
-    ? `${GAME_CONFIG.piecesPerPlayer * 2 - placed} pieces left to place`
+    ? `${placed} of ${GAME_CONFIG.piecesPerPlayer * 2} pieces placed`
     : 'Placement complete'
   ;
   objectiveEl.textContent = currentObjectiveText();
@@ -329,23 +329,23 @@ function updateStatus() {
   shellEl.dataset.activePhase = phase;
 
   if (state.game.winner) {
-    statusEl.textContent = `${prettyPlayer(state.game.winner)} wins with three in a row.`;
+    statusEl.textContent = 'The winning line is highlighted.';
     bannerEl.hidden = false;
-    bannerEl.textContent = `${prettyPlayer(state.game.winner)} wins. A lovely line of three! Play again?`;
+    bannerEl.textContent = `${prettyPlayer(state.game.winner)} wins with three in a row.`;
   } else if (blocked) {
-    statusEl.textContent = `${prettyPlayer(state.game.turn)} has no legal move. Undo to try another path, or start a new game.`;
+    statusEl.textContent = `${prettyPlayer(state.game.turn)} has no legal move. Undo the last move or start a new game.`;
     bannerEl.hidden = true;
   } else if (state.mode === MODE.HVC && state.isThinking) {
-    statusEl.textContent = `The computer is thinking for ${prettyPlayer(state.game.turn)}…`;
+    statusEl.textContent = `The computer plays ${prettyPlayer(state.game.turn)}.`;
     bannerEl.hidden = true;
   } else if (phase === PHASES.PLACEMENT) {
-    statusEl.textContent = `${state.mode === MODE.HVC ? 'Your turn' : prettyPlayer(state.game.turn) + ' to play'} · place a piece on any open point.`;
+    statusEl.textContent = `Place a ${prettyPlayer(state.game.turn).toLowerCase()} piece on any empty point.`;
     bannerEl.hidden = true;
   } else if (state.selected != null) {
-    statusEl.textContent = `Selected ${coordLabel(state.selected)}. Choose an adjacent empty intersection.`;
+    statusEl.textContent = `${coordLabel(state.selected)} selected. Choose the adjacent empty point.`;
     bannerEl.hidden = true;
   } else {
-    statusEl.textContent = `${state.mode === MODE.HVC ? 'Your turn' : prettyPlayer(state.game.turn) + ' to play'} · select a piece to see its moves.`;
+    statusEl.textContent = `Select a ${prettyPlayer(state.game.turn).toLowerCase()} piece to see its moves.`;
     bannerEl.hidden = true;
   }
 

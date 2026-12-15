@@ -6,15 +6,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
   <meta name="robots" content="index, follow">
   <title>Abalone | lucia's room</title>
-  <meta name="description" content="A quiet game of strength and balance. Play Abalone against a friend or the computer, with move hints and three difficulty levels.">
+  <meta name="description" content="Play Abalone against the computer or another player. Push six of your opponent’s marbles off the board.">
   <link crossorigin="anonymous" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css" rel="preload stylesheet" as="style">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/games-room.css">
   <link rel="stylesheet" href="/assets/css/game-shell.css">
   <link rel="stylesheet" href="/assets/css/abalone.css">
-<link rel="stylesheet" href="/assets/css/site-shell.css">
-  <link rel="stylesheet" href="/assets/css/games-room.css">
+  <meta name="theme-color" content="#dfe6d8">
 </head>
-<body class="page game-room abalone-page">
-<a class="room-skip" href="#abalone-board">Skip to the game board</a>
+<body class="page game-room abalone-page" id="top">
+<a class="room-skip" href="#abalone-board">Skip to the board</a>
 <header class="header">
   <nav class="nav">
     <div class="logo"><a href="/" accesskey="h">lucia's room</a><div class="logo-switches"><ul class="lang-switch"><li>|</li></ul></div></div>
@@ -25,117 +26,113 @@
   </nav>
 </header>
 
-<main class="abalone-wrap">
-  <section class="panel hero-panel" aria-labelledby="abalone-title">
-    <div>
-      <a class="game-breadcrumb" href="/games/">← All games</a>
-      <p class="game-eyebrow">THE GAMES ROOM</p>
-      <h1 id="abalone-title" class="hero-title">Abalone</h1>
-      <p class="muted game-description">A little strength. A little strategy. Push six of your opponent’s marbles off the board.</p>
-    </div>
-    <div class="meta-row game-meta"><span class="meta-pill">Marble strategy</span><span class="meta-pill">Solo or with a friend</span><span class="meta-pill">First to 6</span></div>
-  </section>
+<main class="main">
+  <article class="game-detail">
+    <header class="game-heading">
+      <nav aria-label="Game links">
+        <a href="/games/">← All games</a>
+        <a href="#abalone-settings">Settings</a>
+        <a href="#abalone-guide">How to play</a>
+      </nav>
+      <h1 id="abalone-title">Abalone</h1>
+      <p>Push six of your opponent’s marbles off the board.</p>
+    </header>
 
-  <section class="play-layout" aria-label="Playable board and controls">
-    <div class="panel board-shell">
-      <div class="board-header-row">
-        <span class="game-eyebrow">YOUR TABLE</span>
-        <p id="thinking-indicator" class="thinking hidden" aria-live="polite">Computer thinking…</p>
+    <div class="game-layout">
+      <section class="game-stage" aria-label="Play Abalone">
+        <div class="game-stage-header">
+          <p id="turn-indicator" class="game-turn" aria-live="polite"></p>
+          <span id="thinking-indicator" class="thinking hidden" aria-live="polite">Thinking…</span>
+        </div>
+        <p id="status-indicator" class="game-status" aria-live="polite"></p>
+        <div id="game-over-banner" class="game-banner hidden" aria-live="assertive"></div>
+        <svg id="abalone-board" tabindex="-1" class="abalone-board" aria-label="Playable Abalone board" role="group" aria-describedby="abalone-keyboard-help"></svg>
+        <div class="abalone-move-controls">
+          <div class="abalone-selection-copy"><strong id="selection-label">Move marbles</strong><span id="selection-help">Select marbles to enable the arrows.</span><button id="clear-selection" class="abalone-text-button" disabled>Clear selection</button></div>
+          <div class="abalone-direction-pad" id="direction-pad" aria-label="Move selected marbles">
+            <button data-direction="2" aria-label="Move northwest" title="Move northwest">↖</button><button data-direction="1" aria-label="Move northeast" title="Move northeast">↗</button>
+            <button data-direction="3" aria-label="Move west" title="Move west">←</button><span aria-hidden="true">Move</span><button data-direction="0" aria-label="Move east" title="Move east">→</button>
+            <button data-direction="4" aria-label="Move southwest" title="Move southwest">↙</button><button data-direction="5" aria-label="Move southeast" title="Move southeast">↘</button>
+          </div>
+        </div>
+        <div class="game-board-actions">
+          <button type="button" id="undo-move" disabled>Undo</button>
+          <button type="button" id="reset-game">New game</button>
+        </div>
+        <p class="game-board-help" id="abalone-keyboard-help">Use the arrow keys to move, Enter to select and Esc to clear the selection.</p>
+      </section>
+
+      <aside class="game-sidebar side-rail" id="abalone-settings" tabindex="-1" aria-label="Game settings and progress">
+        <section>
+          <h2>Settings</h2>
+          <div class="game-fields abalone-setup-grid">
+            <div class="abalone-field">
+              <label for="mode-select">Opponent</label>
+              <select id="mode-select">
+                <option value="hvc" selected>Computer</option>
+                <option value="hvh">Second player</option>
+              </select>
+            </div>
+            <div class="abalone-field">
+              <label for="human-side-select">Your side</label>
+              <select id="human-side-select">
+                <option value="B">Black</option>
+                <option value="W">White</option>
+              </select>
+            </div>
+            <div class="abalone-field">
+              <label for="difficulty-select">Difficulty</label>
+              <select id="difficulty-select">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+          </div>
+          <p>Changing your side or opponent starts a new game.</p>
+        </section>
+
+        <section>
+          <h2>Marbles pushed off</h2>
+          <div id="capture-indicator" class="abalone-scoreboard" aria-label="Captured marbles"></div>
+          <p id="side-status"></p>
+        </section>
+
+        <details class="game-history">
+          <summary>Move history <span id="history-summary">0 moves</span></summary>
+          <ol id="move-history" aria-label="Move history"></ol>
+        </details>
+      </aside>
+    </div>
+
+    <section class="game-howto" id="abalone-guide" tabindex="-1" aria-label="How to play Abalone">
+      <div role="tablist" aria-label="Abalone guide">
+        <button type="button" class="seg-btn" data-tab="rules" role="tab" aria-selected="true">Rules</button>
+        <button type="button" class="seg-btn" data-tab="examples" role="tab" aria-selected="false">Examples</button>
+        <button type="button" class="seg-btn" data-tab="strategy" role="tab" aria-selected="false">Strategy</button>
       </div>
-      <p id="turn-indicator" class="stat turn-indicator" aria-live="polite"></p>
-      <div id="capture-indicator" class="abalone-scoreboard" aria-label="Captured marbles"></div>
-      <p id="status-indicator" class="muted status-copy" aria-live="polite"></p>
-      <div id="game-over-banner" class="game-over hidden" aria-live="assertive"></div>
-      <svg id="abalone-board" tabindex="-1" class="abalone-board" aria-label="Playable Abalone board" role="group" aria-describedby="abalone-keyboard-help"></svg>
-      <div class="abalone-move-controls">
-        <div class="abalone-selection-copy"><strong id="selection-label">Choose your marbles</strong><span id="selection-help">Tap up to 3 in a straight line.</span><button id="clear-selection" class="abalone-text-button" disabled>Clear selection</button></div>
-        <div class="abalone-direction-pad" id="direction-pad" aria-label="Move selected marbles">
-          <button data-direction="2" aria-label="Move northwest" title="Move northwest">↖</button><button data-direction="1" aria-label="Move northeast" title="Move northeast">↗</button>
-          <button data-direction="3" aria-label="Move west" title="Move west">←</button><span aria-hidden="true">MOVE</span><button data-direction="0" aria-label="Move east" title="Move east">→</button>
-          <button data-direction="4" aria-label="Move southwest" title="Move southwest">↙</button><button data-direction="5" aria-label="Move southeast" title="Move southeast">↘</button>
+      <div id="panel-rules" class="tab-panel" data-panel="rules" role="tabpanel">
+        <ol>
+          <li>Black moves first. Choose one marble or a straight line of two or three of your marbles.</li>
+          <li>Move the group one space along its line (inline) or sideways (broadside). The marbles stay in the same formation.</li>
+          <li>You can push only in an inline move, and only if you outnumber the opposing marbles. Two can push one, and three can push one or two. This move is called a <em>sumito</em>.</li>
+          <li>There must be room behind the last opposing marble unless it goes over the edge. The first player to push six marbles off the board wins.</li>
+        </ol>
+      </div>
+      <div id="panel-examples" class="tab-panel" data-panel="examples" role="tabpanel" hidden>
+        <div class="inline-list">
+          <div data-example="inline"><p>Inline move</p><svg class="mini-board"></svg></div>
+          <div data-example="broadside"><p>Broadside move</p><svg class="mini-board"></svg></div>
+          <div data-example="sumito"><p>Push (3 against 2)</p><svg class="mini-board"></svg></div>
+          <div data-example="illegal"><p>Blocked (2 against 2)</p><svg class="mini-board"></svg></div>
         </div>
       </div>
-      <div class="game-board-actions"><button id="undo-move" class="ghost">↶ Undo</button><button id="reset-game" class="ghost">New game</button></div>
-      <p id="abalone-keyboard-help" class="board-keyboard-help board-keyboard-hint">Keyboard: arrows to explore · Enter to select · Esc to clear.</p>
-    </div>
-
-    <aside class="panel side-rail" aria-label="Game controls and history">
-      <div class="rail-section">
-        <h3>Make it your game</h3>
-        <div class="control-grid">
-          <label for="mode-select">Game mode</label>
-          <select id="mode-select">
-            <option value="hvh">Play with a friend</option>
-            <option value="hvc" selected>Play the computer</option>
-          </select>
-
-          <label for="human-side-select">Your side</label>
-          <select id="human-side-select">
-            <option value="B">Black</option>
-            <option value="W">White</option>
-          </select>
-
-          <label for="difficulty-select">Difficulty</label>
-          <select id="difficulty-select">
-            <option value="easy">Easy</option>
-            <option value="medium" selected>Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-        </div>
+      <div id="panel-strategy" class="tab-panel" data-panel="strategy" role="tabpanel" hidden>
+        <p>A marble on the edge is vulnerable to a single push. Keep a second marble behind it and your opponent will need a line of three to push it off.</p>
+        <p>A sideways move can bring an isolated marble back into the group or line up a push for your next turn.</p>
       </div>
-
-      <div class="rail-section compact-stats">
-        <h3>The match</h3>
-        <p id="side-status" class="muted tiny"></p>
-        <p id="history-summary" class="muted tiny"></p>
-      </div>
-
-      <div class="rail-section history-shell">
-        <h3>Move history</h3>
-        <ol id="move-history" class="history" aria-label="Move history"></ol>
-      </div>
-
-      <div class="rail-section game-quick-tip"><h3>A small nudge</h3><p class="muted">Strength comes in numbers. Three aligned marbles can push two; two can push one.</p></div>
-    </aside>
-  </section>
-
-  <section class="panel learn-panel" aria-label="Abalone help and examples">
-    <div class="segmented" role="tablist" aria-label="Guide tabs">
-      <button id="tab-rules" class="seg-btn active" data-tab="rules" role="tab" aria-selected="true" aria-controls="panel-rules">How it works</button>
-      <button id="tab-examples" class="seg-btn" data-tab="examples" role="tab" aria-selected="false" aria-controls="panel-examples">Animated examples</button>
-      <button id="tab-strategy" class="seg-btn" data-tab="strategy" role="tab" aria-selected="false" aria-controls="panel-strategy">Strategy notes</button>
-    </div>
-
-    <div id="panel-rules" class="tab-panel" data-panel="rules" role="tabpanel" aria-labelledby="tab-rules">
-      <ul class="rule-list">
-        <li>On your turn, do <strong>one</strong> action with 1–3 of your own aligned marbles.</li>
-        <li>Move one space in any of the 6 hex directions.</li>
-        <li><strong>Inline</strong>: move along the line orientation.</li>
-        <li><strong>Broadside</strong>: shift sideways while keeping the line orientation.</li>
-        <li><strong>Sumito push (inline only)</strong>: legal only with strictly more marbles (2v1, 3v1, 3v2). Equal strength cannot push.</li>
-        <li>A push needs empty space behind opponents, unless that edge is off-board (then a marble is ejected).</li>
-        <li>First player to eject six opposing marbles wins.</li>
-      </ul>
-    </div>
-
-    <div id="panel-examples" class="tab-panel hidden" data-panel="examples" role="tabpanel" aria-labelledby="tab-examples">
-      <div class="inline-list">
-        <div data-example="inline"><p class="muted">Inline move</p><svg class="mini-board"></svg></div>
-        <div data-example="broadside"><p class="muted">Broadside move</p><svg class="mini-board"></svg></div>
-        <div data-example="sumito"><p class="muted">Legal sumito (3v2)</p><svg class="mini-board"></svg></div>
-        <div data-example="illegal"><p class="muted">Illegal push (2v2)</p><svg class="mini-board"></svg></div>
-      </div>
-    </div>
-
-    <div id="panel-strategy" class="tab-panel hidden" data-panel="strategy" role="tabpanel" aria-labelledby="tab-strategy">
-      <ul class="rule-list">
-        <li>Control center lanes to avoid edge ejections.</li>
-        <li>Build 3-marble spines; they project threat and defense.</li>
-        <li>Prefer turns that force your opponent to react.</li>
-        <li>Keep groups connected—isolated marbles become leverage points.</li>
-      </ul>
-    </div>
-  </section>
+    </section>
+  </article>
 </main>
 <footer class="footer" style="padding-top:18px;padding-bottom:18px">
   <span>&copy; 2025 <a href="https://ldomenichelli.github.io/">lucia's room</a></span>

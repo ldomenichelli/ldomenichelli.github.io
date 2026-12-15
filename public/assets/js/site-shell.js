@@ -51,7 +51,8 @@
       logo.textContent = "lucia's room";
       logo.setAttribute('href', '/');
       logo.setAttribute('accesskey', 'h');
-      logo.setAttribute('title', "lucia's room (Alt + H)");
+      logo.setAttribute('aria-label', "Lucia's room — Home");
+      logo.setAttribute('title', 'Home (Alt + H)');
     }
 
     if (logoSwitches) {
