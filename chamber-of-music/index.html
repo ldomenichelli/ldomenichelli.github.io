@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
   <meta name="robots" content="index, follow">
   <title>Chamber of Music | lucia's room</title>
-  <meta name="description" content="Explore a still life by Evaristo Baschenis, play the strings and listen to music from Lucia’s collection.">
+  <meta name="description" content="Explore a still life by Evaristo Baschenis and discover videos and music from Lucia’s collection.">
   <meta name="author" content="Lucia Domenichelli">
   <link rel="canonical" href="https://ldomenichelli.github.io/chamber-of-music/">
   <link crossorigin="anonymous" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css" integrity="sha256-WtmxyqkuTOqD680wiOlzYvI5sH2BREkKrwvB1r2JzRc=" rel="preload stylesheet" as="style">
@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32-dithered.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon-dithered.png">
   <meta property="og:title" content="Chamber of Music | lucia's room">
-  <meta property="og:description" content="Explore a still life by Evaristo Baschenis, play the strings and listen to music from Lucia’s collection.">
+  <meta property="og:description" content="Explore a still life by Evaristo Baschenis and discover videos and music from Lucia’s collection.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ldomenichelli.github.io/chamber-of-music/">
   <meta property="og:image" content="https://ldomenichelli.github.io/chamber-of-music/img/baschenis.jpg">
@@ -23,14 +23,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ldomenichelli.github.io/chamber-of-music/img/baschenis.jpg">
   <meta name="twitter:title" content="Chamber of Music | lucia's room">
-  <meta name="twitter:description" content="Explore a still life by Evaristo Baschenis, play the strings and listen to music from Lucia’s collection.">
+  <meta name="twitter:description" content="Explore a still life by Evaristo Baschenis and discover videos and music from Lucia’s collection.">
   <script src="/assets/js/analytics.js" async></script>
   <link rel="stylesheet" href="/assets/css/site-theme.css">
   <link rel="stylesheet" href="/assets/css/site-shell.css">
   <link rel="stylesheet" href="chamber.css">
   <script defer src="/assets/js/site-shell.js"></script>
   <script defer src="chamber.js"></script>
-  <script defer src="strings.js"></script>
   <noscript>
     <style>
       .hotspot, .shortcuts, dialog form { display: none; }
@@ -64,10 +63,6 @@
         <img src="img/baschenis.jpg" width="1538" height="1010" fetchpriority="high"
              alt="A globe, violin, guitar, lute and bass viol lie among books and sheet music beside an armillary sphere.">
         <button class="hotspot globe" aria-haspopup="dialog" aria-controls="doumbek"><span>Doumbek videos</span></button>
-        <button class="hotspot violin" aria-haspopup="dialog" aria-controls="strings" data-voice="violin"><span>Play the violin</span></button>
-        <button class="hotspot guitar" aria-haspopup="dialog" aria-controls="strings" data-voice="guitar"><span>Play the guitar</span></button>
-        <button class="hotspot lute" aria-haspopup="dialog" aria-controls="strings" data-voice="lute"><span>Play the lute</span></button>
-        <button class="hotspot bass" aria-haspopup="dialog" aria-controls="strings" data-voice="bass"><span>Play the bass viol</span></button>
         <button class="hotspot sphere" aria-haspopup="dialog" aria-controls="listening"><span>Listen to Fanny Poer</span></button>
       </div>
       <figcaption class="chamber-intro">
@@ -79,7 +74,6 @@
 
     <div class="shortcuts">
       <button aria-haspopup="dialog" aria-controls="doumbek" aria-label="Doumbek videos">Videos</button>
-      <button aria-haspopup="dialog" aria-controls="strings" aria-label="Play the strings">Play</button>
       <button aria-haspopup="dialog" aria-controls="listening" aria-label="Listen to Malvasia">Listen</button>
     </div>
 
@@ -99,34 +93,6 @@
           </a>
         </nav>
       </div>
-    </dialog>
-
-    <dialog id="strings" aria-labelledby="strings-title">
-      <form method="dialog"><button aria-label="Close">×</button></form>
-      <h2 id="strings-title">Play the strings</h2>
-      <select id="voice" aria-label="Instrument">
-        <option value="violin">Violin</option>
-        <option value="guitar">Guitar</option>
-        <option value="lute">Lute</option>
-        <option value="bass">Bass viol</option>
-      </select>
-      <p>Tap the keys or type the letters shown.</p>
-      <div class="keyboard" role="group" aria-label="One octave">
-        <button data-key="a" aria-label="C, key A">A</button>
-        <button data-key="w" aria-label="C sharp, key W" class="sharp">W</button>
-        <button data-key="s" aria-label="D, key S">S</button>
-        <button data-key="e" aria-label="D sharp, key E" class="sharp">E</button>
-        <button data-key="d" aria-label="E, key D">D</button>
-        <button data-key="f" aria-label="F, key F">F</button>
-        <button data-key="t" aria-label="F sharp, key T" class="sharp">T</button>
-        <button data-key="g" aria-label="G, key G">G</button>
-        <button data-key="y" aria-label="G sharp, key Y" class="sharp">Y</button>
-        <button data-key="h" aria-label="A, key H">H</button>
-        <button data-key="u" aria-label="A sharp, key U" class="sharp">U</button>
-        <button data-key="j" aria-label="B, key J">J</button>
-        <button data-key="k" aria-label="High C, key K">K</button>
-      </div>
-      <p id="strings-error" role="alert" hidden>Sound is unavailable in this browser.</p>
     </dialog>
 
     <dialog id="listening" aria-labelledby="song-title">

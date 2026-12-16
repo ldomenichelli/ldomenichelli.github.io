@@ -71,29 +71,6 @@ body.chamber-page .chamber-room {
   --shape: circle(50%);
 }
 
-.violin {
-  inset: 52.3% 80.1% 22.8% 5.2%;
-  --shape: polygon(0 24%, 35% 4%, 92% 0, 100% 60%, 73% 65%, 83% 97%, 67% 100%, 56% 68%, 16% 73%);
-  --y: 36%;
-}
-
-.guitar {
-  inset: 24.4% 51% 47.3% 32.2%;
-  --shape: polygon(41% 0, 63% 0, 61% 27%, 96% 28%, 92% 45%, 100% 60%, 98% 90%, 83% 100%, 16% 99%, 4% 91%, 0 60%, 15% 49%, 8% 32%, 40% 27%);
-  --y: 60%;
-}
-
-.lute {
-  inset: 55% 41.8% 20.4% 28.4%;
-  --shape: polygon(0 87%, 3% 56%, 10% 27%, 24% 7%, 43% 0, 70% 3%, 90% 20%, 100% 44%, 99% 65%, 88% 85%, 68% 96%, 38% 100%, 14% 96%);
-}
-
-.bass {
-  inset: 22.2% 29% 24% 47.9%;
-  --shape: polygon(0 14%, 59% 0, 68% 1%, 84% 17%, 81% 26%, 98% 48%, 93% 57%, 72% 68%, 100% 97%, 88% 100%, 61% 72%, 42% 77%, 36% 72%, 14% 65%, 14% 55%, 3% 53%);
-  --y: 34%;
-}
-
 .sphere {
   inset: 30.1% 14.8% 48.5% 69.8%;
   --shape: ellipse(50% 50%);
@@ -124,7 +101,7 @@ body.chamber-page .chamber-room {
 .hotspot::after,
 .hotspot span {
   position: absolute;
-  top: var(--y, 50%);
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
@@ -283,63 +260,6 @@ body.chamber-page .chamber-room {
 
 #listening audio::-webkit-media-controls-panel {
   background: #e7d3ab;
-}
-
-#strings select {
-  font-size: 16px;
-  background: #fff9e6;
-  color: var(--shell-ink);
-  padding: 5px 12px;
-  border: 1px solid var(--shell-rule);
-  border-radius: 0;
-  margin-top: 12px;
-  box-shadow: 0 2px 0 #87603177;
-}
-
-.keyboard {
-  display: flex;
-  height: clamp(112px, 23svh, 164px);
-  border: 4px solid #432113;
-  border-top: 8px solid #432113;
-  touch-action: manipulation;
-}
-
-.keyboard button {
-  flex: 1 1 0;
-  padding: 0 0 5px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  color: #522d1a;
-  background: linear-gradient(#e4d3b1, #fffdf2 45%, #faf4db);
-  box-shadow: inset 0 -4px 0 #bfa886;
-  border: 1px solid #643918;
-  border-radius: 0 0 4px 4px;
-  cursor: pointer;
-  user-select: none;
-  font-size: 16px;
-}
-
-.keyboard .sharp {
-  height: 62%;
-  flex: 0 0 8%;
-  margin-inline: -4%;
-  z-index: 1;
-  color: var(--shell-paper);
-  background: #2a1c17;
-  box-shadow: inset 0 -5px 0 #140e0b, inset 0 -8px 0 #5f4233, 0 2px 3px #4c3314;
-  padding-bottom: 9px;
-}
-
-.keyboard button:focus-visible {
-  outline-offset: -3px;
-  outline-color: #b87513;
-}
-
-.keyboard button:is(:active, .is-playing) {
-  color: #321708;
-  background: #ffc869;
-  box-shadow: inset 0 3px 4px #54240599;
 }
 
 @media (max-width: 899px), (pointer: coarse) {

@@ -1,10 +1,8 @@
 (() => {
-  const voice = document.getElementById('voice');
   const player = document.querySelector('#listening audio');
 
   for (const button of document.querySelectorAll('button[aria-haspopup="dialog"]')) {
     button.addEventListener('click', () => {
-      if (button.dataset.voice) voice.value = button.dataset.voice;
       const dialog = document.getElementById(button.getAttribute('aria-controls'));
       if (dialog.id === 'listening') player.preload = 'metadata';
       dialog.showModal();
