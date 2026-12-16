@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chamber of Music smoke test</title>
+  <style>body{margin:16px;font:14px monospace}pre{white-space:pre-wrap}iframe{border:0;height:1000px}</style>
+</head>
+<body data-test-status="RUNNING">
+  <pre id="log"></pre>
+  <iframe id="frame" title="Chamber of Music under test"></iframe>
+  <script>
+    const frame = document.getElementById('frame');
+    const log = message => document.getElementById('log').textContent += message + '\n';
+    const assert = (ok, message) => {
+      if (!ok) throw new Error(message);
+      log('PASS ' + message);
+    };
+    frame.width = new URLSearchParams(location.search).get('width') || '1280';
+    frame.addEventListener('load', () => run().catch(error => {
+      log('FAIL ' + error.message);
+      document.body.dataset.testStatus = 'FAIL';
+    }), { once: true });
+    frame.src = '/chamber-of-music/';
+
+    async function run() {
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      const root = doc.documentElement;
+      const siteFont = win.getComputedStyle(root).getPropertyValue('--lucia-reading-font').trim();
+      for (const selector of ['#site-menu a span', '.chamber-intro h1', '.hotspot span', 'dialog h2', 'dialog p', '.keyboard button']) {
+        const elements = [...doc.querySelectorAll(selector)];
+        assert(elements.length && elements.every(el => win.getComputedStyle(el).fontFamily === siteFont),
+          `${selector} uses the shared site font`);
+      }
+      const painting = doc.querySelector('.chamber-room img').getBoundingClientRect();
+      assert(painting.width > 0 && painting.left >= 0 && painting.right <= root.clientWidth &&
+        painting.top >= 0 && painting.bottom <= root.clientHeight &&
+        Math.abs(painting.left + painting.right - root.clientWidth) <= 2,
+        'The painting fits in the viewport and is horizontally centered');
+
+      const player = doc.querySelector('#listening audio');
+      const recording = await win.fetch(player.src, { method: 'HEAD' });
+      assert(recording.ok && player.preload === 'none' && player.paused && !player.autoplay,
+        'The recording is available and waits for user playback');
+      let paused = false;
+      player.pause = () => { paused = true; };
+
+      // Render actual Web Audio nodes in silence, without requiring an autoplay grant.
+      let context;
+      win.AudioContext = class extends win.OfflineAudioContext {
+        constructor() { super(1, 4410, 44100); context = this; }
+        async resume() {}
+        async close() {}
+      };
+
+      async function openAndCheck(selector, id, instrument) {
+        const trigger = doc.querySelector(selector);
+        const dialog = doc.getElementById(id);
+        const bounds = trigger.getBoundingClientRect();
+        const target = doc.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+        assert(target?.closest('button') === trigger, `${selector} accepts pointer input`);
+        trigger.focus();
+        target.click();
+        assert(dialog.matches(':modal') && (!instrument || doc.getElementById('voice').value === instrument),
+          `${selector} opens ${instrument || id}`);
+        if (instrument === 'guitar') {
+          dialog.querySelector('[data-key="a"]').click();
+          await new Promise(resolve => setTimeout(resolve, 0));
+          assert(dialog.querySelector('[data-key="a"].is-playing'), 'A click initializes the Web Audio keyboard');
+          dialog.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'w', bubbles: true }));
+          await new Promise(resolve => setTimeout(resolve, 0));
+          assert(dialog.querySelector('[data-key="w"].is-playing') && doc.getElementById('strings-error').hidden,
+            'Typing W plays a sharp after the first key initializes Web Audio');
+          const rendered = await context.startRendering();
+          assert(rendered.getChannelData(0).some(sample => Math.abs(sample) > 0.001), 'Strings produce audio');
+        }
+        dialog.querySelector('form button').click();
+        assert(!dialog.open && doc.activeElement === trigger, 'Closing restores focus to the trigger');
+      }
+
+      assert(doc.querySelectorAll('.hotspot').length === 6, 'The painting has six interactive objects');
+      await openAndCheck('.hotspot.globe', 'doumbek');
+      for (const id of ['LR511iAedYU', 'ReI05rhEvDA']) {
+        const link = doc.querySelector(`#doumbek a[href="https://www.youtube.com/watch?v=${id}"]`);
+        assert(link?.target === '_blank' && link.relList.contains('noopener'), `Doumbek links to ${id} safely`);
+      }
+      const closed = new Promise(resolve => doc.getElementById('listening').addEventListener('close', resolve, { once: true }));
+      await openAndCheck('.hotspot.sphere', 'listening');
+      await closed;
+      assert(paused, 'Closing the listening dialog pauses the player');
+      for (const voice of ['guitar', 'violin', 'lute', 'bass']) {
+        await openAndCheck('.hotspot.' + voice, 'strings', voice);
+      }
+      if (win.matchMedia('(max-width: 899px), (pointer: coarse)').matches) {
+        for (const id of ['doumbek', 'strings', 'listening']) {
+          await openAndCheck(`.shortcuts button[aria-controls="${id}"]`, id);
+        }
+      }
+      const fallback = doc.getElementById('record-link');
+      assert(fallback.hidden, 'The direct link stays hidden while the player is available');
+      player.dispatchEvent(new win.Event('error'));
+      assert(!fallback.hidden && fallback.href === player.src, 'An audio error exposes the direct recording link');
+      document.body.dataset.testStatus = 'PASS';
+    }
+  </script>
+</body>
+</html>

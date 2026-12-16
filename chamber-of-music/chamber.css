@@ -1,0 +1,385 @@
+/* Use one origin for the grid across the page and its inset reading area. */
+body.chamber-page {
+  background-attachment: fixed;
+}
+
+body.chamber-page > .main {
+  display: grid;
+  align-items: center;
+  background: inherit;
+  max-width: var(--shell-width);
+  padding: clamp(24px, 4vw, 48px) var(--shell-gutter) 0;
+}
+
+body.chamber-page .post-single {
+  background: inherit !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  min-width: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.chamber-page figure {
+  /* Allow room for the shared navigation, caption and footer on short screens. */
+  width: min(100%, max(540px, (100svh - 260px) * 1538 / 1010));
+  margin: 0 auto;
+}
+
+.chamber-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.chamber-intro h1 {
+  margin: 0;
+  font-size: 14px;
+  line-height: inherit;
+}
+
+.chamber-intro a {
+  color: var(--shell-muted);
+}
+
+.chamber-intro a:hover {
+  text-decoration: underline;
+}
+
+body.chamber-page .chamber-room {
+  position: relative;
+  background: #1c120d;
+}
+
+.chamber-room img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+/* Object bounds are percentages of Baschenis's uncropped 1538 × 1010 canvas.
+   Only the silhouettes and their central touch targets receive clicks. */
+.globe {
+  inset: 17.7% 73.5% 47.1% 3.2%;
+  --shape: circle(50%);
+}
+
+.violin {
+  inset: 52.3% 80.1% 22.8% 5.2%;
+  --shape: polygon(0 24%, 35% 4%, 92% 0, 100% 60%, 73% 65%, 83% 97%, 67% 100%, 56% 68%, 16% 73%);
+  --y: 36%;
+}
+
+.guitar {
+  inset: 24.4% 51% 47.3% 32.2%;
+  --shape: polygon(41% 0, 63% 0, 61% 27%, 96% 28%, 92% 45%, 100% 60%, 98% 90%, 83% 100%, 16% 99%, 4% 91%, 0 60%, 15% 49%, 8% 32%, 40% 27%);
+  --y: 60%;
+}
+
+.lute {
+  inset: 55% 41.8% 20.4% 28.4%;
+  --shape: polygon(0 87%, 3% 56%, 10% 27%, 24% 7%, 43% 0, 70% 3%, 90% 20%, 100% 44%, 99% 65%, 88% 85%, 68% 96%, 38% 100%, 14% 96%);
+}
+
+.bass {
+  inset: 22.2% 29% 24% 47.9%;
+  --shape: polygon(0 14%, 59% 0, 68% 1%, 84% 17%, 81% 26%, 98% 48%, 93% 57%, 72% 68%, 100% 97%, 88% 100%, 61% 72%, 42% 77%, 36% 72%, 14% 65%, 14% 55%, 3% 53%);
+  --y: 34%;
+}
+
+.sphere {
+  inset: 30.1% 14.8% 48.5% 69.8%;
+  --shape: ellipse(50% 50%);
+}
+
+.chamber-room .hotspot {
+  position: absolute;
+  pointer-events: none;
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 0;
+  margin: 0;
+  outline: none;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hotspot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--shape);
+  pointer-events: auto;
+}
+
+.hotspot::after,
+.hotspot span {
+  position: absolute;
+  top: var(--y, 50%);
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hotspot::after {
+  content: "";
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+}
+
+.hotspot span {
+  opacity: 0;
+  color: white;
+  font-size: clamp(12px, 1.4vw, 16px);
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000, 0 0 6px #000, 0 0 1px #000;
+}
+
+.hotspot:is(:hover, :focus-visible) {
+  z-index: 1;
+}
+
+.hotspot:is(:hover, :focus-visible)::before {
+  backdrop-filter: brightness(1.25);
+}
+
+.hotspot:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+
+.hotspot:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.shortcuts {
+  display: none;
+}
+
+.chamber-page dialog {
+  background: var(--shell-paper);
+  color: var(--shell-ink);
+  border: 2px solid var(--shell-rule);
+  box-shadow: var(--shell-shadow);
+  width: min(94vw, 550px);
+  max-width: none;
+  max-height: 92svh;
+  margin: auto;
+  padding: clamp(20px, 3.5vw, 36px);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.chamber-page dialog::backdrop {
+  background: #1b0c06ad;
+}
+
+.chamber-page dialog h2 {
+  margin: 0 24px;
+  color: var(--shell-ink);
+  font-size: clamp(19px, 4.5vw, 26px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.chamber-page dialog p {
+  margin: 12px auto;
+  font-style: italic;
+}
+
+.chamber-page dialog form button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--shell-rule);
+  font-size: 30px;
+  line-height: 1;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  outline-offset: -5px;
+  cursor: pointer;
+}
+
+.chamber-page dialog form button:hover,
+.chamber-page dialog a:hover {
+  background: var(--shell-paper-deep);
+}
+
+.chamber-page dialog a {
+  color: var(--shell-accent);
+}
+
+.videos {
+  display: flex;
+  gap: 5%;
+  align-items: center;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.videos img {
+  width: 28%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.videos a {
+  display: block;
+  line-height: 1.25;
+  padding: 12px 0;
+}
+
+.videos a + a {
+  border-top: 1px solid #95664188;
+}
+
+.videos small {
+  display: block;
+  font-style: italic;
+  margin-top: 6px;
+  color: var(--shell-muted);
+}
+
+#listening {
+  width: min(94vw, 408px);
+}
+
+#listening::before {
+  content: "";
+  display: block;
+  width: clamp(72px, 13svh, 110px);
+  aspect-ratio: 1;
+  margin: 0 auto 15px;
+  border: 2px solid #e8bc73;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--shell-rule);
+  background: url("img/baschenis.jpg") 82.4% 37.6% / 610% auto;
+}
+
+#listening p {
+  margin: 2px 0 18px;
+  font-size: 16px;
+}
+
+#listening audio {
+  width: 100%;
+  display: block;
+}
+
+#listening audio::-webkit-media-controls-panel {
+  background: #e7d3ab;
+}
+
+#strings select {
+  font-size: 16px;
+  background: #fff9e6;
+  color: var(--shell-ink);
+  padding: 5px 12px;
+  border: 1px solid var(--shell-rule);
+  border-radius: 0;
+  margin-top: 12px;
+  box-shadow: 0 2px 0 #87603177;
+}
+
+.keyboard {
+  display: flex;
+  height: clamp(112px, 23svh, 164px);
+  border: 4px solid #432113;
+  border-top: 8px solid #432113;
+  touch-action: manipulation;
+}
+
+.keyboard button {
+  flex: 1 1 0;
+  padding: 0 0 5px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: #522d1a;
+  background: linear-gradient(#e4d3b1, #fffdf2 45%, #faf4db);
+  box-shadow: inset 0 -4px 0 #bfa886;
+  border: 1px solid #643918;
+  border-radius: 0 0 4px 4px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 16px;
+}
+
+.keyboard .sharp {
+  height: 62%;
+  flex: 0 0 8%;
+  margin-inline: -4%;
+  z-index: 1;
+  color: var(--shell-paper);
+  background: #2a1c17;
+  box-shadow: inset 0 -5px 0 #140e0b, inset 0 -8px 0 #5f4233, 0 2px 3px #4c3314;
+  padding-bottom: 9px;
+}
+
+.keyboard button:focus-visible {
+  outline-offset: -3px;
+  outline-color: #b87513;
+}
+
+.keyboard button:is(:active, .is-playing) {
+  color: #321708;
+  background: #ffc869;
+  box-shadow: inset 0 3px 4px #54240599;
+}
+
+@media (max-width: 899px), (pointer: coarse) {
+  .shortcuts {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .shortcuts button {
+    background: none;
+    color: var(--shell-accent);
+    box-shadow: none;
+    border: 0;
+    min-height: 44px;
+    font-size: 14px;
+    padding: 0 8px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 650px) {
+  .hotspot span {
+    white-space: normal;
+    width: max-content;
+    max-width: 23vw;
+  }
+
+  .videos {
+    flex-direction: column;
+    text-align: center;
+    margin-top: 4px;
+  }
+}
+
+@media (hover: none) {
+  .hotspot:hover:not(:focus-visible) span {
+    opacity: 0;
+  }
+}

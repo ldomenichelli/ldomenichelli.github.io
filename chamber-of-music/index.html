@@ -6,294 +6,142 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
   <meta name="robots" content="index, follow">
   <title>Chamber of Music | lucia's room</title>
-  <meta name="description" content="A chamber for Lucia's music notes and instruments.">
+  <meta name="description" content="Explore a still life by Evaristo Baschenis, play the strings and listen to music from Lucia’s collection.">
   <meta name="author" content="Lucia Domenichelli">
   <link rel="canonical" href="https://ldomenichelli.github.io/chamber-of-music/">
   <link crossorigin="anonymous" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css" integrity="sha256-WtmxyqkuTOqD680wiOlzYvI5sH2BREkKrwvB1r2JzRc=" rel="preload stylesheet" as="style">
-  <link rel="icon" href="https://ldomenichelli.github.io/favicon-dithered.ico">
-  <link rel="icon" type="image/png" sizes="16x16" href="https://ldomenichelli.github.io/favicon-16x16-dithered.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="https://ldomenichelli.github.io/favicon-32x32-dithered.png">
-  <link rel="apple-touch-icon" href="https://ldomenichelli.github.io/apple-touch-icon-dithered.png">
+  <link rel="icon" href="/favicon-dithered.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16-dithered.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32-dithered.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon-dithered.png">
   <meta property="og:title" content="Chamber of Music | lucia's room">
-  <meta property="og:description" content="A chamber for Lucia's music notes and instruments.">
+  <meta property="og:description" content="Explore a still life by Evaristo Baschenis, play the strings and listen to music from Lucia’s collection.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ldomenichelli.github.io/chamber-of-music/">
-  <meta property="og:image" content="https://ldomenichelli.github.io/chamber-of-music/img/doumbek-dithered.png">
+  <meta property="og:image" content="https://ldomenichelli.github.io/chamber-of-music/img/baschenis.jpg">
   <meta property="og:site_name" content="lucia's room">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://ldomenichelli.github.io/chamber-of-music/img/doumbek-dithered.png">
+  <meta name="twitter:image" content="https://ldomenichelli.github.io/chamber-of-music/img/baschenis.jpg">
   <meta name="twitter:title" content="Chamber of Music | lucia's room">
-  <meta name="twitter:description" content="A chamber for Lucia's music notes and instruments.">
+  <meta name="twitter:description" content="Explore a still life by Evaristo Baschenis, play the strings and listen to music from Lucia’s collection.">
   <script src="/assets/js/analytics.js" async></script>
   <link rel="stylesheet" href="/assets/css/site-theme.css">
-  <style>
-    html {
-      background: var(--site-bg);
-    }
-
-    body.chamber-page {
-      --chamber-ink: var(--site-text);
-      --chamber-paper: var(--site-surface);
-      --chamber-paper-soft: var(--site-surface-strong);
-      --chamber-green: var(--site-accent);
-      background: var(--site-bg);
-      color: var(--chamber-ink);
-    }
-
-    body.chamber-page::after {
-      display: none;
-    }
-
-    body.chamber-page .header {
-      background: var(--site-bg);
-      border-bottom: 1px solid var(--site-border);
-    }
-
-    body.chamber-page .main {
-      max-width: 1060px;
-    }
-
-    body.chamber-page .post-single {
-      background: rgba(18, 20, 18, 0.9);
-      border: 1px solid var(--site-border);
-      box-shadow: none;
-      padding: 1rem 1rem 2rem;
-    }
-
-    body.chamber-page .post-single::before {
-      content: none;
-    }
-
-    .chamber-intro {
-      border-bottom: 1px solid var(--site-border);
-      margin: 0 auto 1.2rem;
-      max-width: 760px;
-      padding: 0 0 1rem;
-      text-align: left;
-      text-wrap: balance;
-    }
-
-    .chamber-intro h1 {
-      color: var(--site-accent-strong);
-      font-size: clamp(1.55rem, 4vw, 2.1rem);
-      line-height: 1.05;
-      margin: 0 0 0.35rem;
-      text-transform: none;
-    }
-
-    .chamber-intro p {
-      color: var(--site-text-muted);
-      margin: 0;
-    }
-
-    .chamber-room {
-      margin: 0 auto;
-      max-width: 560px;
-      text-align: center;
-    }
-
-    .chamber-panel {
-      display: grid;
-      min-height: auto;
-      overflow: visible;
-      padding: 0.8rem 0 0.4rem;
-      place-items: center;
-      position: relative;
-    }
-
-    .chamber-link-box {
-      width: 100%;
-    }
-
-    .chamber-link-box > summary {
-      cursor: pointer;
-      display: grid;
-      justify-items: center;
-      list-style: none;
-      outline: none;
-      width: 100%;
-    }
-
-    .chamber-link-box > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .chamber-toggle {
-      margin-top: 1rem;
-      padding: .5rem .85rem;
-      color: var(--chamber-green);
-      border: 1px solid currentColor;
-      font-size: .9rem;
-      font-weight: 700;
-    }
-
-    .chamber-toggle::before { content: "▸ "; }
-    .chamber-link-box[open] .chamber-toggle::before { content: "▾ "; }
-    .chamber-link-box > summary:hover .chamber-toggle {
-      background: var(--chamber-paper-soft);
-    }
-
-    .chamber-link-box > summary:focus-visible .chamber-instrument {
-      outline: 2px solid var(--chamber-green);
-      outline-offset: 6px;
-    }
-
-    .chamber-instrument {
-      filter: none;
-      image-rendering: pixelated;
-      max-height: clamp(240px, 45vw, 430px);
-      object-fit: contain;
-      position: relative;
-      transform-origin: center bottom;
-      transition:
-        filter 180ms ease,
-        transform 180ms ease;
-      width: min(340px, 74vw);
-      z-index: 3;
-    }
-
-    .chamber-instrument:hover {
-      filter: none;
-      transform: rotate(2deg) translateY(-2px);
-    }
-
-    .chamber-link-list {
-      background: var(--chamber-paper-soft);
-      border: 1px dashed var(--site-border);
-      box-shadow: none;
-      color: var(--site-text-muted);
-      margin: 1rem auto 0;
-      max-width: min(520px, 100%);
-      padding: 0.8rem 1rem;
-      text-align: left;
-      width: 100%;
-    }
-
-    .chamber-link-list ol {
-      margin: 0;
-      padding-left: 1.3rem;
-    }
-
-    .chamber-link-list li + li {
-      margin-top: 0.45rem;
-    }
-
-    .chamber-link-list a {
-      color: var(--site-accent);
-      text-decoration: underline;
-      text-underline-offset: .2em;
-    }
-
-    .chamber-empty-note {
-      background: var(--chamber-paper-soft);
-      border: 1px dashed var(--site-border);
-      box-shadow: none;
-      margin: 1.15rem auto 0;
-      max-width: 640px;
-      padding: 0.8rem;
-      text-align: center;
-    }
-
-    .chamber-empty-note p {
-      color: var(--site-text-muted);
-      font-size: 0.86rem;
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    @media screen and (max-width: 899px) {
-      .chamber-intro {
-        padding-inline: 0;
-        text-align: left;
-      }
-
-    }
-
-    @media screen and (max-width: 520px) {
-      .chamber-room,
-      .chamber-empty-note {
-        max-width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .chamber-panel {
-        transition: none;
-      }
-
-      .chamber-room:hover .chamber-panel,
-      .chamber-panel:hover {
-        transform: none;
-      }
-
-      .chamber-instrument {
-        transition: none;
-      }
-
-      .chamber-instrument:hover {
-        transform: none;
-      }
-    }
-  </style>
-<link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="chamber.css">
+  <script defer src="/assets/js/site-shell.js"></script>
+  <script defer src="chamber.js"></script>
+  <script defer src="strings.js"></script>
+  <noscript>
+    <style>
+      .hotspot, .shortcuts, dialog form { display: none; }
+      #doumbek, #listening { display: block; position: static; margin: 1.5rem auto; }
+    </style>
+  </noscript>
 </head>
 <body class="page dark chamber-page" id="top">
 <header class="header">
 <nav class="nav">
 <div class="logo">
-<a href="https://ldomenichelli.github.io/" accesskey="h" title="lucia's room (Alt + H)">lucia's room</a>
-<div class="logo-switches">
-<ul class="lang-switch"><li>|</li></ul>
+<a href="/" accesskey="h" title="lucia's room (Alt + H)">lucia's room</a>
 </div>
-</div>
-<button id="menu-trigger" aria-haspopup="menu" aria-label="Menu Button">
+<button id="menu-trigger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 </button>
-<ul class="menu hidden">
-<li><a href="https://ldomenichelli.github.io/about/" title="about"><span>about</span></a></li>
-<li><a href="https://ldomenichelli.github.io/posts/" title="notes"><span>notes</span></a></li>
-<li><a href="https://ldomenichelli.github.io/projects/" title="projects"><span>projects</span></a></li>
-<li><a href="https://ldomenichelli.github.io/random/" title="hobbies"><span class="active">hobbies</span></a></li>
-
-
+<ul id="site-menu" class="menu hidden">
+<li><a href="/about/" title="about"><span>about</span></a></li>
+<li><a href="/posts/" title="notes"><span>notes</span></a></li>
+<li><a href="/projects/" title="projects"><span>projects</span></a></li>
+<li><a href="/random/" title="hobbies"><span class="active">hobbies</span></a></li>
 </ul>
 </nav>
 </header>
 <main class="main">
   <article class="post-single">
-    <header class="chamber-intro">
-      <h1>Chamber of Music</h1>
-    </header>
-
-    <section class="chamber-room" aria-label="Music chamber">
-      <div class="chamber-panel">
-        <details class="chamber-link-box">
-          <summary>
-            <img class="chamber-instrument" src="img/doumbek-dithered.png" alt="Dithered black doumbek drum">
-            <span class="chamber-toggle">Doumbek · 2 videos</span>
-          </summary>
-          <nav class="chamber-link-list" aria-label="Doumbek links">
-            <ol>
-              <li><a href="https://www.youtube.com/watch?v=LR511iAedYU" target="_blank" rel="noopener noreferrer">Watch video 1 on YouTube ↗</a></li>
-              <li><a href="https://www.youtube.com/watch?v=ReI05rhEvDA" target="_blank" rel="noopener noreferrer">Watch video 2 on YouTube ↗</a></li>
-            </ol>
-          </nav>
-        </details>
+    <figure>
+      <div class="chamber-room">
+        <!-- Public domain, Kunsthistorisches Museum Wien, GG 9148.
+             https://commons.wikimedia.org/wiki/File:Evaristo_Baschenis_-_Stilleben_mit_Musikinstrumenten,_Globus_und_Armillarsph%C3%A4re_-_GG_9148_-_Kunsthistorisches_Museum.jpg -->
+        <img src="img/baschenis.jpg" width="1538" height="1010" fetchpriority="high"
+             alt="A globe, violin, guitar, lute and bass viol lie among books and sheet music beside an armillary sphere.">
+        <button class="hotspot globe" aria-haspopup="dialog" aria-controls="doumbek"><span>Doumbek videos</span></button>
+        <button class="hotspot violin" aria-haspopup="dialog" aria-controls="strings" data-voice="violin"><span>Play the violin</span></button>
+        <button class="hotspot guitar" aria-haspopup="dialog" aria-controls="strings" data-voice="guitar"><span>Play the guitar</span></button>
+        <button class="hotspot lute" aria-haspopup="dialog" aria-controls="strings" data-voice="lute"><span>Play the lute</span></button>
+        <button class="hotspot bass" aria-haspopup="dialog" aria-controls="strings" data-voice="bass"><span>Play the bass viol</span></button>
+        <button class="hotspot sphere" aria-haspopup="dialog" aria-controls="listening"><span>Listen to Fanny Poer</span></button>
       </div>
-    </section>
+      <figcaption class="chamber-intro">
+        <h1>Chamber of Music</h1>
+        <a href="https://www.khm.at/en/artworks/stillleben-mit-musikinstrumenten-globus-und-armillarsphaere-114-1" target="_blank" rel="noopener noreferrer"
+           title="Still Life with Musical Instruments, Globe and Armillary Sphere · Kunsthistorisches Museum Wien">Evaristo Baschenis ↗</a>
+      </figcaption>
+    </figure>
 
+    <div class="shortcuts">
+      <button aria-haspopup="dialog" aria-controls="doumbek" aria-label="Doumbek videos">Videos</button>
+      <button aria-haspopup="dialog" aria-controls="strings" aria-label="Play the strings">Play</button>
+      <button aria-haspopup="dialog" aria-controls="listening" aria-label="Listen to Malvasia">Listen</button>
+    </div>
+
+    <dialog id="doumbek" aria-labelledby="drum-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="drum-title">Doumbek</h2>
+      <div class="videos">
+        <img src="img/doumbek-dithered.png" width="430" height="524" alt="Black doumbek with a floral pattern">
+        <nav aria-label="Two videos on YouTube">
+          <a href="https://www.youtube.com/watch?v=LR511iAedYU" target="_blank" rel="noopener noreferrer">
+            Orientalism: Desert Level Music vs Actual Middle-Eastern Music&nbsp;↗
+            <small>Farya Faraji &amp; World Musicians · YouTube</small>
+          </a>
+          <a href="https://www.youtube.com/watch?v=ReI05rhEvDA" target="_blank" rel="noopener noreferrer">
+            The World Is Me and You · Ethio Jazz (1973)&nbsp;↗
+            <small>Music for empty rooms · YouTube</small>
+          </a>
+        </nav>
+      </div>
+    </dialog>
+
+    <dialog id="strings" aria-labelledby="strings-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="strings-title">Play the strings</h2>
+      <select id="voice" aria-label="Instrument">
+        <option value="violin">Violin</option>
+        <option value="guitar">Guitar</option>
+        <option value="lute">Lute</option>
+        <option value="bass">Bass viol</option>
+      </select>
+      <p>Tap the keys or type the letters shown.</p>
+      <div class="keyboard" role="group" aria-label="One octave">
+        <button data-key="a" aria-label="C, key A">A</button>
+        <button data-key="w" aria-label="C sharp, key W" class="sharp">W</button>
+        <button data-key="s" aria-label="D, key S">S</button>
+        <button data-key="e" aria-label="D sharp, key E" class="sharp">E</button>
+        <button data-key="d" aria-label="E, key D">D</button>
+        <button data-key="f" aria-label="F, key F">F</button>
+        <button data-key="t" aria-label="F sharp, key T" class="sharp">T</button>
+        <button data-key="g" aria-label="G, key G">G</button>
+        <button data-key="y" aria-label="G sharp, key Y" class="sharp">Y</button>
+        <button data-key="h" aria-label="A, key H">H</button>
+        <button data-key="u" aria-label="A sharp, key U" class="sharp">U</button>
+        <button data-key="j" aria-label="B, key J">J</button>
+        <button data-key="k" aria-label="High C, key K">K</button>
+      </div>
+      <p id="strings-error" role="alert" hidden>Sound is unavailable in this browser.</p>
+    </dialog>
+
+    <dialog id="listening" aria-labelledby="song-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="song-title">Fanny Poer</h2>
+      <p>Malvasia</p>
+      <audio controls preload="none" src="/assets/music/malvasia-02-fanny-poer.mp3" aria-label="Fanny Poer by Malvasia"></audio>
+      <a id="record-link" href="/assets/music/malvasia-02-fanny-poer.mp3" hidden>Open the recording ↗</a>
+    </dialog>
   </article>
 </main>
-<footer class="footer" style="padding-top:18px;padding-bottom:18px">
-<span>&copy; 2025 <a href="https://ldomenichelli.github.io/">lucia's room</a></span>
-<span>•
-<a href="/privacy">Privacy Policy</a></span>
+<footer class="footer">
+  <span>&copy; 2025–2026 <a href="/">lucia's room</a></span>
+  <span>• <a href="/privacy/">privacy</a></span>
 </footer>
-<script>
-  let b=document.querySelector('#menu-trigger'),m=document.querySelector('.menu');
-  b.addEventListener('click',()=>m.classList.toggle('hidden'));
-  document.body.addEventListener('click',e=>{if(!b.contains(e.target))m.classList.add('hidden')});
-</script>
-<script src="/assets/js/pocket-bird.js" defer></script><script src="/assets/js/site-shell.js" defer></script>
+<script src="/assets/js/pocket-bird.js" defer></script>
 </body>
 </html>
