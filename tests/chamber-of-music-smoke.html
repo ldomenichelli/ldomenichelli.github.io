@@ -53,6 +53,19 @@
         const target = doc.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
         assert(target?.closest('button') === trigger, `${selector} accepts pointer input`);
         trigger.focus();
+        if (trigger.matches('.hotspot:focus-visible')) {
+          const cutout = trigger.querySelector('svg');
+          const style = win.getComputedStyle(cutout);
+          cutout.getAnimations().forEach(animation => animation.finish());
+          assert(style.opacity === '1' && win.getComputedStyle(trigger.querySelector('span')).opacity === '1',
+            `${selector} reveals the object and its label on keyboard focus`);
+          const zoomed = cutout.getBoundingClientRect().width > bounds.width + 1;
+          assert(zoomed === !win.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            `${selector} zoom respects the motion preference`);
+          const current = doc.querySelector('.chamber-room img').getBoundingClientRect();
+          assert(current.width === painting.width && current.left === painting.left && current.top === painting.top,
+            'The rest of the painting stays in place');
+        }
         target.click();
         assert(dialog.matches(':modal'), `${selector} opens ${id}`);
         dialog.querySelector('form button').click();

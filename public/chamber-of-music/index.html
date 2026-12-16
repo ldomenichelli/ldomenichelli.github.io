@@ -62,8 +62,32 @@
              https://commons.wikimedia.org/wiki/File:Evaristo_Baschenis_-_Stilleben_mit_Musikinstrumenten,_Globus_und_Armillarsph%C3%A4re_-_GG_9148_-_Kunsthistorisches_Museum.jpg -->
         <img src="img/baschenis.jpg" width="1538" height="1010" fetchpriority="high"
              alt="A globe, violin, guitar, lute and bass viol lie among books and sheet music beside an armillary sphere.">
-        <button class="hotspot globe" aria-haspopup="dialog" aria-controls="doumbek"><span>Doumbek videos</span></button>
-        <button class="hotspot sphere" aria-haspopup="dialog" aria-controls="listening"><span>Listen to Fanny Poer</span></button>
+        <button class="hotspot globe" aria-haspopup="dialog" aria-controls="doumbek">
+          <svg aria-hidden="true" viewBox="49 179 359 356" preserveAspectRatio="none">
+            <defs>
+              <clipPath id="globe-outline">
+                <path d="M225 180 L226 153 H228 L230 180 A178 178 0 0 1 406 348
+                         H426 V369 H406 A178 178 0 0 1 51 369 H7 V348 H51
+                         A178 178 0 0 1 225 180Z"/>
+              </clipPath>
+            </defs>
+            <image href="img/baschenis.jpg" width="1538" height="1010" clip-path="url(#globe-outline)"/>
+          </svg>
+          <span>Doumbek videos</span>
+        </button>
+        <button class="hotspot sphere" aria-haspopup="dialog" aria-controls="listening">
+          <svg aria-hidden="true" viewBox="1074 304 237 216" preserveAspectRatio="none">
+            <defs>
+              <clipPath id="sphere-outline">
+                <ellipse cx="1191" cy="413" rx="117" ry="107"/>
+                <circle cx="1071" cy="339" r="13"/>
+                <path d="M1077 348 L1081 343 L1293 490 L1369 553 L1286 499Z"/>
+              </clipPath>
+            </defs>
+            <image href="img/baschenis.jpg" width="1538" height="1010" clip-path="url(#sphere-outline)"/>
+          </svg>
+          <span>Listen to Fanny Poer</span>
+        </button>
       </div>
       <figcaption class="chamber-intro">
         <h1>Chamber of Music</h1>

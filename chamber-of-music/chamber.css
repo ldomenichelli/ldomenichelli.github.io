@@ -54,6 +54,7 @@ body.chamber-page .post-single {
 
 body.chamber-page .chamber-room {
   position: relative;
+  overflow: hidden;
   background: #1c120d;
 }
 
@@ -64,8 +65,8 @@ body.chamber-page .chamber-room {
   border-radius: 0;
 }
 
-/* Object bounds are percentages of Baschenis's uncropped 1538 × 1010 canvas.
-   Only the silhouettes and their central touch targets receive clicks. */
+/* Each inset matches its SVG viewBox on the 1538 × 1010 painting.
+   The hit areas stay still while the cutouts move above them. */
 .globe {
   inset: 17.7% 73.5% 47.1% 3.2%;
   --shape: circle(50%);
@@ -98,6 +99,17 @@ body.chamber-page .chamber-room {
   pointer-events: auto;
 }
 
+.hotspot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  filter: brightness(1.25) drop-shadow(0 3px 4px #0009);
+}
+
 .hotspot::after,
 .hotspot span {
   position: absolute;
@@ -116,23 +128,33 @@ body.chamber-page .chamber-room {
 .hotspot span {
   opacity: 0;
   color: white;
-  font-size: clamp(12px, 1.4vw, 16px);
+  font-size: clamp(12px, 2vw, 21px);
   font-weight: 700;
-  line-height: 1.35;
-  white-space: nowrap;
-  text-shadow: 0 1px 3px #000, 0 0 6px #000, 0 0 1px #000;
+  line-height: 1.2;
+  width: max-content;
+  max-width: max(100%, 7em);
+  text-wrap: balance;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+               1px 1px 0 #000, 0 2px 4px #000;
 }
 
 .hotspot:is(:hover, :focus-visible) {
   z-index: 1;
 }
 
-.hotspot:is(:hover, :focus-visible)::before {
-  backdrop-filter: brightness(1.25);
-}
-
+.hotspot:is(:hover, :focus-visible) svg,
 .hotspot:is(:hover, :focus-visible) span {
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hotspot svg {
+    transition: transform 160ms ease-out, opacity 100ms ease-out;
+  }
+
+  .hotspot:is(:hover, :focus-visible) svg {
+    transform: scale(1.06);
+  }
 }
 
 .hotspot:focus-visible span {
@@ -286,8 +308,6 @@ body.chamber-page .chamber-room {
 
 @media (max-width: 650px) {
   .hotspot span {
-    white-space: normal;
-    width: max-content;
     max-width: 23vw;
   }
 
@@ -298,7 +318,8 @@ body.chamber-page .chamber-room {
   }
 }
 
-@media (hover: none) {
+@media (any-hover: none) and (pointer: coarse) {
+  .hotspot:hover:not(:focus-visible) svg,
   .hotspot:hover:not(:focus-visible) span {
     opacity: 0;
   }
