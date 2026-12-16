@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>From the Potts model to phase transitions in attention | lucia's room</title>
+  <meta name="description" content="Three interactive readings of Rende et al. and Cui et al. (2024) on the Potts model, simplicity bias and the switch from positional to semantic attention.">
+  <meta name="author" content="Lucia Domenichelli">
+  <link rel="canonical" href="https://ldomenichelli.github.io/posts/attention-potts/">
+  <link rel="icon" href="/favicon-dithered.ico">
+  <link rel="stylesheet" href="/assets/vendor/katex-0.19.1/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/autoencoders-notes.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/notes-editorial.css">
+  <link rel="stylesheet" href="/assets/css/notebook-layout.css">
+  <link rel="stylesheet" href="note.css">
+  <meta name="theme-color" content="#dfe6d8">
+  <meta property="og:title" content="From the Potts model to phase transitions in attention">
+  <meta property="og:description" content="Three interactive readings of Rende et al. and Cui et al. (2024) on the Potts model, simplicity bias and the switch from positional to semantic attention.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ldomenichelli.github.io/posts/attention-potts/">
+  <meta property="og:image" content="https://ldomenichelli.github.io/logo-dithered.png">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From the Potts model to phase transitions in attention","description":"Three interactive readings of Rende et al. and Cui et al. (2024) on the Potts model, simplicity bias and the switch from positional to semantic attention.","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en","author":{"@type":"Person","name":"Lucia Domenichelli","url":"https://ldomenichelli.github.io/about/"},"mainEntityOfPage":"https://ldomenichelli.github.io/posts/attention-potts/","citation":["https://doi.org/10.1103/PhysRevResearch.6.023057","https://arxiv.org/abs/2410.19637","https://arxiv.org/abs/2402.03902"]}</script>
+</head>
+<body data-notebook-layout class="notes-editorial notes-standalone potts-notes">
+  <a class="skip-link" href="#reading-map">Skip to the notes</a>
+  <header class="header">
+    <nav class="nav" aria-label="Primary">
+      <div class="logo"><a href="/" accesskey="h" title="lucia's room (Alt + H)">lucia's room</a></div>
+      <button id="menu-trigger" type="button" aria-controls="site-menu" aria-label="Toggle menu" aria-expanded="false">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+      <ul class="menu" id="site-menu">
+        <li><a href="/about/"><span>about</span></a></li>
+        <li><a href="/posts/" aria-current="page"><span class="active">notes</span></a></li>
+        <li><a href="/projects/"><span>projects</span></a></li>
+        <li><a href="/random/"><span>hobbies</span></a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="top">
+    <header class="note-heading wrap">
+      <p class="note-date">Reading notes · <time datetime="2026-12-16">16 December 2026</time></p>
+      <h1>From the Potts model to phase transitions in attention</h1>
+      <p class="note-byline">Lucia Domenichelli · Reading Rende et al. and Cui et al. (2024)</p>
+    </header>
+
+    <section class="reading-map wrap" id="reading-map" aria-label="The question">
+      <p>Suppose I give you a string of three letters, <strong>A ? B</strong>. You can fill the gap by asking how much each letter lowers the energy of the whole string. Or you can let the missing position attend to its neighbours. When do those two calculations give <em>exactly the same probabilities</em>?</p>
+      <p>That’s the question I took from <a href="https://arxiv.org/abs/2304.07235">Mapping of attention mechanisms to a generalized Potts model</a>. The <a href="#simplicity">second paper on simplicity bias</a> asks what happens when the two neighbours carry information that you can only use by looking at them together. When does a transformer learn that?</p>
+      <p>The <a href="#phase-transition">third paper on positional and semantic learning</a> changes the experiment. Give the model more examples. When does it become worth attending to the content of a token instead of relying on its position?</p>
+      <nav class="paper-map" aria-label="Contents">
+        <div><strong>Paper I</strong><a href="#energy">Energy</a><a href="#attention">Attention</a><a href="#learning">Learning</a><a href="#gaussian">Test error</a><a href="#replicas">Replicas</a></div>
+        <div><strong>Paper II</strong><a href="#simplicity">Simplicity bias</a><a href="#dynamics">Dynamics</a><a href="#clones">Clones</a></div>
+        <div><strong>Paper III</strong><a href="#phase-transition">Position and content</a><a href="#minima">Two minima</a><a href="#thresholds">Phase diagram</a><a href="#test-draws">Simulation</a></div>
+        <div><a href="#references">Papers, data and code</a></div>
+      </nav>
+
+      <noscript><p>The worked examples below can be read on their own. Enable JavaScript for the interactive experiments.</p></noscript>
+      <form class="lab" id="mask" aria-labelledby="mask-title" hidden>
+        <div class="lab-head">
+          <h2 id="mask-title">What belongs in the middle?</h2>
+          <button type="reset">Reset</button>
+        </div>
+        <div class="sequence">
+          <label>Site 1<select id="left"><option>A</option><option>B</option><option>C</option></select></label>
+          <div class="bond" aria-label="Coupling 2"><span>× 2</span></div>
+          <div class="mask-token">Site 2<strong>?</strong></div>
+          <div class="bond reverse" aria-label="Coupling 1"><span>× 1</span></div>
+          <label>Site 3<select id="right"><option>A</option><option selected>B</option><option>C</option></select></label>
+        </div>
+        <div class="predictions">
+          <table>
+            <caption>Three possible completions</caption>
+            <thead><tr><th>Letter</th><th>Energy</th><th>Logit</th><th>Potts</th><th>Attention</th><th class="probability-bar" aria-hidden="true"></th></tr></thead>
+            <tbody id="predictions"></tbody>
+          </table>
+        </div>
+        <div class="controls">
+          <label class="temperature" for="beta">Inverse temperature β <output id="beta-value" for="beta">1.0</output>
+            <input id="beta" type="range" min="0" max="3" step="0.1" value="1">
+          </label>
+          <label>Colour similarity<select id="similarity"><option>Shared features</option><option>Exact matches only</option></select></label>
+        </div>
+        <p id="prediction-status" class="status" aria-live="polite"></p>
+        <p class="hint">Change either letter. Then slide β to zero. Can you explain why both columns still agree? Reset to follow the calculations below.</p>
+        <details>
+          <summary>Show the calculation for B with these settings</summary>
+          <div class="details-body">
+            <p id="field-work"></p>
+            <p id="energy-work"></p>
+            <p id="softmax-work"></p>
+          </div>
+        </details>
+      </form>
+    </section>
+
+    <section class="chapter wrap" id="energy" aria-labelledby="energy-title">
+      <div class="section-index">01 <span>/ THE GENERATIVE MODEL · EQ. 1</span></div>
+      <h2 id="energy-title">From a whole string to one missing letter</h2>
+      <div class="prose">
+        <p>The word <em>spin</em> here just means a variable that can take one of several values. A sequence has \(L\) sites. The letter at site \(i\) is \(x_i\), one of \(C\) possible colours. We write it as a one-hot column \(s_i=e_{x_i}\). In our alphabet, \(e_B=(0,1,0)^\top\).</p>
+        <p>There are two different kinds of relationships. A matrix \(J\) says which <strong>positions</strong> influence each other. A matrix \(U\) says which <strong>letters</strong> are compatible. Here are the two matrices used above, with positions ordered 1, 2, 3 and letters ordered A, B, C.</p>
+        <div class="matrix-pair">
+          <div class="equation">\[J=\begin{pmatrix}0&2&1\\2&0&1\\1&1&0\end{pmatrix}\]</div>
+          <div class="equation">\[U=\begin{pmatrix}1&.5&0\\.5&1&.5\\0&.5&1\end{pmatrix}\]</div>
+        </div>
+        <p>Site 1 has twice the influence of site 3 on the middle. A and B get half as much credit as two identical letters. The usual Potts model uses \(U=I_C\), so only identical colours get credit. Both matrices happen to be three by three here. In general their sizes are \(L\times L\) and \(C\times C\).</p>
+
+        <h3>Step 1. Score each pair once</h3>
+        <p>Multiplying by the one-hot vectors just picks one entry, \(s_i^\top U s_j=U_{x_i x_j}\). Assume \(J\) and \(U\) are symmetric and \(J_{ii}=0\). Then swapping \(i,j\) gives the same scalar, so the factor of one half removes double counting.</p>
+        <div class="equation">\[\begin{aligned}
+        \mathcal H(s)&=-\tfrac12\sum_{i,j=1}^L J_{ij}s_i^\top U s_j\\
+                       &=-\sum_{i \lt j}J_{ij}U_{x_i x_j}.
+        \end{aligned}\]</div>
+        <p>The minus sign makes compatible pairs lower the energy when \(J_{ij}\) is positive. We assign a probability to every complete string by exponentiating its negative energy and normalising.</p>
+        <div class="equation">\[\begin{aligned}
+          P(s)&=\frac{\exp[-\beta\mathcal H(s)]}{Z},\\
+          Z&=\sum_{s'}\exp[-\beta\mathcal H(s')].
+        \end{aligned}\]</div>
+        <p>There are \(C^L\) terms in \(Z\). In the toy example there are 27. The inverse temperature \(\beta\) controls how much differences in energy matter. At zero every string has the same weight.</p>
+
+        <h3>Step 2. Freeze everything except site \(i\)</h3>
+        <p>Write \(s_{-i}\) for the visible part and \(c\) for a candidate at the gap. Separate the pairs touching the gap from the pairs with two visible endpoints.</p>
+        <div class="equation">\[\begin{aligned}
+        \mathcal H(c,s_{-i}) &= H_{\rm visible}-f_i(c),\\
+        f_i(c)&=\sum_{j\ne i}J_{ij}U_{c x_j}.
+        \end{aligned}\]</div>
+        <p>The field \(f_i(c)\) is a weighted vote for letter \(c\). In <strong>A ? B</strong> the two visible letters contribute \(H_{\rm visible}=-J_{13}U_{AB}=-0.5\) no matter what we put in the middle.</p>
+        <div class="equation">\[\begin{aligned}
+          f_2(A)&=2(1)+1(0.5)=2.5,\\
+          f_2(B)&=2(0.5)+1(1)=2,\\
+          f_2(C)&=2(0)+1(0.5)=0.5.
+        \end{aligned}\]</div>
+        <p>Subtract each field from \(-0.5\). The complete strings AAB, ABB and ACB have energies \(-3,-2.5,-1\), respectively. These are the numbers in the first experiment.</p>
+
+        <h3>Step 3. Cancel the two common factors</h3>
+        <p>Conditioning means keeping only those three completions and dividing by their total probability. First \(Z\) cancels. Then \(\exp(-\beta H_{\rm visible})\) cancels too.</p>
+        <div class="equation">\[\begin{aligned}
+        P(x_i=c\mid s_{-i})
+        &=\frac{P(c,s_{-i})}{\sum_d P(d,s_{-i})}\\
+        &=\frac{e^{-\beta H_{\rm visible}}e^{\beta f_i(c)}}
+        {e^{-\beta H_{\rm visible}}\sum_d e^{\beta f_i(d)}}\\
+        &=\frac{e^{\beta f_i(c)}}{\sum_d e^{\beta f_i(d)}}.
+        \end{aligned}\]</div>
+        <p>That last expression is a <strong>softmax over colours</strong>, Eq. (5) in the paper. At \(\beta=1\), subtracting the largest field from every score gives the same probabilities and keeps the exponentials small.</p>
+        <div class="equation">\[\begin{aligned}
+        p_2&=\frac{(1,e^{-0.5},e^{-2})}{1+e^{-0.5}+e^{-2}}\\
+           &\approx(0.5741,\ 0.3482,\ 0.0777).
+        \end{aligned}\]</div>
+        <details><summary>Check yourself. What if I change only the edge between 1 and 3?</summary>
+          <div class="details-body"><p>All three energies move by the same amount. The conditional distribution at site 2 stays fixed. The joint probability of seeing A and B together can change, and so can the prediction when site 1 or 3 is hidden.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="attention" aria-labelledby="attention-title">
+      <div class="section-index">02 <span>/ ONE ATTENTION HEAD · EQS. 2, 4 AND 5</span></div>
+      <h2 id="attention-title">Where the two softmaxes enter</h2>
+      <div class="prose">
+        <p>For a single attention head, the query at the gap scores the key at every position. The scores are normalised to give a row of weights \(A_{ij}\). We take a weighted sum of the corresponding value vectors. I absorb any dot-product scaling into the keys.</p>
+        <div class="equation">\[A_{ij}=\frac{e^{q_i^\top k_j}}{\sum_\ell e^{q_i^\top k_\ell}},
+          \qquad h_i=\sum_j A_{ij}v_j.\]</div>
+        <p>In ordinary attention, the visible letters can affect the keys as well as the values. Replacing B with C can therefore redistribute the weight on <em>every</em> site through the denominator. The Potts field above has a fixed coefficient for each position.</p>
+        <h3>Step 4. Separate position from content</h3>
+        <p>Look at the two places where \(a\) appears in Eq. (2). Let \(p_j\) encode position, \(E\) embed a letter and \(t_{\rm mask}\) stand for the missing token. The query at the gap, the key and the value are</p>
+        <div class="equation">\[\begin{aligned}
+          q_i&=Q(E t_{\rm mask}+p_i),\\
+          k_j&=K(aE s_j+p_j),\\
+          v_j&=V(E s_j+a p_j).
+        \end{aligned}\]</div>
+        <p>Set \(a=0\). The letter disappears from the key and the position disappears from the value. Set \(t_{\rm mask}=0\) so the query depends only on position and the value of the mask vanishes. With one-hot positions \(p_j\) and \(E=I_C\), we get the factored layer.</p>
+        <div class="equation">\[\begin{aligned}
+        q_i&=Qp_i,\quad k_j=Kp_j,\\
+        v_j&=Vs_j\quad(j\ne i),\quad v_i=0,\\
+        h_i(c)&=\sum_{j\ne i} A_{ij} V_{c x_j}.
+        \end{aligned}\]</div>
+        <p>We use the \(C\) components of \(h_i\) as logits. A second softmax gives the prediction \(\hat p_i(c)\). The first softmax distributes attention across \(L\) sites. The second distributes probability across \(C\) possible letters.</p>
+
+        <h3>Step 5. Match every term</h3>
+        <p>Compare \(h_i(c)\) with \(\beta f_i(c)\). A sufficient condition for equality is \(A_{ij}V=\beta J_{ij}U\) for every visible \(j\). Section V writes this correspondence as \(A=\beta J,\ V=U\). There’s a small but important detail when we implement it. A softmax row has to sum to one.</p>
+        <p>For our example divide every off-diagonal coupling by 4, leave the spare weight on the mask and multiply the values by \(4\beta\). The mask contributes zero. In row 2 the position scores \((\log 2,0,0)\) give precisely the weights we need.</p>
+        <div class="equation">\[\begin{aligned}
+          A_{2,:}&=(1/2,\ 1/4,\ 1/4),\quad V=4\beta U,\\
+          h_2&=\tfrac12 Ve_A+\tfrac14\,0+\tfrac14 Ve_B\\
+          &=\beta(2U_{:,A}+U_{:,B})\\
+          &=\beta(2.5,\ 2,\ 0.5)^\top.
+        \end{aligned}\]</div>
+        <p>So the attention calculation reproduces all three probabilities. The largest attention weight was 50%. The probability of the most likely letter is about 57.4%. They answer different questions.</p>
+        <p><a href="#mask">Return to the first experiment</a> and switch to exact matches. With the original visible letters, the logits become \((2,1,0)\) at \(\beta=1\). The position weights stay fixed.</p>
+        <details><summary>Which interaction matrices can one head represent this way?</summary>
+          <div class="details-body">
+            <p>For positive off-diagonal entries choose a single number \(b\) larger than every off-diagonal row sum. Set \(A_{ij}=J_{ij}/b\) off the diagonal, \(A_{ii}=1-\sum_{j\ne i}A_{ij}\), and \(V=b\beta U\). With enough position dimensions, \(Q=I_L\) and \(K_{ij}=\log A_{ij}\) realise these weights exactly.</p>
+            <p>Zero edges require a hard attention mask or a limit of scores going to minus infinity. A mixture of positive and negative couplings cannot generally be encoded by a single nonnegative attention row with one shared value matrix. If the diagonal is forbidden as well, a common rescaling works only when the row sums agree. A narrow query/key space can also restrict the score matrix.</p>
+            <p>Going the other way, arbitrary learned rows need not be compatible with one symmetric joint model. Here we started with symmetric couplings, so compatibility was built in. The construction concerns a single masked site at a time.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="learning" aria-labelledby="learning-title">
+      <div class="section-index">03 <span>/ THE INVERSE PROBLEM · SECTIONS IV–V</span></div>
+      <h2 id="learning-title">Can we learn the edges from the strings?</h2>
+      <div class="prose">
+        <p>So far we knew the interactions and predicted a letter. Now hide the interactions and give me complete strings instead. I’ll mask each position in turn and see how well my current guess predicts its true colour. This reverses the direction of the problem.</p>
+        <h3>Step 6. Turn prediction into a loss</h3>
+        <p>Suppose the full string was ABB. For the middle mask, the true label is B. Cross-entropy with a one-hot target keeps just the negative log probability of that letter.</p>
+        <div class="equation">\[\begin{aligned}
+        \ell_i&=-\sum_c s_{ic}\log \hat p_i(c)\\
+              &=-h_i(x_i)+\log\sum_c e^{h_i(c)},\\
+        \ell_2&=-\log(0.3482)\approx1.055\ \text{nats}.
+        \end{aligned}\]</div>
+        <p>Average this over \(M\) strings and \(L\) choices of the missing position. Use the same parameters \(\theta\) for every prediction. Picking one position uniformly for each string gives the same objective in expectation.</p>
+        <div class="equation">\[\begin{aligned}
+          \mathcal L_{\rm MLM}(\theta)
+          &=-\frac{1}{ML}\sum_{\mu=1}^M\sum_{i=1}^L
+          \log p_\theta(x_i^\mu\mid s_{-i}^\mu)\\
+          &=-\frac{1}{ML}\log\underbrace{\prod_{\mu,i}
+          p_\theta(x_i^\mu\mid s_{-i}^\mu)}_{\text{pseudo-likelihood}}.
+        \end{aligned}\]</div>
+        <p>The last step uses \(\log(ab)=\log a+\log b\). Each site conditions on all the others, so this product generally differs from a joint likelihood. A chain-rule factorisation would condition only on preceding sites. We can optimise the product above without computing the global partition function.</p>
+        <details><summary>Compute the full loss for ABB</summary>
+          <div class="details-body">
+            <p>At \(\beta=1\), write the logits in A, B, C order. In each row, select the probability of the letter that was actually hidden.</p>
+            <div class="equation">\[\begin{aligned}
+              \text{? B B}\quad &(1.5,3,1.5) &p_1(A)&\approx0.1543\\
+              \text{A ? B}\quad &(2.5,2,0.5) &p_2(B)&\approx0.3482\\
+              \text{A B ?}\quad &(1.5,1.5,0.5) &p_3(B)&\approx0.4223
+            \end{aligned}\]</div>
+            <p>For example, the first row sees B twice, with weights 2 and 1. Its field is three times the B column of \(U\). Divide \(e^{1.5}\) by \(2e^{1.5}+e^3\) to get the probability of A.</p>
+            <p>Multiplying the three probabilities gives a pseudo-likelihood of about \(0.02269\). Take the negative natural log and divide by three. We get \(1.262\) nats per mask, the same as averaging the individual losses \(1.869,\ 1.055,\ 0.862\). A nat is the unit of information when we use natural logs.</p>
+          </div>
+        </details>
+
+        <h3>Step 7. Differentiate one edge</h3>
+        <p>Keep \(U\) and \(\beta=1\) fixed. For the mask at site \(i\), changing \(J_{ij}\) changes logit \(c\) by \(U_{c x_j}\) per unit change. Differentiate the two terms in the loss separately.</p>
+        <div class="equation">\[\begin{aligned}
+          \frac{\partial \ell_i}{\partial J_{ij}}
+          &=-U_{x_i x_j}+\frac{\sum_c e^{h_i(c)}U_{c x_j}}{\sum_c e^{h_i(c)}}\\
+          &=\sum_c \hat p_i(c) U_{c x_j}-U_{x_i x_j}.
+        \end{aligned}\]</div>
+        <p>That’s predicted compatibility minus observed compatibility. In ABB the edge from site 1 to the gap gets \(0.5741+0.5(0.3482)-0.5\approx0.2482\). The gradient is positive, so this example pushes the weight <em>down</em>. The model relied too much on A. Since the edge is shared, masking site 1 also contributes to its update.</p>
+      </div>
+
+      <div class="lab" id="fit" aria-labelledby="fit-title" hidden>
+        <div class="lab-head">
+          <h3 id="fit-title">Recover three hidden couplings</h3>
+          <button type="button" id="fit-reset">Reset</button>
+        </div>
+        <div class="controls">
+          <label>Training sequences
+            <select id="size">
+              <option value="24">24 draws</option>
+              <option value="240" selected>240 draws</option>
+              <option value="2400">2,400 draws</option>
+              <option value="0">Exact population</option>
+            </select>
+          </label>
+          <button type="button" id="fit-draw">Draw a new sample</button>
+        </div>
+        <div class="edge-grid">
+          <div>Edge 1–2<output id="edge-0"></output><small>True value 2</small></div>
+          <div>Edge 1–3<output id="edge-1"></output><small>True value 1</small></div>
+          <div>Edge 2–3<output id="edge-2"></output><small>True value 1</small></div>
+        </div>
+        <div class="key"><span>Training loss</span><span>Population loss</span><span>Best population loss</span></div>
+        <svg id="fit-plot" role="img" aria-label="Average negative log probability against gradient step"></svg>
+        <label class="scrub" for="step">Step <output id="step-value" for="step"></output>
+          <input type="range" min="0" max="100" step="1" value="10" id="step">
+        </label>
+        <div class="actions">
+          <button type="button" id="start">Start at zero</button>
+          <button type="button" id="advance">One update →</button>
+          <button type="button" id="finish">Go to step 100</button>
+        </div>
+        <p class="status" id="fit-status" aria-live="polite"></p>
+        <p class="hint">The curves show the whole fit. Slide back to inspect an earlier step. Compare 24 draws with the exact population. The latter weights each string by its true probability.</p>
+      </div>
+
+      <div class="prose">
+        <p>At step zero all three couplings are zero, so every prediction is uniform. Both losses start at \(\log 3\approx1.099\). With 24 draws and the initial seed, the training loss drops below the best possible <em>population</em> loss. A small sample can be easier to predict than a fresh draw.</p>
+        <details><summary>How to reproduce the experiment and the 0.8465 reference line</summary>
+          <div class="details-body">
+            <p>This experiment starts from the original \(J,U,\beta=1\), independently of the first controls. It enumerates the 27 strings, computes their exact Boltzmann probabilities, then samples with replacement using seed 42. A new draw advances the seed. At fixed seed the smaller samples are prefixes of the larger one.</p>
+            <p>For each string, mask all three sites separately. Average the gradients over masks and strings. One update for each shared edge is \(J_{ij}\gets\max(0,J_{ij}-2\,\partial\mathcal L/\partial J_{ij})\). Here I fit the nonnegative interactions directly. This avoids optimising a particular factorisation into queries and keys.</p>
+            <p>The population loss uses all 27 strings, weighted by the original distribution. Plugging in the generating couplings \((2,1,1)\) gives 0.846458 nats per mask. This value is positive because the true distribution allows several completions.</p>
+          </div>
+        </details>
+        <h3>Why should the correct conditionals win?</h3>
+        <p>Let \(p^*\) be the true distribution of the missing letter in a fixed context. Add and subtract its own log probability inside the expectation.</p>
+        <div class="equation">\[\begin{aligned}
+        -\sum_c p^*_c\log \hat p_c
+          &= -\sum_c p^*_c\log p^*_c\\
+          &\quad+\sum_c p^*_c\log\frac{p^*_c}{\hat p_c}\\
+          &= H(p^*) + D_{\rm KL}(p^*\Vert\hat p).
+        \end{aligned}\]</div>
+        <p>The entropy is fixed and the KL divergence is nonnegative, with equality at the true conditional. Averaging over contexts preserves that minimum when the model can represent the truth. Parameter recovery needs identifiability too. Multiplying \(J\) by a positive constant and dividing \(U\) by it leaves every energy unchanged. Fixing \(U\) and \(\beta\) removes this ambiguity in the example.</p>
+        <aside class="margin-note"><strong>What the authors tested.</strong> In <a href="https://doi.org/10.1103/PhysRevResearch.6.023057">Figure 2 and Appendix A</a> the authors used 3,000 Gibbs-sampled sequences of length 20 with 20 colours. The factored head recovered the interaction pattern and approached the optimum faster than the vanilla models. Three vanilla layers improved prediction over one. A good prediction alone doesn’t identify a unique attention map. The small simulations here are separate teaching examples.</aside>
+      </div>
+    </section>
+
+    <aside class="wrap reading-fork">
+      <strong>Two ways to continue.</strong> For the effect of sample size, keep reading. For the effect of training time, jump to <a href="#simplicity">the second paper</a>. It picks up directly from the masked prediction problem.
+    </aside>
+
+    <section class="chapter wrap" id="gaussian" aria-labelledby="gaussian-title">
+      <div class="section-index">04 <span>/ THE GAUSSIAN MODEL · EQS. 6–8</span></div>
+      <h2 id="gaussian-title">Why can more data make prediction worse?</h2>
+      <div class="prose">
+        <p>Here the paper changes the question. We know which conditional we want. How well can we estimate it with a finite training set? Section VI introduces the mean spin, or magnetisation, \(m_i=\langle s_i\rangle\). Averages can vary continuously even when individual spins take discrete values. The authors use a Gaussian model for continuous coordinates to make an analytical learning curve possible.</p>
+        <p>This changes what we predict. We hide one fixed coordinate and predict a real number using squared error. The fitted row can now have signed coefficients. The equivalence between the two softmax calculations above concerns the discrete setting.</p>
+        <h3>Step 8. Read a regression problem out of a Gaussian</h3>
+        <p>Call the visible coordinates \(x\in\mathbb R^{L-1}\) and put the missing coordinate \(y\) last. Their joint mean is zero. Write the precision matrix, the inverse of the covariance, in blocks.</p>
+        <div class="equation">\[H=\nu I+\frac{\Omega}{\sqrt L}
+          =\begin{pmatrix}K&j/\sqrt L\\j^\top/\sqrt L&h\end{pmatrix}.\]</div>
+        <p>The paper takes a symmetric Gaussian random matrix \(\Omega\) and \(\nu&gt;2\) to shift its limiting spectrum above zero. The scalar \(h\) is the precision on the masked diagonal. As \(L\) grows, \(h\) approaches \(\nu\). For a finite matrix we keep its actual value.</p>
+        <p>The Gaussian density contains \(\exp[-(x,y)^\top H(x,y)/2]\), with the coordinates stacked as a column. Hold \(x\) fixed, discard everything independent of \(y\), and complete the square.</p>
+        <div class="equation">\[\begin{aligned}
+        \log p(y\mid x)&=\mathrm{const}(x)-\tfrac h2 y^2-\frac{y\,j^\top x}{\sqrt L}\\
+        &=\mathrm{const}'(x)-\frac h2\left(y+\frac{j^\top x}{h\sqrt L}\right)^2.
+        \end{aligned}\]</div>
+        <p>Read off the centre and variance of the Gaussian. If \(t=-j/h\) is the true regression vector, then</p>
+        <div class="equation">\[y=\frac{t^\top x}{\sqrt L}+\varepsilon,\quad
+          \varepsilon\sim\mathcal N(0,\sigma^2),\quad \sigma^2=1/h.\]</div>
+        <p>At fixed \(H\), the residual is independent of \(x\). Its variance is set by the same precision matrix that generated the inputs. Even a predictor that knows \(t\) will make errors.</p>
+        <details><summary>Try it by hand with two variables</summary>
+          <div class="details-body">
+            <p>Take a fixed precision matrix and invert it to find the covariance.</p>
+            <div class="equation">\[H=\begin{pmatrix}2&-1\\-1&2\end{pmatrix},\qquad
+              H^{-1}=\frac13\begin{pmatrix}2&1\\1&2\end{pmatrix}.\]</div>
+            <p>Before seeing \(x\), our best guess for \(y\) is its mean, zero. Its mean squared error is the bottom right entry of \(H^{-1}\), or \(2/3\). Now reveal \(x\). The terms containing \(y\) in the log density are</p>
+            <div class="equation">\[-y^2+xy=-(y-x/2)^2+x^2/4.\]</div>
+            <p>The last term is constant once \(x\) is known. Compare the square with \(-(y-\mu)^2/(2\sigma^2)\). The best guess is now \(x/2\) and its error variance is \(1/2\). Observing \(x\) has removed \(2/3-1/2=1/6\) of the mean squared error. The remaining \(1/2\) is the noise floor.</p>
+          </div>
+        </details>
+
+        <h3>Step 9. Fit one row</h3>
+        <p>Stack the \(M\) training inputs in a matrix \(X\) with rows \(x_\mu^\top/\sqrt L\). Write \(Y\) for the corresponding targets. Ridge regression penalises large coefficients. Differentiate, set the gradient to zero and solve.</p>
+        <div class="equation">\[\begin{aligned}
+          F(w)&=\tfrac12\|Y-Xw\|^2+\tfrac\lambda2\|w\|^2,\\
+          0&=X^\top(X\hat w-Y)+\lambda\hat w,\\
+          (X^\top X+\lambda I)\hat w&=X^\top Y.
+        \end{aligned}\]</div>
+        <p>I use the \(1/\sqrt L\) convention of Appendix B. For unscaled inputs the coefficients are \(b=\hat w/\sqrt L\) and the penalty on \(b\) is \(L\lambda\) when the loss is a sum. The browser solves this last system by Cholesky factorisation.</p>
+        <h3>Step 10. Separate noise, signal and alignment</h3>
+        <p>For a fresh pair, expand the squared prediction error. The cross term vanishes because the noise has mean zero and is independent of the visible coordinates. Let \(\Sigma=\mathbb E[xx^\top\mid H]\), the visible block of \(H^{-1}\).</p>
+        <div class="equation">\[\begin{aligned}
+          E_{\rm test}&=\mathbb E\left[\left(\varepsilon+\frac{(t-\hat w)^\top x}{\sqrt L}\right)^2\right]\\
+          &=\sigma^2+\frac{(t-\hat w)^\top\Sigma(t-\hat w)}{L}\\
+          &=\sigma^2+\rho+q-2r.
+        \end{aligned}\]</div>
+        <div class="equation">\[\rho=\frac{t^\top\Sigma t}{L},\qquad q=\frac{\hat w^\top\Sigma\hat w}{L},
+          \qquad r=\frac{t^\top\Sigma\hat w}{L}.\]</div>
+        <p>Think of \(\rho\) as the variance of the predictable part of the target, \(q\) as the variance of our prediction and \(r\) as their covariance. These are the overlaps in Eqs. (7–8), with the sign absorbed into \(t\). If \(\hat w=t\), then \(q=r=\rho\) and only the noise floor remains. If \(\hat w=0\), we pay \(\rho\) on top of it.</p>
+      </div>
+
+      <div class="lab" id="ridge" aria-labelledby="ridge-title" hidden>
+        <div class="lab-head"><h3 id="ridge-title">Find the interpolation peak</h3><button type="button" id="ridge-reset">Reset</button></div>
+        <div class="controls">
+          <label>Ridge penalty λ
+            <select id="lambda"><option>0.001</option><option selected>0.01</option><option>0.1</option><option>1</option></select>
+          </label>
+          <button id="redraw" type="button">Draw new datasets</button>
+        </div>
+        <div class="key"><span>Training MSE</span><span>Test MSE</span><span>Noise floor</span></div>
+        <svg id="ridge-plot" role="img" aria-label="Training and test mean squared errors as the number of examples increases"></svg>
+        <label class="scrub" for="examples">Examples <output id="sample-value" for="examples"></output>
+          <input type="range" id="examples" min="0" value="7" step="1">
+        </label>
+        <p id="ridge-status" class="status" aria-live="polite"></p>
+        <p class="hint">The vertical dashed line marks 24 visible coordinates. Follow the orange curve as the sample size crosses that line. Raise λ without changing the draws and watch the peak shrink. The vertical scale adjusts to the data.</p>
+        <details><summary>Simulation settings and exact values</summary>
+          <div class="details-body">
+            <p>Each curve averages 24 independent problems with \(L=25,\ \nu=3\). Entries above the diagonal of \(\Omega\) are independent standard normals, mirrored below it. Diagonal entries have variance 2. We discard any draw with nonpositive precision eigenvalues. The seed starts at 42.</p>
+            <p>For \(H=CC^\top\), solve \(C^\top m=z\) for a standard normal vector \(z\). This gives \(m\) covariance \(H^{-1}\). At increasing sample sizes we keep the earlier rows and add new ones. The training curve excludes the penalty. For each fitted vector we compute the population error directly as \(a^\top H^{-1}a\) with \(a=(-\hat w/\sqrt L,1)\). This is the variance of the prediction residual.</p>
+            <table><caption id="ridge-caption"></caption><thead><tr><th>M</th><th>M/L</th><th>Train</th><th>Test</th></tr></thead><tbody id="ridge-values"></tbody></table>
+          </div>
+        </details>
+      </div>
+      <div class="prose">
+        <p>To see why the peak appears, take a singular direction of \(X\) with singular value \(s\). The ridge solution multiplies the corresponding target component by \(s/(s^2+\lambda)\). For tiny \(\lambda\) this behaves like \(1/s\) until \(s\) becomes very small. A weakly constrained direction can amplify noise enormously.</p>
+        <p>At \(M=L-1\) the design is square. With continuous Gaussian data and no regularisation, it can almost surely fit arbitrary targets exactly there. Some singular values can be very small. More rows eventually constrain those directions, so test error falls. In the large-system limit \((L-1)/L\to1\), which explains the location \(\alpha=M/L\approx1\).</p>
+        <p>Compare the two panels of <a href="https://doi.org/10.1103/PhysRevResearch.6.023057">Figure 3</a>. The left panel is the Gaussian regression experiment. On the right, the discrete classification peak occurs later, near a separability threshold. The two peaks need not coincide. Our browser curve is a finite simulation of the Gaussian setting.</p>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="replicas" aria-labelledby="replicas-title">
+      <div class="section-index">05 <span>/ THE HIGH-DIMENSIONAL LIMIT · APPENDIX B</span></div>
+      <h2 id="replicas-title">What the replicas are doing</h2>
+      <div class="prose">
+        <p>Step 10 gives the error once we have fitted a particular \(w\). The harder question is what \(q\) and \(r\) typically become <em>before we see the training set</em>, when \(M,L\) grow together at fixed \(\alpha=M/L\). To see how the authors reduce this to a few scalars, imagine several learners seeing the very same noisy examples.</p>
+        <p>Below is a derivation for the Gaussian ridge problem with the scaling above. I condition on \(H\) and keep the teacher vector \(t\) explicit. This makes the covariance dependence visible. I use \(\tau\) for the inverse temperature of the optimisation problem, separate from the Potts temperature in the first experiment.</p>
+
+        <details>
+          <summary>11. Replace the optimum with a low-temperature average</summary>
+          <div class="details-body">
+            <p>Assign a density proportional to \(e^{-\tau F(w)}\) to the weights for a fixed training set \(\mathcal D\). Its normalising constant is</p>
+            <div class="equation">\[Z_\tau(\mathcal D)=\int e^{-\tau F(w)}\,dw.\]</div>
+            <p>Complete the square around the ridge solution to obtain \(F(w)=F(\hat w)+(w-\hat w)^\top(X^\top X+\lambda I)(w-\hat w)/2\). For positive \(\lambda\), the Gaussian over weights has mean \(\hat w\) and covariance \((X^\top X+\lambda I)^{-1}/\tau\). It concentrates at the optimum as \(\tau\) increases.</p>
+            <p>The typical optimum is related to the average of \(\log Z_\tau\). Use \(Z^n=e^{n\log Z}=1+n\log Z+O(n^2)\), so formally</p>
+            <div class="equation">\[\mathbb E\log Z_\tau=\lim_{n\to0}\frac{\log\mathbb E[Z_\tau^n]}{n}.\]</div>
+            <p>For a positive integer \(n\), the power is an integral over \(n\) copies \(w_1,\dots,w_n\). The datasets are shared, so the expectation couples the copies. Continuing from integer \(n\) to zero and exchanging the large-system and replica limits are formal steps of the replica method.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>12. Average one example and recover the energy term</summary>
+          <div class="details-body">
+            <p>For one example define \(u_a=y-w_a^\top x/\sqrt L\). All copies share the same noise. With \(q_{ab}=w_a^\top\Sigma w_b/L\) and \(r_a=t^\top\Sigma w_a/L\), expanding the product gives</p>
+            <div class="equation">\[R_{ab}=\mathbb E[u_a u_b]=\sigma^2+\rho-r_a-r_b+q_{ab}.\]</div>
+            <p>The residual vector is Gaussian. Diagonalise its covariance \(R\). Each independent standard normal integral contributes \((1+\tau\lambda_j(R))^{-1/2}\). Multiplying them gives</p>
+            <div class="equation">\[\mathbb E\,e^{-\tau\|u\|^2/2}=\det(I_n+\tau R)^{-1/2}.\]</div>
+            <p>Assume replica symmetry. Set \(r_a=r\), the diagonal of \(q_{ab}\) to \(q_{\rm self}\) and all off-diagonal entries to \(q\). Define \(\chi=\tau(q_{\rm self}-q)\) and \(E=\sigma^2+\rho+q-2r\). Then \(R=(\chi/\tau)I_n+E\mathbf1\mathbf1^\top\).</p>
+            <p>The all-ones vector is the one special direction. Its eigenvalue in \(I_n+\tau R\) is \(1+\chi+n\tau E\). The other \(n-1\) eigenvalues are \(1+\chi\). Therefore</p>
+            <div class="equation">\[\begin{aligned}
+              \log\det(I_n+\tau R)&=n\log(1+\chi)\\
+                &\quad+\log\left(1+\frac{n\tau E}{1+\chi}\right).
+            \end{aligned}\]</div>
+            <p>There are \(M\) independent rows. Multiply by \(-M/2\), divide by \(n\tau L\), take \(n\to0\) first, then \(\tau\to\infty\) with finite \(\chi\). The log term divided by \(\tau\) disappears. The surviving contribution is \(-\alpha E/[2(1+\chi)]\), the sample term of Eqs. (9) and (11).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>13. Integrate the weights and differentiate the scalar objective</summary>
+          <div class="details-body">
+            <p>Enforce the definitions of the overlaps with conjugate variables. I call them \(d,k,c\) and use the sign convention where \(c\) couples the learner directly to \(t\). Write \(\langle B\rangle=\operatorname{tr}(B)/L\), \(T(B)=t^\top B t/L\) and \(D=\lambda I+d\Sigma\).</p>
+            <p>Here is the algebra behind the weight integral. Add zero in the form of constraints. For each copy the self-overlap constraint contributes \(d(q_{\rm self}-q_{aa})/2\) and the alignment constraint contributes \(-c(r-r_a)\). For the shared term subtract \(\tau k/2\) times the sum over all pairs of the differences between imposed and actual overlaps. After dividing by the number of copies, its constant part is \(-\tau k(q_{\rm self}-q+nq)/2\), which tends to \(-k\chi/2\).</p>
+            <p>The remaining positive quadratic in the sum of the weights can be linearised using \(\mathbb E_z e^{v^\top z}=e^{\|v\|^2/2}\) with a standard Gaussian \(z\). Take \(v=\tau\sqrt{k/L}\,\Sigma^{1/2}\sum_a w_a\). The effective field for each copy becomes \(b=c\Sigma t+\sqrt{k}\,\Sigma^{1/2}z\).</p>
+            <p>At zero temperature the single-copy integral contributes the maximum of \(b^\top w-w^\top D w/2\), divided by \(L\). Setting \(Dw=b\) gives \(b^\top D^{-1}b/(2L)\). Average over \(z\). The cross term vanishes and \(\mathbb E[zz^\top]=I\), giving the two terms in the second line below.</p>
+            <div class="equation">\[\begin{aligned}
+              \Phi&=\tfrac12(dq-k\chi)-cr-\frac{\alpha E}{2(1+\chi)}\\
+              &\quad+\tfrac12 c^2 T(\Sigma^2D^{-1})+\tfrac12 k\langle\Sigma D^{-1}\rangle.
+            \end{aligned}\]</div>
+            <p>Stationarity in \(q,r,\chi\) gives the first line below. Stationarity in \(k,c,d\) gives the rest. The useful derivative is \(\partial_dD^{-1}=-\Sigma D^{-2}\), since \(D\) commutes with \(\Sigma\).</p>
+            <div class="equation">\[\begin{aligned}
+            d=c&=\frac{\alpha}{1+\chi},\qquad k=\frac{\alpha E}{(1+\chi)^2},\\
+            \chi&=\langle\Sigma D^{-1}\rangle,\\
+            r&=c\,T(\Sigma^2D^{-1}),\\
+            q&=c^2 T(\Sigma^3D^{-2})+k\langle\Sigma^2D^{-2}\rangle.
+            \end{aligned}\]</div>
+            <p>This is a fixed-teacher version of the saddle-point calculation. A trace replacement \(T(B)\simeq\langle B\rangle/\nu^2\) needs an isotropic teacher independent of the matrix in the quadratic form, or another justification. In the joint Gaussian example \(\Sigma=(K-jj^\top/(hL))^{-1}\) depends on the same row as \(t\). Keeping \(T\) explicit avoids making that substitution.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>14. Eliminate the overlaps and check the large-data limit</summary>
+          <div class="details-body">
+            <p>Use \(c=d\) and \(I-d\Sigma D^{-1}=\lambda D^{-1}\) to combine the teacher terms in \(\rho+q-2r\). They give \(T(\Sigma(I-d\Sigma D^{-1})^2)=\lambda^2 T(\Sigma D^{-2})\). Insert \(k\) and collect the factors of \(E\).</p>
+            <div class="equation">\[E=\frac{\sigma^2+\lambda^2 T(\Sigma D^{-2})}
+              {1-\dfrac{\alpha}{(1+\chi)^2}\langle\Sigma^2 D^{-2}\rangle}.\]</div>
+            <p>To evaluate this expression, first solve \(\chi=\langle\Sigma(\lambda I+\alpha\Sigma/(1+\chi))^{-1}\rangle\). If \(\alpha=0\), \(D=\lambda I\), so the formula gives \(\sigma^2+\rho\), the error of the zero predictor.</p>
+            <p>For a full-rank, well-conditioned covariance, \(\alpha&gt;1\) and \(\lambda\downarrow0\), \(D\to d\Sigma\). Since \((L-1)/L\to1\), we have \(\chi=1/d=(1+\chi)/\alpha\), giving \(\chi=1/(\alpha-1)\). The denominator becomes \(1-1/\alpha\) and the bias term vanishes.</p>
+            <div class="equation">\[E=\sigma^2\frac{\alpha}{\alpha-1},\qquad E-\sigma^2=\frac{\sigma^2}{\alpha-1}.\]</div>
+            <p>The divergence as \(\alpha\downarrow1\) explains why small ridge makes the peak so pronounced. For large \(\alpha\), total MSE tends to the noise floor. The excess MSE scales as \(1/\alpha\), and its square root scales as \(1/\sqrt\alpha\). Keeping these quantities separate matters when reading power laws. For an independent ridge formulation, compare <a href="https://arxiv.org/pdf/2210.08571#page=6">Cheng and Montanari, Eqs. (7–10)</a>.</p>
+          </div>
+        </details>
+        <p>My check at the end is to ask what is being averaged. First we sum over letters to predict one gap. Then we average losses over gaps and sequences to fit the couplings. Finally we average over possible training sets to understand generalisation. Only the last question needed the replica calculation.</p>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="simplicity" aria-labelledby="simplicity-title">
+      <div class="section-index">06 <span>/ PAPER II · NEURIPS 2024</span></div>
+      <h2 id="simplicity-title">Which interactions does a transformer learn first?</h2>
+      <div class="prose">
+        <p>In <a href="https://arxiv.org/abs/2410.19637">A distributional simplicity bias in the learning dynamics of transformers</a>, the same four authors turn the Potts model into a way of probing a transformer during training. All equation and figure numbers from here on refer to this second paper.</p>
+        <p>Go back to <strong>A ? B</strong>. In our first model, changing A to C shifts the log odds of B versus A by the same amount whatever is on the right. Imagine instead that the change <em>helps</em> when the right letter is A and <em>hurts</em> when it’s B. Now the two clues have to be read together.</p>
+        <p>The word <em>distributional</em> matters. We will measure complexity by how many positions enter one interaction in the distribution of sequences. Two distant words can form a pair. Three adjacent words can carry a three-way interaction. Distance and interaction order answer different questions.</p>
+        <nav class="chapter-nav" aria-label="Second paper shortcuts">
+          <a href="#order">Count the sites</a>
+          <a href="#clone-lab">Run the experiment</a>
+          <a href="#clones">Read the figures</a>
+          <a href="#paper-two">Paper and code</a>
+        </nav>
+
+        <h3>Step 15. Find the term a pair model misses</h3>
+        <p>Call the neighbours \(x,z\) and compare candidate letters B and A. In the softmax ratio the denominator cancels. Equation (1) is the same additive field we derived in <a href="#attention">Step 5</a>. Group the two contributions by position.</p>
+        <div class="equation">\[\begin{aligned}
+          g(x,z)&=\log\frac{P(B\mid x,z)}{P(A\mid x,z)}\\
+          &=h(B)-h(A)\\
+          &=f(x)+k(z),\\
+          g(x',z)-g(x,z)&=f(x')-f(x).
+        \end{aligned}\]</div>
+        <p>The last line has lost \(z\). With the <a href="#energy">original matrices</a> and \(\beta=1\), \(f(A)=2(0.5-1)=-1\) and \(f(C)=2(0.5-0)=1\). Switching the left letter from A to C always raises the log odds by 2. This is a useful diagnostic because even an additive logit can give nonlinear <em>probabilities</em> after softmax.</p>
+        <p>Let the two neighbours now be signs, each either \(+1\) or \(-1\). If \(g(x,z)=xz\), flipping \(x\) from negative to positive changes \(g\) by \(2z\). The effect switches sign when \(z\) does. In a joint model the corresponding interaction also involves the missing sign \(y\). That makes three positions.</p>
+        <details><summary>From the three-body energy to Eq. (4)</summary>
+          <div class="details-body">
+            <p>Count each triple once, absorb the temperature into a coefficient \(K\), and take an energy term \(-Kyxz\). At fixed \(x,z\) the two scores are \(Kxz\) and \(-Kxz\). Their difference is \(2Kxz\), so \(K=1/2\) gives the example above.</p>
+            <p>For a larger vocabulary, replace the sign product by a table \(U_{c\,x_j\,x_k}\). Each triple touching the mask contributes \(J_{ijk}U_{c\,x_j\,x_k}\) to the logit for \(c\). In the paper’s symmetric sum the masked token can occupy any of three slots. Grouping those equal contributions explains the factor 3 in Eq. (4). Here signs and counting factors are included in the coefficients.</p>
+          </div>
+        </details>
+
+        <h3>Step 16. Make a product by squaring a sum</h3>
+        <p>The first factored layer mixes the visible tokens with weights that depend only on position. At one hidden unit call the result \(v=px+qz\). Square it before sending it through the next layer.</p>
+        <div class="equation">\[v^2=p^2x^2+2pq\,xz+q^2z^2.\]</div>
+        <p>There’s our product. The squares of the individual signs equal one, so only the middle term depends on both neighbours. A skip connection also passes the original input on to the next layer. This keeps the short route for learning pairs.</p>
+        <details><summary>Expand the matrix expression in Eq. (3)</summary>
+          <div class="details-body">
+            <p>With tokens in the rows of \(S\), write a factored layer as \(F_\ell(S)=A_\ell S V_\ell^\top\). Square elements individually. The two-layer output is</p>
+            <div class="equation">\[\begin{aligned}
+              H&=F_2(S+F_1(S)^{\odot 2})\\
+               &=F_2(S)+F_2(F_1(S)^{\odot 2}).
+            \end{aligned}\]</div>
+            <p>In the second term pick input positions \(k,l\) and token features \(\gamma,\mu\). Expand the square and sum over the hidden position \(j\) and feature \(\beta\). The coefficient of \(S_{k\gamma}S_{l\mu}\) in the score at site \(i\) for candidate \(c\) factors into two parts.</p>
+            <div class="equation">\[\begin{aligned}
+              \tilde J_{ikl}&=\sum_j A_{2,ij}A_{1,jk}A_{1,jl},\\
+              \tilde U_{c\gamma\mu}&=\sum_\beta V_{2,c\beta}V_{1,\beta\gamma}V_{1,\beta\mu}.
+            \end{aligned}\]</div>
+            <p>Multiply these two expressions to get the coefficient. Their factorisation is a constraint. Having room for a three-site term does not guarantee that any desired tensor will fit.</p>
+          </div>
+        </details>
+        <p>Each linear map preserves the upper bound on degree. Each square doubles it. With \(n\) layers there are \(n-1\) squares. One more token enters when we score the candidate at the mask.</p>
+        <div class="equation">\[\begin{aligned}
+          d_1&=1,\quad d_{n+1}=2d_n,\\
+          \text{logit degree}&\le 2^{n-1},\\
+          \text{interaction order}&\le 2^{n-1}+1.
+        \end{aligned}\]</div>
+      </div>
+
+      <div class="lab" id="order" aria-labelledby="order-title" hidden>
+        <div class="lab-head"><h3 id="order-title">How many positions can one term involve?</h3></div>
+        <label class="scrub" for="depth">Factored layers <output id="depth-value" for="depth"></output>
+          <input type="range" min="1" max="6" step="1" value="2" id="depth">
+        </label>
+        <div id="order-sites" aria-hidden="true"></div>
+        <p id="order-status" class="status" aria-live="polite"></p>
+        <p class="hint">Each green square stands for a visible factor. The question mark is the missing site. Try the depths used for TinyStories, 2, 4 and 6.</p>
+      </div>
+      <div class="prose">
+        <p>For two, four and six layers the ceilings are 3, 9 and 33. A repeated position can lower the count, and a sequence of length \(L\) only has \(L\) sites. A pairwise model can still produce correlations across many sites, for example along a chain of interacting neighbours.</p>
+        <details><summary>Why does Appendix A.2 say \(n+1\)?</summary>
+          <div class="details-body">
+            <p>That line conflicts with Section 2 and the depths reported in Section 4. Squaring a quadratic can already give a quartic, so three layers allow five sites. I follow the expansion above. The bound applies to the polynomial architecture. Appendix A.2 also reports layer normalisation for the text experiments. Its input-dependent rescaling falls outside this degree count, so I treat the clone orders as labels for the construction.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="dynamics" aria-labelledby="dynamics-title">
+      <div class="section-index">07 <span>/ LEARNING IN TIME · FIG. 2 AND EQS. 7–13</span></div>
+      <h2 id="dynamics-title">Why might the pair be learnt first?</h2>
+      <div class="prose">
+        <p>In <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/ae6c81a39079ddeb88b034b6ef18c7fe-Paper-Conference.pdf#page=5">Figure 2b</a> the authors train on 25,600 synthetic sequences with interactions up to order four. Follow the three-layer model. Its loss pauses near the best pairwise fit, then near the best three-body fit, then reaches the four-body reference. It already had the capacity for all three at the very first step.</p>
+        <p>Panel c measures how far each layer’s weights have moved from their initial values. The last layer moves substantially first, followed by the middle layer and finally the input layer. All three are being updated the whole time. Let’s see how different speeds can arise.</p>
+
+        <h3>Step 17. Differentiate the two routes to a prediction</h3>
+        <p>Section 3.1 makes the problem small enough to solve on paper. Use scalar inputs \(X\), always hide the same target \(y\) and minimise half the squared error. Write \(B\) for the first layer and \(v\) for the output row. In Eq. (7), the skip connection and the squared branch meet just before the readout.</p>
+        <div class="equation">\[\begin{aligned}
+          \lambda_j&=\sum_k B_{jk}X_k,\\
+          \hat y&=\sum_j v_j(X_j+\lambda_j^2),\\
+          e&=y-\hat y,\qquad \ell=e^2/2.
+        \end{aligned}\]</div>
+        <p>For any weight \(\theta\), downhill motion is \(-\partial_\theta\ell=e\,\partial_\theta\hat y\). For \(v_j\) read off its coefficient. For \(B_{jk}\) go through the square, picking up \(2\lambda_j\), then through the weighted sum, picking up \(X_k\). Average over the data to get the gradient flow.</p>
+        <div class="equation">\[\begin{aligned}
+          \dot v_j&=\mathbb E[e(X_j+\lambda_j^2)],\\
+          \dot B_{jk}&=2v_j\,\mathbb E[e\lambda_j X_k].
+        \end{aligned}\]</div>
+        <p>When both layers are small, the output row can move immediately through \(\mathbb E[yX_j]\). The first layer needs both a nonzero readout and a nonzero hidden response. If \(B\) starts <em>exactly</em> at zero it stays there. A tiny initial perturbation can make a large difference.</p>
+        <details><summary>How the Gaussian case connects to the first paper</summary>
+          <div class="details-body">
+            <p>For centred jointly Gaussian inputs and target, write the prediction as a linear term \(v^\top X\) plus the quadratic term \(Q=\sum_j v_j\lambda_j^2\). The cross term \(\mathbb E[(y-v^\top X)Q]\) is zero because every third moment vanishes. The quadratic branch therefore adds \(\mathbb E[Q^2]/2\) to the expected loss.</p>
+            <p>With \(B=0\), put \(C=\mathbb E[XX^\top]\) and \(h=\mathbb E[Xy]\). Equation (12) reads \(\dot v=h-Cv\). Subtract the fixed point \(v_*=C^{-1}h\) and solve the resulting linear equation.</p>
+            <div class="equation">\[v(t)=v_*+e^{-Ct}(v(0)-v_*).\]</div>
+            <p>If \(C\) is positive definite, each eigenmode decays at its own rate. The limit gives the conditional mean from <a href="#gaussian">Step 8</a>. With a different data law, linearising the first-layer update around zero instead brings in the matrix \(\mathbb E[(y-v^\top X)XX^\top]\). This is where third moments enter Eq. (13). A growing direction depends on those moments and the readout.</p>
+          </div>
+        </details>
+
+        <h3>Step 18. Build two worlds with identical pairs</h3>
+        <p>Here is my small experiment based on Eq. (7). Draw \(x,z\) independently as fair signs. Draw a third sign \(y\) whose conditional mean is \(m_b(x,z)\). Fix the pair coefficient \(a=1/4\). Since \(y\) takes only two values, its mean determines its probabilities completely.</p>
+        <div class="equation">\[\begin{aligned}
+          m_b(x,z)&=a(x-z)+b\,xz,\\
+          P_b(y=+1\mid x,z)&=\tfrac12(1+m_b(x,z)),\\
+          P_b(x,z,y)&=\tfrac18(1+y\,m_b(x,z)).
+        \end{aligned}\]</div>
+        <p>Call \(P_b\) the original and \(P_0\) the pair clone. Sum over any one sign and the term \(bxyz\) cancels. All three pair distributions match exactly. Yet if \(x=z=+1\) and \(b=0.4\), the chance of \(y=+1\) is 70% in the original and 50% in the clone.</p>
+        <details><summary>Check the marginals and the three-way signal</summary>
+          <div class="details-body">
+            <p>Sum the joint law over \(z\). Terms proportional to \(z\) cancel, while the other two appear twice. Repeat for the other signs.</p>
+            <div class="equation">\[\begin{aligned}
+              P_b(x,y)&=(1+a\,xy)/4,\\
+              P_b(z,y)&=(1-a\,zy)/4,\\
+              P_b(x,z)&=1/4.
+            \end{aligned}\]</div>
+            <p>Multiply the conditional mean by \(xz\) and average. The linear part vanishes and \((xz)^2=1\), so \(\mathbb E_b[xyz]=b\). This third moment is a convenient test in this example. In general a moment and an energy coefficient are different quantities.</p>
+            <p>Why call \(P_0\) pairwise? It is unchanged when all three signs flip. Its log probability shares this symmetry. Of the eight possible sign monomials, only the constant and the three pair products survive that flip.</p>
+            <p>For \(b=0.4\), check the log odds of \(y=+1\) against \(y=-1\). When \(z=+1\), flipping \(x\) from negative to positive takes the probability from 0.05 to 0.70. When \(z=-1\), the same flip takes it from 0.70 to 0.55. The direction reverses. That rules out additive log odds by Step 15.</p>
+          </div>
+        </details>
+        <p>Train one predictor on \(P_b\). At each step evaluate that same predictor on both laws. The two hidden units start with rows \((u,u)\) and \((u,-u)\), the readout with \((w,-w)\). Substituting these into Eq. (7) gives</p>
+        <div class="equation">\[\begin{aligned}
+          \hat y&=w(x-z)\\
+            &\quad +wu^2[(x+z)^2-(x-z)^2]\\
+            &=w(x-z)+\underbrace{4wu^2}_{c}\,xz.
+        \end{aligned}\]</div>
+        <p>Watch \(w\) approach the pair coefficient \(a\) and \(c\) approach the three-way coefficient \(b\). Before moving the slider, try to predict when the two errors will separate.</p>
+      </div>
+
+      <div class="lab" id="clone-lab" aria-labelledby="clone-title" hidden>
+        <div class="lab-head"><h3 id="clone-title">One learner, two test distributions</h3><button type="button" id="clone-reset">Reset</button></div>
+        <div class="controls">
+          <label>Three-way signal b
+            <select id="triple"><option>0</option><option>0.2</option><option selected>0.4</option></select>
+          </label>
+          <label>Initial hidden weight u
+            <select id="initial-u"><option>0</option><option selected>0.01</option><option>0.1</option></select>
+          </label>
+        </div>
+        <div class="edge-grid">
+          <div>Pair w<output id="pair-w"></output><small>Goal 0.25</small></div>
+          <div>Hidden u<output id="hidden-u"></output><small>First layer</small></div>
+          <div>Triple c<output id="triple-c"></output><small id="triple-goal"></small></div>
+        </div>
+        <div class="key"><span>Original MSE</span><span>Pair clone MSE</span><span>Best pair fit</span></div>
+        <svg id="clone-plot" role="img" aria-label="Mean squared error on the original distribution and on its pair clone at each training step"></svg>
+        <label class="scrub" for="clone-step">Step <output id="clone-step-value" for="clone-step"></output>
+          <input type="range" min="0" max="400" value="50" id="clone-step">
+        </label>
+        <div class="actions" id="checkpoints" aria-label="Jump to a training step">
+          <button type="button" data-step="0">Start</button>
+          <button type="button" data-step="50">Step 50</button>
+          <button type="button" data-step="200">Step 200</button>
+          <button type="button" data-step="400">Step 400</button>
+        </div>
+        <p class="status" id="clone-status" aria-live="polite"></p>
+        <p class="hint" id="clone-hint"></p>
+        <details><summary>Inspect all four contexts at this step</summary>
+          <div class="details-body">
+            <p>The table gives the chance of a positive target for each pair of visible signs. Convert the prediction to a probability using \((1+\hat y)/2\).</p>
+            <table><caption>Probability of y = +1</caption>
+              <thead><tr><th>x</th><th>z</th><th>Original</th><th>Pair clone</th><th>Learner</th></tr></thead>
+              <tbody id="clone-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <div class="prose">
+        <h3>Step 19. Explain the gap between the curves</h3>
+        <p>Use the default settings. At step 50 the model has \(w\approx0.249\) and \(c\approx0.0005\). It has almost solved the pair problem. By step 400, \(c\approx0.397\). The original error has fallen to about 0.715 while the clone error has risen to 1.033. What changed?</p>
+        <p>Expand the mean squared error. The two features \(x-z\) and \(xz\) have zero cross moment and second moments 2 and 1. Also \(\mathbb E[y^2]=1\). Substitute the true correlations with \(y\).</p>
+        <div class="equation">\[\begin{aligned}
+          R_b&=1-4aw-2bc+2w^2+c^2,\\
+          R_0&=1-4aw+2w^2+c^2,\\
+          R_0-R_b&=2bc.
+        \end{aligned}\]</div>
+        <p>The best pair fit has \(w=a,\ c=0\) and error \(1-2a^2=0.875\) on both distributions. Learning \(c=b\) reduces the original error by \(b^2\) and adds \(b^2\) to the clone error. The learner is using a clue that is absent from the clone. There is no sampling noise here. A flat or worsening clone curve can coexist with genuine progress.</p>
+        <details><summary>Reproduce the 400 updates by hand or in code</summary>
+          <div class="details-body">
+            <p>Use the expected gradient of half the original MSE with step size \(0.1\), starting with \(w=0\). The symmetry of the two rows is preserved when each weight gets its own gradient. For the first output weight the feature is \(x+u^2(x+z)^2\). For the first hidden weight it is \(2wu(x+z)x\). Multiply each by \(e\) and average.</p>
+            <div class="equation">\[\begin{aligned}
+              \mathbb E[e]&=0,\quad\mathbb E[ex]=a-w,\\
+              \mathbb E[exz]&=b-c,\\
+              \Delta w&=0.1[(a-w)+2u^2(b-c)],\\
+              \Delta u&=0.1[2wu(b-c)].
+            \end{aligned}\]</div>
+            <p>Compute both increments with the old weights, add them simultaneously and recalculate \(c=4wu^2\). At the first step \(u\) stays at 0.01 and \(w\) becomes 0.025008. Differentiating after tying the equal weights together would sum several gradients and change the speed.</p>
+            <p>When \(w\) is close to \(a\) and \(c\) is tiny, \(u\) is multiplied by roughly \(1+0.2ab\) per step. Try setting the initial hidden weight to zero and then to 0.1. You can also <a href="simplicity.js">inspect the simulation code</a>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="clones" aria-labelledby="clones-title">
+      <div class="section-index">08 <span>/ FROM SIGNS TO TEXT · FIGS. 1 AND 3–5</span></div>
+      <h2 id="clones-title">How do we run this test on a story?</h2>
+      <div class="prose">
+        <p>For three signs we could remove \(b\) by hand. For a story we have no formula for the distribution of words. The authors fit a family of models to the original text and use each one to generate a test set. That is what they mean by a <em>clone</em>. The match of pair probabilities was exact in our example. For text we have learned approximations.</p>
+        <h3>Step 20. Separate the generator from the learner</h3>
+        <ol class="protocol">
+          <li><strong>Fit the generators.</strong> On TinyStories, train separate masked models with 2, 4 and 6 factored layers, plus a standard BERT-like generator. Depth controls which interactions the factored models are designed to capture.</li>
+          <li><strong>Generate the tests.</strong> Start with held-out stories and resample tokens using each generator. This gives one test distribution per generator. Even the BERT clone is generated text.</li>
+          <li><strong>Train the learner on the original text.</strong> At each checkpoint freeze its weights and evaluate the same learner on every clone. Repeat as training proceeds. A curve follows one test set across many checkpoints.</li>
+        </ol>
+        <p>This changes how I read the legend in Figure 4. “Two layers” identifies the model that <em>generated the test stories</em>. The learner being evaluated in that panel has four blocks on every curve.</p>
+        <details><summary>Why does sampling need a Metropolis–Hastings correction?</summary>
+          <div class="details-body">
+            <p>A masked model can give a confident answer at each position even when the answers are incompatible with any one joint law. The authors choose a target distribution by summing the logits assigned to the actual letters. For each term, hide position \(i\) before computing its logit.</p>
+            <div class="equation">\[\begin{aligned}
+              E(s)&=-\sum_i h_i(s_{-i})^\top s_i,\\
+              \pi(s)&\propto\exp[-E(s)].
+            \end{aligned}\]</div>
+            <p>Select a site. Propose a replacement using the masked softmax, giving a new sequence \(s'\). Score the whole sequence again, because other positions now see a different context. For the same site, write \(q_{\rm new}\) and \(q_{\rm old}\) for the proposal probabilities of the new and old letters.</p>
+            <div class="equation">\[\begin{aligned}
+              r&=e^{E(s)-E(s')}\frac{q_{\rm old}}{q_{\rm new}},\\
+              P(\text{accept})&=\min(1,r).
+            \end{aligned}\]</div>
+            <p>For example, suppose the new sequence has twice the target weight, and the proposed letter is four times as probable as the old one under the proposal. Accept with probability \(2/4=1/2\). The ratio corrects for how often we propose that move.</p>
+            <p>For TinyStories the authors start from 620 test sequences of length 128. Twenty sweeps give \(20\times128=2{,}560\) proposals per sequence. Figure 3c compares 20 and 70 sweeps for the four-layer factored and BERT generators. Similar downstream losses are reassuring, though residual correlations with the original stories may remain.</p>
+          </div>
+        </details>
+
+        <h3>Step 21. Read down one column before comparing columns</h3>
+        <p>Open <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/ae6c81a39079ddeb88b034b6ef18c7fe-Paper-Conference.pdf#page=9">Figure 4, right panel</a>. Pick a single generator. The three markers show the same BERT-like learner after 10,000, 30,000 and 100,000 steps. A downward move means that more training helped on that clone.</p>
+        <dl class="observations">
+          <dt>2 layers · up to 3 sites</dt>
+          <dd>The markers almost coincide. Most of the gain is already there by 10,000 steps.</dd>
+          <dt>4 layers · up to 9 sites</dt>
+          <dd>The loss falls between 10,000 and 30,000 steps. Later training buys little.</dd>
+          <dt>6 layers · up to 33 sites</dt>
+          <dd>The last marker is lower again at 100,000 steps. The BERT-generated clone also shows late gains.</dd>
+        </dl>
+        <p>Different test sets have different levels of uncertainty. Their absolute loss values alone cannot tell us what was learnt first. The evidence comes from <em>when additional training stops helping</em> on each one.</p>
+        <p>On <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/ae6c81a39079ddeb88b034b6ef18c7fe-Paper-Conference.pdf#page=2">WikiText-103 in Figure 1</a>, the lower-order curves stop improving around epoch 60 while the BERT clone still improves. In <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/ae6c81a39079ddeb88b034b6ef18c7fe-Paper-Conference.pdf#page=10">Figure 5</a>, a two-layer GPT-Neo learns to predict the next token on TinyStories. The lower-order gains largely finish within 500 steps, while the richer clones still show gains through step 2,000.</p>
+        <details><summary>Check yourself. Has BERT learnt a 33-way rule at step 100,000?</summary>
+          <div class="details-body">
+            <p>We can say that the later checkpoint exploits useful information on a richer test set. That generator can also express simpler terms. The experiment cannot isolate one particular 33-token dependency, identify a grammatical rule, or give a universal timetable for training.</p>
+          </div>
+        </details>
+        <aside class="margin-note"><strong>Back to A ? B.</strong> The first paper gives us a prediction to compare with a single attention head. The second asks whether the effect of A depends on B, and when a learner starts using that dependence. The <a href="#clone-lab">eight-outcome experiment</a> isolates one such effect. The language experiments measure it indirectly through the test sets.</aside>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="phase-transition" aria-labelledby="phase-title">
+      <div class="section-index">09 <span>/ PAPER III · NEURIPS 2024</span></div>
+      <h2 id="phase-title">When does content beat position?</h2>
+      <div class="prose">
+        <p>Imagine an attention head that usually looks at the previous token. Now replace that token while keeping its position fixed. Would the head still look there? That’s a way into <a href="https://arxiv.org/abs/2402.03902">A Phase Transition between Positional and Semantic Learning in a Solvable Model of Dot-Product Attention</a> by Hugo Cui, Freya Behrens, Florent Krzakala and Lenka Zdeborová.</p>
+        <p>In the <a href="#attention">first paper</a> we fixed the attention weights by position to recover a Potts conditional. Here the head can choose how much to use position. The authors call attention <em>semantic</em> when it uses a feature of the input vectors. The tokens in the main experiment are Gaussian vectors. “Semantic” has a precise, limited meaning here.</p>
+        <p>In the <a href="#dynamics">second paper</a> we followed one learner over training time. Now each point on the horizontal axis is a different fitting problem. We vary the number of training sequences \(n\) relative to the token dimension \(d\), keeping the rule that generates the answers fixed. Figure and equation numbers below refer to Cui et al.</p>
+        <nav class="chapter-nav" aria-label="Third paper shortcuts">
+          <a href="#mechanism">Change a token</a><a href="#thresholds">Explore the two thresholds</a>
+          <a href="#test-draws">Simulate test error</a><a href="#paper-three">Paper and data</a>
+        </nav>
+
+        <h3>Step 22. Turn a vector into a mixing weight</h3>
+        <p>Take two tokens \(x_1,x_2\in\mathbb R^d\), stacked as rows of \(X\). The task is supervised regression. For each input a <em>teacher</em> gives us two output vectors. A <em>student</em> sees the input and outputs, and tries to learn the mixing rule. Both tokens are visible.</p>
+        <p>The teacher picks a direction \(Q_*\) and projects each token onto it. In the rank-one example the same projection is used for queries and keys. Call the two resulting numbers \(u,v\).</p>
+        <div class="equation">\[\begin{aligned}
+          t&=XQ_*/\sqrt d=(u,v)^\top,\\
+          tt^\top&=\begin{pmatrix}u^2&uv\\uv&v^2\end{pmatrix},\\
+          B(t)&=\operatorname{softmax}_{\rm row}(tt^\top).
+        \end{aligned}\]</div>
+        <p>Why divide by \(\sqrt d\)? If each input coordinate has variance \(\sigma^2\) and \(\|Q_*\|^2\) is about \(d\), the variance of the raw dot product is about \(d\sigma^2\). The scaled feature has variance close to \(\sigma^2\).</p>
+        <p>In the first row the scores are \(u^2\) and \(uv\). Divide the softmax numerator and denominator by \(e^{u^2}\). Two-way softmax becomes a logistic function of the score difference.</p>
+        <div class="equation">\[\begin{aligned}
+          B_{11}&=\frac{e^{u^2}}{e^{u^2}+e^{uv}}\\
+                 &=\frac{1}{1+\exp[-u(u-v)]},\\
+          B_{22}&=\frac{1}{1+\exp[-v(v-u)]}.
+        \end{aligned}\]</div>
+
+        <h3>Step 23. Mix two rules for generating the answers</h3>
+        <p>Equation (14) mixes the content-dependent matrix \(B(t)\) with a fixed positional matrix \(A\). The teacher sets the fraction \(\omega\) of the positional rule. Each row still sums to one.</p>
+        <div class="equation">\[\begin{aligned}
+          A&=\begin{pmatrix}0.6&0.4\\0.4&0.6\end{pmatrix},\\
+          T(t)&=(1-\omega)B(t)+\omega A,\\
+          Y&=T(t)X.
+        \end{aligned}\]</div>
+        <p>For \(u=1,\ v=0\), the first row of \(B\) is about \((0.7311,0.2689)\). With \(\omega=0.3\) the first teacher weight is \(0.7(0.7311)+0.3(0.6)\approx0.6917\). The first output vector is therefore about \(0.6917x_1+0.3083x_2\).</p>
+      </div>
+      <div class="lab" id="mechanism" aria-labelledby="mechanism-title" hidden>
+        <div class="lab-head"><h3 id="mechanism-title">Keep the positions, change the content</h3><button type="button" id="mix-reset">Reset</button></div>
+        <div class="mix-controls">
+          <label class="scrub" for="feature-u">Token 1 · u <output id="feature-u-value" for="feature-u"></output><input id="feature-u" type="range" min="-2" max="2" step="0.1" value="1"></label>
+          <label class="scrub" for="feature-v">Token 2 · v <output id="feature-v-value" for="feature-v"></output><input id="feature-v" type="range" min="-2" max="2" step="0.1" value="0"></label>
+          <label class="scrub" for="mix-weight">Position · ω <output id="mix-weight-value" for="mix-weight"></output><input id="mix-weight" type="range" min="0" max="1" step="0.05" value="0.3"></label>
+        </div>
+        <div class="attention-matrices">
+          <table><caption>Content B</caption><tbody id="matrix-content"></tbody></table>
+          <table><caption>Position A</caption><tbody id="matrix-position"></tbody></table>
+          <table><caption>Teacher T</caption><tbody id="matrix-teacher"></tbody></table>
+        </div>
+        <p class="status" id="mix-readout" aria-live="polite"></p>
+        <p class="hint">Rows are outputs. Columns are input tokens. Set ω to 1 and move v. Then set ω to 0 and try again. Which weights can change?</p>
+      </div>
+      <div class="prose">
+        <details><summary>Check yourself. If u and v are equal, what happens?</summary>
+          <div class="details-body"><p>All four dot products are equal. Each row of \(B\) becomes \((1/2,1/2)\). The teacher keeps a diagonal preference of \(0.1\omega\) above one half. Even a very large common feature cannot distinguish two identical keys.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="minima" aria-labelledby="minima-title">
+      <div class="section-index">10 <span>/ THE STUDENT · EQS. 2–13</span></div>
+      <h2 id="minima-title">How can one head have two solutions?</h2>
+      <div class="prose">
+        <h3>Step 24. Give the student a single trainable direction</h3>
+        <p>The teacher can mix two matrices explicitly. The student gets a fixed positional vector \(p_\ell\) at each site and a single trainable vector \(Q\). Use \(p_1=p,\ p_2=-p\). The same \(Q\) extracts content and reads the positions.</p>
+        <div class="equation">\[\begin{aligned}
+          h_\ell&=\frac{(x_\ell+p_\ell)^\top Q}{\sqrt d}\\
+                &=\frac{x_\ell^\top Q}{\sqrt d}+m_\ell,\\
+          m_\ell&=\frac{p_\ell^\top Q}{\sqrt d},\\
+          S(h)&=\operatorname{softmax}_{\rm row}(hh^\top).
+        \end{aligned}\]</div>
+        <p>If \(Q\) points along \(p\), the two scores receive opposite shifts. If it points along \(Q_*\), the student can follow the same content feature as the teacher. A single direction has to do both jobs. Unlike the teacher, the student has no knob labelled \(\omega\).</p>
+        <p>Fit \(Q\) by minimising Eq. (3). The squared Frobenius norm adds the squared errors of every output coordinate. A penalty discourages long weight vectors.</p>
+        <div class="equation">\[\begin{aligned}
+          r_\mu&=Y^\mu-f_Q(X^\mu),\\
+          F(Q)&=\frac1{2d}\sum_{\mu=1}^n\|r_\mu\|_F^2
+              +\frac{\lambda}{2}\|Q\|^2.
+        \end{aligned}\]</div>
+        <p>The outputs are real vectors. The loss is curved in a complicated way because \(Q\) appears twice in each score, then inside a softmax. Two starting directions can lead to different local minima.</p>
+        <details><summary>Keep track of position in the values and the normalisation</summary>
+          <div class="details-body">
+            <p>Equation (2) uses \(f_Q(X)=S(h)(X+P)\), where \(P\) stacks the positional vectors. The schematic in Figure 1 uses \(S(h)X\). The difference is \(S(h)P\). With a fixed number of rows and bounded positional norms, its squared norm divided by \(dL\) vanishes as \(d\) grows. The shift inside the scores can stay finite because the learned vector can align with \(p\).</p>
+            <p>Here \(m_\ell\) always means the actual shift in the projected feature. With bounded \(\|p_\ell\|\) that gives \(1/\sqrt d\) above. Equation (6) prints a denominator \(d\) for the positional overlap. The latter convention gives the same shift if the positional vector in that overlap is rescaled by \(\sqrt d\).</p>
+          </div>
+        </details>
+
+        <h3>Step 25. Measure what the student has learnt</h3>
+        <p>In Figure 2, each token is drawn independently from \(\mathcal N(0,\sigma^2 I_d)\) with \(\sigma=0.5\), and the teacher vector has independent standard normal entries. Freeze the fitted \(Q\) and feed in a fresh token. Subtract the positional shift. The covariance of the two projections is</p>
+        <div class="equation">\[\begin{aligned}
+          \theta&=\mathbb E[(h_\ell-m_\ell)t_\ell]\\
+          &=\frac{Q^\top\mathbb E[x_\ell x_\ell^\top]Q_*}{d}\\
+          &=\sigma^2 Q^\top Q_*/d.
+        \end{aligned}\]</div>
+        <p>Call the student’s projected variance \(q=\sigma^2\|Q\|^2/d\), and write \(m=m_1=-m_2\). The signs of the overlaps can be chosen consistently because replacing \(Q\) by \(-Q\) leaves \(hh^\top\) unchanged.</p>
+        <dl class="observations">
+          <dt>Positional minimum</dt>
+          <dd>\(|m|&gt;0,\ \theta=0\). The positions bias the scores. Individual inputs can still change attention, but the learned feature has no alignment with the teacher feature.</dd>
+          <dt>Semantic minimum</dt>
+          <dd>\(m=0,\ |\theta|&gt;0\). The shift vanishes. The student has found a direction correlated with the teacher’s content rule.</dd>
+        </dl>
+        <p>These are the two competing solutions found for this task. A positional solution of the nonlinear head still has input-dependent weights. We will compare it to a separate baseline whose weights are fixed across all inputs.</p>
+        <details><summary>What makes the high-dimensional problem solvable?</summary>
+          <div class="details-body">
+            <p>Let \(d,n\) grow with \(\alpha=n/d\) fixed. Keep the sequence length, ranks and positional norms bounded. In the general result the token covariances share an eigenbasis with a limiting distribution of spectral data, teacher weights and positional components. The isotropic example makes the shared eigenbasis automatic.</p>
+            <p>For a fresh input, the two projections of a token are jointly Gaussian because both are linear in the same Gaussian vector. Once we know three numbers, \(q,m,\theta\), we can sample the two scores without storing the \(d\) coordinates. The teacher variance \(\rho=\sigma^2\|Q_*\|^2/d\) tends to \(\sigma^2\).</p>
+            <div class="equation">\[
+              \binom{h_\ell}{t_\ell}\sim\mathcal N\!\left(
+              \binom{m_\ell}{0},\begin{pmatrix}q&\theta\\\theta&\rho\end{pmatrix}\right).
+            \]</div>
+            <p>Why can’t we do the same thing immediately for the training loss? The fitted weights depend on those very examples. Equations (7–9) account for that dependence. Think of removing one training sequence, predicting its projections \(b_\ell\) without it, then putting it back. The projections \(z_\ell\) can move. The effective cost balances this motion against the fit to the teacher.</p>
+            <div class="equation">\[\begin{aligned}
+              \mathcal M=\min_z\bigg\{&
+              \sum_\ell\frac{(z_\ell-b_\ell)^2}{V_\ell}\\
+              &+\sigma^2\|S(z)-T(t)\|_F^2\bigg\}.
+            \end{aligned}\]</div>
+            <p>This is the rank-one isotropic form of the minimisation on page 6, up to a term independent of \(z\). The response \(V_\ell\) sets the cost of a shift. Averages involving the minimiser feed back into the equations for the overlaps and responses. A fixed point is a set of numbers that reproduces itself after this update.</p>
+            <p>The authors derive these equations using generalised approximate message passing in Appendix B and replicas in Appendix C. They evaluate the training objective at competing fixed points. Pointwise convergence of the message-passing algorithm is assumed, and Appendix B.5 discusses what a full proof of global optimality would require. The browser uses their numerical solutions for the next two experiments.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="thresholds" aria-labelledby="thresholds-title">
+      <div class="section-index">11 <span>/ THE PHASE DIAGRAM · FIGS. 2 AND 3</span></div>
+      <h2 id="thresholds-title">One switch in training, another on the test set</h2>
+      <div class="prose">
+        <h3>Step 26. Compare the two minima at the same sample size</h3>
+        <p>At each \(\alpha=n/d\), subtract the positional solution’s regularised training loss from the semantic solution’s. This is the vertical axis in the left panel of <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3fefebc2d4e3c1c6ee9b892bd293117d-Paper-Conference.pdf#page=7">Figure 2</a>.</p>
+        <div class="equation">\[\Delta\epsilon_t=\epsilon_t^{\rm sem}-\epsilon_t^{\rm pos}.\]</div>
+        <p>Positive means position wins. Negative means content wins. At \(\alpha_c\) the two values cross. Follow the lower one and you change solutions. That is why the overlaps in the middle panel jump even when the two loss curves meet continuously. This change of the preferred solution in the large-system limit is the phase transition.</p>
+        <p>For \(\omega=0.3\) the crossing is near \(1.24\). With \(d=1{,}000\), that ratio corresponds to roughly 1,240 training sequences. It is an asymptotic prediction, so individual finite datasets can give different answers.</p>
+
+        <h3>Step 27. Ask whether a simpler predictor still wins</h3>
+        <p>Now draw a fresh input. Compare the selected head with a free \(2\times2\) matrix \(W\) that always uses the same weights, \(f_W(X)=WX\). This baseline gets to learn its own entries. It can do better than copying the teacher’s positional component \(A\).</p>
+        <p>For independent Gaussian tokens, \(XX^\top/d\) approaches \(\sigma^2 I_2\). The diagonal entries are average squared coordinates. The off-diagonal entries average products of independent centred coordinates. For the difference \(D=T-W\), this gives</p>
+        <div class="equation">\[\begin{aligned}
+          \frac{\|DX\|_F^2}{2d}
+          &=\tfrac12\operatorname{tr}\!\left(D\frac{XX^\top}{d}D^\top\right)\\
+          &\longrightarrow\tfrac{\sigma^2}{2}\|D\|_F^2.
+        \end{aligned}\]</div>
+        <p>To minimise the average, solve separately for each entry. Differentiating \(\mathbb E[(T_{ij}-W_{ij})^2]\) gives \(2(W_{ij}-\mathbb E[T_{ij}])\). Set that to zero. Equation (17) gives \(W_*=\mathbb E[T]\). The best fixed rule absorbs the average effect of content too.</p>
+        <details><summary>Calculate the orange reference line in Figure 2</summary>
+          <div class="details-body">
+            <p>At \(\omega=0.3\), draw \(u,v\) independently from \(\mathcal N(0,0.25)\). Let \(g=1/(1+e^{-u(u-v)})\). Averaging \(g\) against the two Gaussian densities gives \(\mathbb E[g]\approx0.55700\). By symmetry the two diagonal entries of \(W_*\) agree.</p>
+            <div class="equation">\[\begin{aligned}
+              (W_*)_{11}&=0.7\,\mathbb E[g]+0.18\\
+                 &\approx0.56990,\\
+              (W_*)_{12}&\approx0.43010.
+            \end{aligned}\]</div>
+            <p>Each row sums to one, so its two errors have the same square. There are two rows with the same distribution. Multiply the diagonal variance by four and then by \(\sigma^2/2\).</p>
+            <div class="equation">\[\begin{aligned}
+              \epsilon_g^{\rm lin}
+              &=2\sigma^2(1-\omega)^2\operatorname{Var}(g)\\
+              &\approx0.00197.
+            \end{aligned}\]</div>
+          </div>
+        </details>
+        <p>The right panel of Figure 2 compares test errors. The learned head first beats the fixed baseline near \(\alpha_\ell=1.45\). Try \(\alpha=1.35\). The lower training loss already belongs to the semantic solution, yet the fixed matrix still generalises better.</p>
+      </div>
+      <div class="lab" id="phase-map" aria-labelledby="phase-map-title" hidden>
+        <div class="lab-head"><h3 id="phase-map-title">Which rule wins?</h3><button type="button" id="phase-reset">Reset</button></div>
+        <div class="controls">
+          <label>Teacher’s positional weight ω
+            <select id="phase-omega"><option>0</option><option>0.1</option><option>0.15</option><option>0.2</option><option>0.25</option><option selected>0.3</option><option>0.35</option></select>
+          </label>
+        </div>
+        <div class="phase-key"><span>Training switch α<sub>c</sub></span><span>Test crossover α<sub>ℓ</sub></span></div>
+        <svg id="phase-plot" role="img" aria-label="Sample ratio on the horizontal axis and teacher positional weight on the vertical axis. The first curve marks the switch to a semantic minimum. The second marks where it beats the linear baseline."></svg>
+        <label class="scrub" for="phase-alpha">Sample ratio <output id="alpha-value" for="phase-alpha"></output>
+          <input type="range" min="0.1" max="2" step="0.01" value="1.35" id="phase-alpha">
+        </label>
+        <div class="phase-readouts">
+          <div>Lower training loss<strong id="train-rule"></strong><small id="train-cut"></small></div>
+          <div>Lower test error<strong id="test-rule"></strong><small id="test-cut"></small></div>
+        </div>
+        <p class="status" id="phase-status" aria-live="polite"></p>
+        <p class="hint">Tap the plot or use the controls. In the shaded band the semantic solution wins in training while the fixed matrix wins on test data. The seven rows use the authors’ thresholds for Figure 3. Lines between rows guide the eye.</p>
+      </div>
+      <div class="prose">
+        <p>Increasing \(\omega\) makes the fixed rule a larger part of the target. In this example both boundaries move to the right. More data are needed to distinguish the content signal and to turn it into a gain on new sequences. The ordering \(\alpha_\ell\geq\alpha_c\) was observed in the settings the authors studied.</p>
+        <h3>Step 28. Simulate new inputs without refitting the head</h3>
+        <p>Pick one of the solutions computed by the authors. To test it we only need the Gaussian projections in Eq. (11). The teacher feature \(t_\ell\) has variance \(1/4\). To give the student covariance \(\theta\) with that feature, multiply \(t_\ell\) by \(4\theta\). That uses up \(4\theta^2\) of the variance \(q\). Supply the rest with independent noise.</p>
+        <div class="equation">\[\begin{aligned}
+          t_\ell&=\tfrac12 g_\ell,\\
+          h_\ell&=m_\ell+4\theta\,t_\ell\\
+                &\quad+\sqrt{q-4\theta^2}\,z_\ell.
+        \end{aligned}\]</div>
+        <p>Draw independent standard normals \(g_\ell,z_\ell\) at each site. Apply the two softmax rules from Steps 22–24. Replace \(W\) in the calculation above with \(S(h)\). Average \(\sigma^2\|T(t)-S(h)\|_F^2/2\) over new draws to estimate the test MSE.</p>
+      </div>
+      <div class="lab" id="test-draws" aria-labelledby="draws-title" hidden>
+        <div class="lab-head"><h3 id="draws-title">Test three fitted solutions</h3><button type="button" id="draw-reset">Reset</button></div>
+        <div class="controls">
+          <label>Fresh sequences at ω = 0.3
+            <select id="draw-count"><option value="500">500</option><option value="5000">5,000</option><option value="50000" selected>50,000</option></select>
+          </label>
+          <button type="button" id="draw-again">Draw new sequences</button>
+        </div>
+        <table class="mse-table">
+          <caption id="test-caption">Mean squared error</caption>
+          <thead><tr><th>α</th><th>Head</th><th>Test MSE</th><th>MC error</th></tr></thead>
+          <tbody id="test-rows"></tbody>
+        </table>
+        <p class="status" id="test-status" aria-live="polite"></p>
+        <p class="hint">Compare each MSE with the same fixed baseline. MC error is one standard error of the head’s simulated mean. With just 500 sequences the apparent winner can change between draws.</p>
+        <details><summary>Where do the numbers come from?</summary>
+          <div class="details-body">
+            <p>The overlap values come from the authors’ <a href="https://github.com/SPOC-group/positional-and-semantic-attention/tree/main/theory">theory tables</a> at σ = 0.5, λ = 0.01 and ω = 0.3. We use row 11 of the positional file and rows 6 and 2 of the semantic file, rounding negligible overlaps to zero.</p>
+            <table><caption>Inputs to the simulation</caption><thead><tr><th>α</th><th>q</th><th>m</th><th>θ</th></tr></thead><tbody id="overlap-rows"></tbody></table>
+            <p>We use the same random draws in each row. The displayed uncertainty covers Monte Carlo noise only. The browser evaluates fresh test examples at the supplied solutions. It does not run gradient descent or solve the fixed-point equations again.</p>
+          </div>
+        </details>
+      </div>
+      <div class="prose">
+        <details><summary>Would an ordinary training run find the better minimum?</summary>
+          <div class="details-body">
+            <p>In Figure 2 the authors deliberately start gradient descent along the positional vector or the teacher direction. This lets them study both minima. A learner in the wild would rarely know the teacher direction. Appendix E.4 shows that random initialisation can lead to either solution or elsewhere. The phase diagram tells us which solution fits better. Finding it is a separate optimisation question.</p>
+          </div>
+        </details>
+        <aside class="margin-note"><strong>Three questions to keep separate.</strong> The Potts mapping asks what one attention head can represent. The clone experiment asks what one learner uses at different times. The phase diagram asks which mechanism has lower loss when the amount of data changes. In the last experiment, none of the points is a later checkpoint of the previous one.</aside>
+      </div>
+    </section>
+
+    <section class="paper-section" id="references" aria-labelledby="sources-title">
+      <div class="wrap">
+        <h2 id="sources-title">Papers and further reading</h2>
+        <p>Riccardo Rende, Federica Gerace, Alessandro Laio and Sebastian Goldt (2024). <a href="https://doi.org/10.1103/PhysRevResearch.6.023057">Mapping of attention mechanisms to a generalized Potts model</a>. <em>Physical Review Research</em> 6, 023057. Steps 1–14 follow the published equation numbering.</p>
+        <nav class="chapter-nav" aria-label="Potts paper and simulations">
+          <a href="https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevResearch.6.023057/fulltext">Published PDF ↗</a>
+          <a href="https://arxiv.org/abs/2304.07235">arXiv ↗</a>
+          <a href="potts.js">Discrete simulation</a>
+          <a href="gaussian.js">Gaussian simulation</a>
+        </nav>
+        <p id="paper-two">Riccardo Rende, Federica Gerace, Alessandro Laio and Sebastian Goldt (2024). <a href="https://proceedings.nips.cc/paper_files/paper/2024/hash/ae6c81a39079ddeb88b034b6ef18c7fe-Abstract-Conference.html">A distributional simplicity bias in the learning dynamics of transformers</a>. <em>Advances in Neural Information Processing Systems</em> 37. Steps 15–21 use the NeurIPS version. The three-sign experiment is my own illustration of the scalar model.</p>
+        <nav class="chapter-nav" aria-label="Simplicity bias paper and simulation">
+          <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/ae6c81a39079ddeb88b034b6ef18c7fe-Paper-Conference.pdf">NeurIPS PDF ↗</a>
+          <a href="https://arxiv.org/abs/2410.19637">arXiv ↗</a>
+          <a href="https://doi.org/10.5281/zenodo.13992398">Authors’ code ↗</a>
+          <a href="simplicity.js">Three-sign simulation</a>
+        </nav>
+        <p id="paper-three">Hugo Cui, Freya Behrens, Florent Krzakala and Lenka Zdeborová (2024). <a href="https://arxiv.org/abs/2402.03902">A Phase Transition between Positional and Semantic Learning in a Solvable Model of Dot-Product Attention</a>. <em>Advances in Neural Information Processing Systems</em> 37. Steps 22–28 follow the NeurIPS version. The phase diagram uses the common ω values in the authors’ two threshold tables under “Standard A”.</p>
+        <nav class="chapter-nav" aria-label="Phase transition paper, data and simulation">
+          <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3fefebc2d4e3c1c6ee9b892bd293117d-Paper-Conference.pdf">NeurIPS PDF ↗</a>
+          <a href="https://github.com/SPOC-group/positional-and-semantic-attention/blob/main/02-toy_model_plots.ipynb">Authors’ notebook ↗</a>
+          <a href="https://github.com/SPOC-group/positional-and-semantic-attention/tree/main/theory">Numerical solutions ↗</a>
+          <a href="phase.js">Test simulation</a>
+        </nav>
+        <ul class="sources">
+          <li><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017)</a> on queries, keys and values, especially Section 3.2.</li>
+          <li><a href="https://arxiv.org/abs/1211.1281">Ekeberg et al. (2013)</a> on inferring Potts couplings from conditional probabilities.</li>
+          <li><a href="https://arxiv.org/abs/2102.08127">Loureiro et al. (2021)</a> on learning curves in Gaussian teacher–student models.</li>
+          <li><a href="https://arxiv.org/abs/2210.08571">Cheng and Montanari</a> on the bias and variance of ridge regression.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <nav class="wrap page-footer" aria-label="Reading shortcuts"><a href="/posts/">← Back to Lucia’s notes</a><span>December 2026</span><a href="#top">Back to top ↑</a></nav>
+  <footer class="footer"><span>© 2025–2026 <a href="/">lucia's room</a></span><span aria-hidden="true">•</span><a href="/privacy/">privacy</a></footer>
+  <script src="/assets/vendor/katex-0.19.1/katex.min.js" defer></script>
+  <script src="/assets/vendor/katex-0.19.1/auto-render.min.js" defer onload="renderMathInElement(document.querySelector('main'))"></script>
+  <script src="note.js" type="module"></script>
+  <script src="/assets/js/site-shell.js" defer></script>
+</body>
+</html>

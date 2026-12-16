@@ -59,6 +59,7 @@
       { path: '/projects/intrinsic-dimensionality/', active: 'projects', standalone: true },
       { path: '/posts/what-pca-cant-see/', active: 'notes', check: 'pca', standalone: true },
       { path: '/posts/matching-pursuit/', active: 'notes', check: 'editorial', standalone: true },
+      { path: '/posts/attention-potts/', active: 'notes', check: 'editorial', standalone: true },
       { path: '/posts/analytical-connectionism-summer-school-2026/', active: 'notes', check: 'editorial' },
       { path: '/posts/acl-san-diego-2026/', active: 'notes', check: 'editorial' },
       { path: '/posts/embeddings-space/', active: 'notes' },
@@ -309,6 +310,38 @@
       if (config.path === '/posts/embeddings-space/' || config.path === '/random/quantum/') {
         assert(doc.querySelector('main .katex') && !doc.querySelector('.katex-error'),
           `${config.path} renders the equations successfully`);
+      }
+      if (config.path === '/posts/attention-potts/') {
+        const equations = Array.from(doc.querySelectorAll('.equation'));
+        assert(equations.length && equations.every(el => el.querySelector('.katex')) && !doc.querySelector('.katex-error'),
+          'Potts note renders all equations, including the optional derivations');
+        assert(doc.querySelectorAll('main .lab:not([hidden])').length === 8 &&
+          doc.querySelectorAll('#predictions tr').length === 3 && doc.querySelector('#ridge-values tr'),
+          'Attention note loads all three papers’ interactive examples');
+        assert(doc.querySelector('#matrix-teacher td').textContent === '69.2%' &&
+          doc.querySelectorAll('#test-rows tr').length === 3,
+          'Rank-one attention example and Gaussian draws are ready');
+        const ratio = doc.querySelector('#phase-alpha');
+        assert(doc.querySelector('#train-rule').textContent === 'Semantic' &&
+          doc.querySelector('#test-rule').textContent === 'Fixed matrix',
+          'Training and test criteria differ between the two transitions');
+        ratio.value = '1.8';
+        ratio.dispatchEvent(new win.Event('input'));
+        assert(doc.querySelector('#test-rule').textContent === 'Attention head',
+          'Attention beats the baseline at the larger sample ratio');
+        const depth = doc.querySelector('#depth');
+        depth.value = '6';
+        depth.dispatchEvent(new win.Event('input'));
+        assert(doc.querySelector('#order-sites').children.length === 33,
+          'Six factored layers allow up to 33 sites');
+        doc.querySelector('#checkpoints [data-step="400"]').click();
+        assert(doc.querySelectorAll('#clone-rows tr').length === 4 &&
+          Number(doc.querySelector('#triple-c').value) > 0.39,
+          'Three-sign experiment learns the interaction and reports all four contexts');
+        doc.querySelector('#start').click();
+        doc.querySelector('#advance').click();
+        assert(doc.querySelector('#step').value === '1' && Number(doc.querySelector('#edge-0').value) > 0,
+          'Potts note updates the fitted couplings after one step');
       }
       if (config.path === '/') {
         assert(win.getComputedStyle(doc.querySelector('.profile_inner'), '::before').content === 'none',
