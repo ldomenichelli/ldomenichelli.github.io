@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linguistic Profiling of Transformer Embedding Geometry | Lucia Domenichelli</title>
+  <meta name="description" content="In BERT and GPT-2, nouns and verbs tend to occupy higher-dimensional regions of the embedding space than short function words. Sentence position also matters, especially in GPT-2.">
+  <link rel="canonical" href="https://ldomenichelli.github.io/publications/linguistic-profiling/">
+  <link rel="icon" href="/favicon-dithered.ico">
+  <link rel="stylesheet" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css">
+  <link rel="stylesheet" href="/assets/css/site-theme.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/publications.css">
+  <meta name="citation_title" content="Linguistic Profiling of Transformer Embedding Geometry">
+  <meta name="citation_author" content="Lucia Domenichelli">
+  <meta name="citation_author" content="Dominique Brunato">
+  <meta name="citation_author" content="Felice Dell&#x27;Orletta">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_language" content="en">
+  <meta name="citation_conference_title" content="Proceedings of the 30th Conference on Computational Natural Language Learning">
+  <meta name="citation_publisher" content="Association for Computational Linguistics">
+  <meta name="citation_doi" content="10.18653/v1/2026.conll-main.10">
+  <meta name="citation_firstpage" content="145">
+  <meta name="citation_lastpage" content="164">
+  <link rel="alternate" type="application/x-bibtex" href="/publications/linguistic-profiling.bib">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://doi.org/10.18653/v1/2026.conll-main.10",
+  "name": "Linguistic Profiling of Transformer Embedding Geometry",
+  "url": "https://ldomenichelli.github.io/publications/linguistic-profiling/",
+  "sameAs": "https://aclanthology.org/2026.conll-main.10/",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lucia Domenichelli",
+      "@id": "https://ldomenichelli.github.io/#lucia-domenichelli"
+    },
+    {
+      "@type": "Person",
+      "name": "Dominique Brunato"
+    },
+    {
+      "@type": "Person",
+      "name": "Felice Dell'Orletta"
+    }
+  ],
+  "datePublished": "2026-07",
+  "inLanguage": "en",
+  "description": "In BERT and GPT-2, nouns and verbs tend to occupy higher-dimensional regions of the embedding space than short function words. Sentence position also matters, especially in GPT-2.",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the 30th Conference on Computational Natural Language Learning"
+  },
+  "subjectOf": {
+    "@type": "SoftwareSourceCode",
+    "codeRepository": "https://github.com/ldomenichelli/linguistic_profiling_of_transformer"
+  },
+  "pageStart": "145",
+  "pageEnd": "164",
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.18653/v1/2026.conll-main.10"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Association for Computational Linguistics"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://aclanthology.org/2026.conll-main.10.pdf"
+  },
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body class="dark publication-page" id="top">
+<header class="header">
+  <nav class="nav" aria-label="Primary">
+    <div class="logo"><a href="/" aria-label="Lucia’s room — Home">lucia's room</a></div>
+    <button id="menu-trigger" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="menu hidden">
+      <li><a href="/about/">about</a></li><li><a href="/posts/">notes</a></li>
+      <li><a href="/projects/">projects</a></li><li><a href="/random/">hobbies</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="main">
+<article class="paper">
+  <header>
+    <p class="paper-topic"><a href="/about/#news-title">← News</a> / Representation geometry</p>
+    <h1>Linguistic Profiling of Transformer Embedding Geometry</h1>
+    <p class="byline">Lucia Domenichelli, Dominique Brunato, Felice Dell&#x27;Orletta</p>
+    <p class="venue">CoNLL 2026 · Oral presentation</p>
+    <div class="paper-links"><a href="https://aclanthology.org/2026.conll-main.10/">Original abstract</a> <a href="https://aclanthology.org/2026.conll-main.10.pdf" type="application/pdf">Full text (PDF)</a> <a href="https://github.com/ldomenichelli/linguistic_profiling_of_transformer">Code</a> <a href="https://ldomenichelli.github.io/linguistic_profiling_of_transformer/">Explore results</a> <a href="/publications/linguistic-profiling.bib" download>BibTeX</a></div>
+  </header>
+  <section class="research-question">
+    <h2>How does the geometry of token embeddings vary with part of speech and syntactic structure?</h2>
+    <p>In BERT and GPT-2, nouns and verbs tend to occupy higher-dimensional regions of the embedding space than short function words. Sentence position also matters, especially in GPT-2.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>We grouped words from the English Web Treebank (UD English-EWT) by sentence position, length, part of speech, distance to the syntactic head and number of dependents of a verb. At each layer of BERT-base and GPT-2, we measured how evenly the representations spread across directions (isotropy) and estimated their intrinsic dimension with linear and nonlinear methods.</p>
+  </section>
+  <section>
+    <h2>What we found</h2>
+    <ul>
+      <li>BERT generally spread variation across more directions than GPT-2. In GPT-2, the first tokens of sentences formed a tight cluster that accounted for much of the directional bias.</li>
+      <li>Longer words and verbs with more dependents tended to occupy higher-dimensional regions in both models.</li>
+      <li>Token frequency affected isotropy and linear dimension estimates more strongly than the nonlinear estimates.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Scope and limitations</h2>
+    <p>These comparisons cover two models and one English treebank. Grammatical role, frequency and sentence position often vary together, so the comparisons cannot isolate the effect of any one feature.</p>
+  </section>
+  <section><h2>Research materials</h2><div class="paper-links"><a href="https://github.com/ldomenichelli/linguistic_profiling_of_transformer/tree/main/code">Analysis notebooks and data</a>
+<a href="https://github.com/ldomenichelli/linguistic_profiling_of_transformer/tree/main/plots_main">Figures and tables</a>
+<a href="https://universaldependencies.org/treebanks/en_ewt/index.html">UD English-EWT</a>
+<a href="/projects/intrinsic-dimensionality/#language-models">Dimensionality notebook</a>
+<a href="https://github.com/ldomenichelli/linguistic_profiling_of_transformer/blob/main/CITATION.cff">Repository citation (CFF)</a></div></section>
+  <section id="citation">
+    <h2>Citation</h2>
+    <p>Lucia Domenichelli, Dominique Brunato, Felice Dell&#x27;Orletta (2026). Linguistic Profiling of Transformer Embedding Geometry.
+    <cite>Proceedings of the 30th Conference on Computational Natural Language Learning, 145–164</cite>. <a href="https://doi.org/10.18653/v1/2026.conll-main.10">doi.org/10.18653/v1/2026.conll-main.10</a></p>
+    <details>
+      <summary>View BibTeX</summary>
+      <pre><code>@inproceedings{domenichelli-etal-2026-linguistic,
+  title = {{Linguistic Profiling of Transformer Embedding Geometry}},
+  author = {Domenichelli, Lucia and Brunato, Dominique and Dell&#x27;Orletta, Felice},
+  year = {2026},
+  booktitle = {Proceedings of the 30th Conference on Computational Natural Language Learning},
+  pages = {145--164},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2026.conll-main.10},
+  url = {https://aclanthology.org/2026.conll-main.10/}
+}</code></pre>
+      <a href="/publications/linguistic-profiling.bib" download>Download .bib</a>
+    </details>
+  </section>
+  <aside class="related"><h2>Related research</h2><a href="/publications/linguistic-features-local-geometry/">Which linguistic features predict the local intrinsic dimension of a passage’s representation?</a></aside>
+</article>
+</main>
+<footer class="footer"><a href="/">lucia's room</a> · <a href="/privacy/">privacy</a></footer>
+<script src="/assets/js/site-shell.js" defer></script>
+</body>
+</html>

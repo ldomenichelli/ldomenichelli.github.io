@@ -75,7 +75,7 @@
     <loc>https://ldomenichelli.github.io/games/abalone/</loc>
   </url><url>
     <loc>https://ldomenichelli.github.io/about/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url><url>
     <loc>https://ldomenichelli.github.io/tags/abstract/</loc>
   </url><url>
@@ -167,6 +167,7 @@
   </url>
   <url>
     <loc>https://ldomenichelli.github.io/projects/intrinsic-dimensionality/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://ldomenichelli.github.io/projects/intrinsic-dimensionality/mle/</loc>
@@ -182,5 +183,23 @@
   </url>
   <url>
     <loc>https://ldomenichelli.github.io/projects/intrinsic-dimensionality/pca/</loc>
+  </url>
+  <url>
+    <loc>https://ldomenichelli.github.io/publications/linguistic-features-local-geometry/</loc>
+  </url>
+  <url>
+    <loc>https://ldomenichelli.github.io/publications/from-weights-to-representations/</loc>
+  </url>
+  <url>
+    <loc>https://ldomenichelli.github.io/publications/linguistic-profiling/</loc>
+  </url>
+  <url>
+    <loc>https://ldomenichelli.github.io/publications/pretraining-data-ordering/</loc>
+  </url>
+  <url>
+    <loc>https://ldomenichelli.github.io/publications/eye-tracking-linguistic-analysis/</loc>
+  </url>
+  <url>
+    <loc>https://ldomenichelli.github.io/publications/human-reading-nlm-understanding/</loc>
   </url>
 </urlset>

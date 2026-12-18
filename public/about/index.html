@@ -38,7 +38,7 @@
           "@type": "ListItem",
           "position": 2,
           "item": {
-            "@id": "https://ldomenichelli.github.io/about/#from-weights-to-representations"
+            "@id": "https://lucadinidue.github.io/publications/dini-etal-2026-weights/"
           }
         },
         {
@@ -75,8 +75,8 @@
       "@type": "ScholarlyArticle",
       "@id": "https://doi.org/10.48550/arXiv.2611.37257",
       "name": "Linguistic Features of Local Geometry in Language Models",
-      "url": "https://arxiv.org/abs/2611.37257",
-      "sameAs": "https://ldomenichelli.github.io/about/#linguistic-features-local-geometry",
+      "url": "https://ldomenichelli.github.io/publications/linguistic-features-local-geometry/",
+      "sameAs": "https://arxiv.org/abs/2611.37257",
       "author": [
         {
           "@type": "Person",
@@ -102,10 +102,14 @@
       ],
       "datePublished": "2026-11-27",
       "inLanguage": "en",
-      "description": "We study how the linguistic properties of whole text excerpts relate to pointwise intrinsic dimensionality in Pythia, Qwen, and Apertus. Surface, morphosyntactic, and syntactic features predict pointwise ID, with the strongest relationship in intermediate layers. The patterns persist across estimators, neighbourhood sizes, and controls for input length and lexical frequency.",
+      "description": "In Pythia, Qwen and Apertus, passage length mattered most in the early layers. Nouns, pronouns and grammatical relations helped predict pointwise intrinsic dimensionality deeper in the model, with the best predictions in the middle layers.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "arXiv"
+      },
+      "subjectOf": {
+        "@type": "SoftwareSourceCode",
+        "codeRepository": "https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models"
       },
       "identifier": [
         {
@@ -128,9 +132,10 @@
     },
     {
       "@type": "ScholarlyArticle",
-      "@id": "https://ldomenichelli.github.io/about/#from-weights-to-representations",
+      "@id": "https://lucadinidue.github.io/publications/dini-etal-2026-weights/",
       "name": "From Weights to Representations: How Pre-Training Data Order Shapes Language Models",
-      "url": "https://ldomenichelli.github.io/about/#from-weights-to-representations",
+      "url": "https://ldomenichelli.github.io/publications/from-weights-to-representations/",
+      "sameAs": "https://lucadinidue.github.io/publications/dini-etal-2026-weights/",
       "author": [
         {
           "@type": "Person",
@@ -147,27 +152,34 @@
         },
         {
           "@type": "Person",
-          "name": "Felice Dell’Orletta"
+          "name": "Felice Dell'Orletta"
         }
       ],
       "datePublished": "2026-09",
       "inLanguage": "en",
+      "description": "In 48 GPT-2-style models, starting pretraining with easier sentences produced the largest differences in weights. Starting with harder sentences produced the largest differences in sentence representations.",
       "isPartOf": {
         "@type": "CreativeWork",
-        "name": "CLiC-it 2026"
+        "name": "Proceedings of the Twelfth Italian Conference on Computational Linguistics (CLiC-it 2026)"
       },
-      "award": "Best Student Paper Award",
-      "subjectOf": {
-        "@type": "NewsArticle",
-        "url": "https://www.ilc.cnr.it/clic-it-best-student-paper-award/",
-        "headline": "CLiC-it 2026: vinto il “Best Student Paper Award”"
-      }
+      "subjectOf": [
+        {
+          "@type": "SoftwareSourceCode",
+          "codeRepository": "https://github.com/lucadinidue/all_the_models_distances"
+        },
+        {
+          "@type": "NewsArticle",
+          "url": "https://www.ilc.cnr.it/clic-it-best-student-paper-award/"
+        }
+      ],
+      "award": "Best Student Paper Award"
     },
     {
       "@type": "ScholarlyArticle",
       "@id": "https://doi.org/10.18653/v1/2026.conll-main.10",
       "name": "Linguistic Profiling of Transformer Embedding Geometry",
-      "url": "https://aclanthology.org/2026.conll-main.10/",
+      "url": "https://ldomenichelli.github.io/publications/linguistic-profiling/",
+      "sameAs": "https://aclanthology.org/2026.conll-main.10/",
       "author": [
         {
           "@type": "Person",
@@ -180,15 +192,22 @@
         },
         {
           "@type": "Person",
-          "name": "Felice Dell’Orletta"
+          "name": "Felice Dell'Orletta"
         }
       ],
       "datePublished": "2026-07",
       "inLanguage": "en",
+      "description": "In BERT and GPT-2, nouns and verbs tend to occupy higher-dimensional regions of the embedding space than short function words. Sentence position also matters, especially in GPT-2.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "Proceedings of the 30th Conference on Computational Natural Language Learning"
       },
+      "subjectOf": {
+        "@type": "SoftwareSourceCode",
+        "codeRepository": "https://github.com/ldomenichelli/linguistic_profiling_of_transformer"
+      },
+      "pageStart": "145",
+      "pageEnd": "164",
       "identifier": [
         {
           "@type": "PropertyValue",
@@ -196,23 +215,23 @@
           "value": "10.18653/v1/2026.conll-main.10"
         }
       ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Association for Computational Linguistics"
+      },
       "encoding": {
         "@type": "MediaObject",
         "encodingFormat": "application/pdf",
         "contentUrl": "https://aclanthology.org/2026.conll-main.10.pdf"
       },
-      "pageStart": "145",
-      "pageEnd": "164",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Association for Computational Linguistics"
-      }
+      "isAccessibleForFree": true
     },
     {
       "@type": "ScholarlyArticle",
       "@id": "https://doi.org/10.1016/j.knosys.2026.115850",
       "name": "On the impact of pretraining data ordering in transformer encoder- and decoder-only language models",
-      "url": "https://www.sciencedirect.com/science/article/pii/S0950705126005769",
+      "url": "https://ldomenichelli.github.io/publications/pretraining-data-ordering/",
+      "sameAs": "https://iris.cnr.it/handle/20.500.14243/580564",
       "author": [
         {
           "@type": "Person",
@@ -229,11 +248,12 @@
         },
         {
           "@type": "Person",
-          "name": "Felice Dell’Orletta"
+          "name": "Felice Dell'Orletta"
         }
       ],
-      "datePublished": "2026-06",
+      "datePublished": "2026-06-07",
       "inLanguage": "en",
+      "description": "Encoders were generally more sensitive to the order of the pretraining sentences. Decoders changed most when training began with difficult examples.",
       "isPartOf": {
         "@type": "PublicationVolume",
         "volumeNumber": "342",
@@ -241,6 +261,10 @@
           "@type": "Periodical",
           "name": "Knowledge-Based Systems"
         }
+      },
+      "subjectOf": {
+        "@type": "SoftwareSourceCode",
+        "codeRepository": "https://github.com/lucadinidue/curriculum_learning"
       },
       "identifier": [
         {
@@ -257,13 +281,20 @@
       "publisher": {
         "@type": "Organization",
         "name": "Elsevier"
-      }
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://iris.cnr.it/bitstream/20.500.14243/580564/1/1-s2.0-S0950705126005769-main.pdf"
+      },
+      "isAccessibleForFree": true
     },
     {
       "@type": "ScholarlyArticle",
       "@id": "https://aclanthology.org/2025.clicit-1.41/",
       "name": "The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis",
-      "url": "https://aclanthology.org/2025.clicit-1.41/",
+      "url": "https://ldomenichelli.github.io/publications/eye-tracking-linguistic-analysis/",
+      "sameAs": "https://aclanthology.org/2025.clicit-1.41.pdf#page=1",
       "author": [
         {
           "@type": "Person",
@@ -280,32 +311,39 @@
         },
         {
           "@type": "Person",
-          "name": "Felice Dell’Orletta"
+          "name": "Felice Dell'Orletta"
         }
       ],
       "datePublished": "2025-09",
       "inLanguage": "en",
+      "description": "After fine-tuning on eye-tracking data, XLM-RoBERTa paid more attention to words close to their syntactic heads in English and Italian. Their representations also became more compact.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "Proceedings of the Eleventh Italian Conference on Computational Linguistics (CLiC-it 2025)"
       },
-      "encoding": {
-        "@type": "MediaObject",
-        "encodingFormat": "application/pdf",
-        "contentUrl": "https://aclanthology.org/2025.clicit-1.41.pdf"
+      "subjectOf": {
+        "@type": "SoftwareSourceCode",
+        "codeRepository": "https://github.com/lucadinidue/eye_tracking_representations_shift"
       },
       "pageStart": "408",
       "pageEnd": "422",
       "publisher": {
         "@type": "Organization",
         "name": "CEUR Workshop Proceedings"
-      }
+      },
+      "encoding": {
+        "@type": "MediaObject",
+        "encodingFormat": "application/pdf",
+        "contentUrl": "https://aclanthology.org/2025.clicit-1.41.pdf"
+      },
+      "isAccessibleForFree": true
     },
     {
       "@type": "ScholarlyArticle",
       "@id": "https://doi.org/10.18653/v1/2025.acl-long.870",
       "name": "From Human Reading to NLM Understanding: Evaluating the Role of Eye-Tracking Data in Encoder-Based Models",
-      "url": "https://aclanthology.org/2025.acl-long.870/",
+      "url": "https://ldomenichelli.github.io/publications/human-reading-nlm-understanding/",
+      "sameAs": "https://aclanthology.org/2025.acl-long.870/",
       "author": [
         {
           "@type": "Person",
@@ -322,15 +360,22 @@
         },
         {
           "@type": "Person",
-          "name": "Felice Dell’Orletta"
+          "name": "Felice Dell'Orletta"
         }
       ],
       "datePublished": "2025-07",
       "inLanguage": "en",
+      "description": "We compared ways of teaching RoBERTa to predict human reading patterns. Several training strategies brought attention closer to readers’ gaze while largely preserving performance on language tasks.",
       "isPartOf": {
         "@type": "CreativeWork",
         "name": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
       },
+      "subjectOf": {
+        "@type": "SoftwareSourceCode",
+        "codeRepository": "https://github.com/lucadinidue/eye_tracking_injection"
+      },
+      "pageStart": "17796",
+      "pageEnd": "17813",
       "identifier": [
         {
           "@type": "PropertyValue",
@@ -338,17 +383,16 @@
           "value": "10.18653/v1/2025.acl-long.870"
         }
       ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Association for Computational Linguistics"
+      },
       "encoding": {
         "@type": "MediaObject",
         "encodingFormat": "application/pdf",
         "contentUrl": "https://aclanthology.org/2025.acl-long.870.pdf"
       },
-      "pageStart": "17796",
-      "pageEnd": "17813",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Association for Computational Linguistics"
-      }
+      "isAccessibleForFree": true
     }
   ]
 }
@@ -383,6 +427,7 @@
 .timeline li{border-top:1px solid rgba(255,255,255,.06);padding:.95rem 0 0;background:transparent;transition:border-color .2s ease}
 .timeline li:first-child{border-top:0;padding-top:0}
 .timeline li:hover{border-color:var(--about-accent)}
+.timeline [data-paper] a{white-space:nowrap}
 .timeline-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.55rem}
 .timeline time{font-size:.86rem;color:var(--about-text);font-variant-numeric:tabular-nums}
 .tag{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--about-text);border:1px solid rgba(169,196,178,.22);border-radius:999px;padding:.14rem .42rem;background:rgba(169,196,178,.08)}
@@ -396,14 +441,16 @@
 .post-content figure.barcelona-triptych>figcaption{font-size:.82rem;font-weight:400;text-align:left;color:var(--about-muted);margin-top:.45rem}
 @media (max-width:520px){.barcelona-triptych-grid{grid-template-columns:1fr;gap:.6rem;justify-items:center}.barcelona-triptych-grid a{width:100%}.barcelona-triptych-grid a:nth-child(odd){width:66.67%}}
 .news-photo{max-width:320px;margin:1rem 0}.post-content .news-photo img{display:block;width:100%;height:auto;margin:0;border:1px solid var(--about-border)}.news-photo figcaption{font-size:.85rem;color:var(--about-muted);margin-top:.4rem}.publication-item.publication-item-text{grid-template-columns:1fr}
+.publication-index{margin:0 0 1rem;font-size:.92rem}
 .publication-list{display:grid;gap:1rem;margin:0}
 .publication-item{border-top:1px solid var(--about-border);display:grid;gap:1rem;grid-template-columns:minmax(128px,20%) 1fr;padding-top:1rem}
 .publication-thumb{align-self:start;width:100%;background:#fbf6df;border:1px solid var(--about-border);display:block;overflow:hidden}
 .post-content .publication-thumb img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;filter:none}
 .post-content .publication-title{color:var(--about-accent);font-size:1rem;font-weight:700;line-height:1.35;margin:0 0 .28rem;text-transform:none}
-.publication-authors,.publication-venue{color:var(--about-muted);line-height:1.55;margin:0}
+.post-content .publication-item :is(.publication-authors,.publication-venue,.publication-links){color:var(--about-muted);line-height:1.55;margin:0}
 .publication-authors strong{color:var(--about-text)}
-.publication-links{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem}
+.post-content .publication-item .publication-summary{font-size:.94rem;line-height:1.55;margin:.55rem 0}
+.publication-links{display:flex;flex-wrap:wrap;gap:.25rem .55rem;margin-top:.35rem}
 .publication-links a,.publication-links span{color:var(--about-accent);font-size:.92rem;text-decoration:none}
 .publication-links .is-muted{color:var(--site-text-soft)}
 @media (max-width:680px){
@@ -429,6 +476,7 @@
           <h2 id="about-hero-title">PhD student in AI @ UniPi.</h2>
           <p class="lead">I use this site as a research notebook and a place to share small projects I make for fun.</p>
           <div class="hero-links">
+            <a href="#news-title">News</a>
             <a href="/posts/">Read notes</a>
             <a href="/projects/">See projects</a>
             <a href="mailto:ldomenichelli2@gmail.com">Say hello</a>
@@ -446,76 +494,78 @@
 
       <section class="about-section publications-section" aria-labelledby="publications-title">
         <h3 id="publications-title">Publications</h3>
+        <p class="publication-index"><a href="/publications/references.bib" download>All references (BibTeX)</a></p>
         <div class="publication-list">
           <article class="publication-item" id="linguistic-features-local-geometry">
-            <a class="publication-thumb" href="/publications/paper/local-geometry-figure-1.svg" aria-label="Open thumbnail for Linguistic Features of Local Geometry in Language Models">
-              <img src="/publications/paper/local-geometry-figure-1.svg" alt="Figure 1 from the paper: pipeline linking the linguistic profile of a text excerpt to the pointwise intrinsic dimension of its language-model representation." width="476" height="617" loading="lazy">
+            <a class="publication-thumb" href="/publications/paper/local-geometry-figure-1.svg" aria-label="View illustration for Linguistic Features of Local Geometry in Language Models">
+              <img src="/publications/paper/local-geometry-figure-1.svg" alt="Figure 1. A linguistic profile predicts the local dimension estimated from the nearest neighbours of a passage in a separate reference set." width="476" height="617" loading="lazy">
             </a>
             <div>
-              <h4 class="publication-title"><a href="https://arxiv.org/abs/2611.37257">Linguistic Features of Local Geometry in Language Models</a></h4>
-              <p class="publication-authors"><strong>Lucia Domenichelli</strong>, Iuri Macocco, Dominique Brunato, Felice Dell’Orletta, Marco Baroni.</p>
-              <p class="publication-venue">arXiv:2611.37257 [cs.CL] · <time datetime="2026-11-27">27 Nov 2026</time></p>
-              <p class="publication-summary">We study how the linguistic properties of whole text excerpts relate to pointwise intrinsic dimensionality in Pythia, Qwen, and Apertus. Surface, morphosyntactic, and syntactic features predict pointwise ID, with the strongest relationship in intermediate layers. The patterns persist across estimators, neighbourhood sizes, and controls for input length and lexical frequency.</p>
-              <p class="publication-links"><a href="https://arxiv.org/abs/2611.37257">[arXiv]</a><a href="https://arxiv.org/pdf/2611.37257" type="application/pdf">[PDF]</a><a href="/publications/linguistic-features-local-geometry.bib" download>[BibTeX]</a><a href="https://ldomenichelli.github.io/linguistic-features-of-local-geometry-in-language-models/">[Explore the results]</a><a href="https://arxiv.org/html/2611.37257v1#S0.F1">[Fig. 1 source]</a><a href="https://creativecommons.org/licenses/by/4.0/">[CC BY 4.0]</a></p>
+              <h4 class="publication-title"><a href="/publications/linguistic-features-local-geometry/">Linguistic Features of Local Geometry in Language Models</a></h4>
+              <p class="publication-authors"><strong>Lucia Domenichelli</strong>, Iuri Macocco, Dominique Brunato, Felice Dell&#x27;Orletta, Marco Baroni.</p>
+              <p class="publication-venue">arXiv:2611.37257 · 27 Nov 2026</p>
+              <p class="publication-summary">In Pythia, Qwen and Apertus, passage length mattered most in the early layers. Nouns, pronouns and grammatical relations helped predict pointwise intrinsic dimensionality deeper in the model, with the best predictions in the middle layers.</p>
+              <p class="publication-links"><a href="https://arxiv.org/abs/2611.37257">[paper]</a> <a href="https://arxiv.org/pdf/2611.37257" type="application/pdf">[PDF]</a> <a href="https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models">[code]</a> <a href="/publications/linguistic-features-local-geometry.bib" download>[BibTeX]</a> <a href="https://ldomenichelli.github.io/linguistic-features-of-local-geometry-in-language-models/">[Explore the results]</a> <a href="https://arxiv.org/html/2611.37257v1#S0.F1">[Fig. 1 source]</a> <a href="https://creativecommons.org/licenses/by/4.0/">[CC BY 4.0]</a></p>
             </div>
           </article>
           <article class="publication-item" id="from-weights-to-representations">
-            <a class="publication-thumb" href="/publications/paper/from-weights-to-representations.svg" aria-label="Open thumbnail for From Weights to Representations: How Pre-Training Data Order Shapes Language Models">
-              <img src="/publications/paper/from-weights-to-representations.svg" alt="Thumbnail with a schematic of changing the order of pre-training data and studying model representations." width="640" height="480" loading="lazy">
+            <a class="publication-thumb" href="/publications/paper/from-weights-to-representations.svg" aria-label="View illustration for From Weights to Representations: How Pre-Training Data Order Shapes Language Models">
+              <img src="/publications/paper/from-weights-to-representations.svg" alt="The same training examples in different orders lead to different model representations." width="640" height="480" loading="lazy">
             </a>
             <div>
-              <h4 class="publication-title">From Weights to Representations: How Pre-Training Data Order Shapes Language Models</h4>
-              <p class="publication-authors">L. Dini, <strong>Lucia Domenichelli</strong>, D. Brunato, F. Dell’Orletta.</p>
-              <p class="publication-venue">CLiC-it 2026 · Best Student Paper Award</p>
-              <p class="publication-links"><a href="https://x.com/ItaliaNLP_Lab/status/2100226234433036434">[award]</a></p>
+              <h4 class="publication-title"><a href="/publications/from-weights-to-representations/">From Weights to Representations: How Pre-Training Data Order Shapes Language Models</a></h4>
+              <p class="publication-authors">Luca Dini, <strong>Lucia Domenichelli</strong>, Dominique Brunato, Felice Dell&#x27;Orletta.</p>
+              <p class="publication-venue">CLiC-it 2026 · <a href="https://www.ilc.cnr.it/clic-it-best-student-paper-award/">Best Student Paper Award</a></p>
+              <p class="publication-summary">In 48 GPT-2-style models, starting pretraining with easier sentences produced the largest differences in weights. Starting with harder sentences produced the largest differences in sentence representations.</p>
+              <p class="publication-links"><a href="https://lucadinidue.github.io/publications/dini-etal-2026-weights/">[abstract]</a> <a href="https://github.com/lucadinidue/all_the_models_distances">[code]</a> <a href="/publications/from-weights-to-representations.bib" download>[BibTeX]</a></p>
             </div>
           </article>
           <article class="publication-item" id="linguistic-profiling">
-            <a class="publication-thumb" href="https://ldomenichelli.github.io/linguistic_profiling_of_transformer/" aria-label="Explore the results of Linguistic Profiling of Transformer Embedding Geometry">
-              <img src="/publications/paper/linguistic-profiling.svg" alt="Thumbnail for Linguistic Profiling of Transformer Embedding Geometry" loading="lazy">
+            <a class="publication-thumb" href="https://ldomenichelli.github.io/linguistic_profiling_of_transformer/" aria-label="Explore results for Linguistic Profiling of Transformer Embedding Geometry">
+              <img src="/publications/paper/linguistic-profiling.svg" alt="A dependency tree alongside geometric measurements of token representations." width="640" height="480" loading="lazy">
             </a>
             <div>
-              <h4 class="publication-title"><a href="https://aclanthology.org/2026.conll-main.10/">Linguistic Profiling of Transformer Embedding Geometry</a></h4>
-              <p class="publication-authors"><strong>Lucia Domenichelli</strong>, Dominique Brunato, Felice Dell’Orletta.</p>
+              <h4 class="publication-title"><a href="/publications/linguistic-profiling/">Linguistic Profiling of Transformer Embedding Geometry</a></h4>
+              <p class="publication-authors"><strong>Lucia Domenichelli</strong>, Dominique Brunato, Felice Dell&#x27;Orletta.</p>
               <p class="publication-venue">CoNLL 2026 · Oral presentation</p>
-              <p class="publication-summary">We compare the geometry of contextual token representations in BERT and GPT-2, grouping tokens by properties such as length, part of speech, and syntactic structure.</p>
-              <p class="publication-links"><a href="https://aclanthology.org/2026.conll-main.10/">[paper]</a><a href="https://aclanthology.org/2026.conll-main.10.pdf" type="application/pdf">[PDF]</a><a href="/publications/linguistic-profiling.bib" download>[BibTeX]</a><a href="https://ldomenichelli.github.io/linguistic_profiling_of_transformer/">[Explore the results]</a></p>
+              <p class="publication-summary">In BERT and GPT-2, nouns and verbs tend to occupy higher-dimensional regions of the embedding space than short function words. Sentence position also matters, especially in GPT-2.</p>
+              <p class="publication-links"><a href="https://aclanthology.org/2026.conll-main.10/">[paper]</a> <a href="https://aclanthology.org/2026.conll-main.10.pdf" type="application/pdf">[PDF]</a> <a href="https://github.com/ldomenichelli/linguistic_profiling_of_transformer">[code]</a> <a href="/publications/linguistic-profiling.bib" download>[BibTeX]</a> <a href="https://ldomenichelli.github.io/linguistic_profiling_of_transformer/">[Explore the results]</a></p>
             </div>
           </article>
           <article class="publication-item" id="pretraining-data-ordering">
-            <a class="publication-thumb" href="/publications/paper/pretraining-order.svg" aria-label="Open thumbnail for pretraining data ordering paper">
-              <!-- Add the paper image in publications/paper/ and update this src. -->
-              <img src="/publications/paper/pretraining-order.svg" alt="Thumbnail for On the impact of pretraining data ordering" loading="lazy">
+            <a class="publication-thumb" href="/publications/paper/pretraining-order.svg" aria-label="View illustration for On the impact of pretraining data ordering in transformer encoder- and decoder-only language models">
+              <img src="/publications/paper/pretraining-order.svg" alt="Title page illustration for the study of pretraining data order." width="640" height="480" loading="lazy">
             </a>
             <div>
-              <h4 class="publication-title">On the impact of pretraining data ordering in transformer encoder- and decoder-only language models</h4>
-              <p class="publication-authors">L. Dini, <strong>Lucia Domenichelli</strong>, D. Brunato, F. Dell’Orletta.</p>
-              <p class="publication-venue">Knowledge-Based Systems, 2026</p>
-              <p class="publication-links"><a href="https://www.sciencedirect.com/science/article/pii/S0950705126005769">[paper]</a></p>
+              <h4 class="publication-title"><a href="/publications/pretraining-data-ordering/">On the impact of pretraining data ordering in transformer encoder- and decoder-only language models</a></h4>
+              <p class="publication-authors">Luca Dini, <strong>Lucia Domenichelli</strong>, Dominique Brunato, Felice Dell&#x27;Orletta.</p>
+              <p class="publication-venue">Knowledge-Based Systems · 2026</p>
+              <p class="publication-summary">Encoders were generally more sensitive to the order of the pretraining sentences. Decoders changed most when training began with difficult examples.</p>
+              <p class="publication-links"><a href="https://doi.org/10.1016/j.knosys.2026.115850">[paper]</a> <a href="https://iris.cnr.it/bitstream/20.500.14243/580564/1/1-s2.0-S0950705126005769-main.pdf" type="application/pdf">[PDF]</a> <a href="https://github.com/lucadinidue/curriculum_learning">[code]</a> <a href="/publications/pretraining-data-ordering.bib" download>[BibTeX]</a></p>
             </div>
           </article>
           <article class="publication-item" id="eye-tracking-linguistic-analysis">
-            <a class="publication-thumb" href="/publications/paper/eye-tracking-linguistic-analysis.svg" aria-label="Open thumbnail for The Role of Eye-Tracking Data in Encoder-Based Models">
-              <!-- Add the paper image in publications/paper/ and update this src. -->
-              <img src="/publications/paper/eye-tracking-linguistic-analysis.svg" alt="Thumbnail for The Role of Eye-Tracking Data in Encoder-Based Models" loading="lazy">
+            <a class="publication-thumb" href="/publications/paper/eye-tracking-linguistic-analysis.svg" aria-label="View illustration for The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis">
+              <img src="/publications/paper/eye-tracking-linguistic-analysis.svg" alt="Title page illustration for the linguistic analysis of eye-tracking data." width="640" height="480" loading="lazy">
             </a>
             <div>
-              <h4 class="publication-title">The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis</h4>
-              <p class="publication-authors"><strong>Lucia Domenichelli</strong>, L. Dini, D. Brunato, F. Dell’Orletta.</p>
+              <h4 class="publication-title"><a href="/publications/eye-tracking-linguistic-analysis/">The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis</a></h4>
+              <p class="publication-authors"><strong>Lucia Domenichelli</strong>, Luca Dini, Dominique Brunato, Felice Dell&#x27;Orletta.</p>
               <p class="publication-venue">CLiC-it 2025</p>
-              <p class="publication-links"><a href="https://aclanthology.org/2025.clicit-1.41.pdf">[paper]</a></p>
+              <p class="publication-summary">After fine-tuning on eye-tracking data, XLM-RoBERTa paid more attention to words close to their syntactic heads in English and Italian. Their representations also became more compact.</p>
+              <p class="publication-links"><a href="https://aclanthology.org/2025.clicit-1.41/">[paper]</a> <a href="https://aclanthology.org/2025.clicit-1.41.pdf" type="application/pdf">[PDF]</a> <a href="https://github.com/lucadinidue/eye_tracking_representations_shift">[code]</a> <a href="/publications/eye-tracking-linguistic-analysis.bib" download>[BibTeX]</a></p>
             </div>
           </article>
           <article class="publication-item" id="human-reading-nlm-understanding">
-            <a class="publication-thumb" href="/publications/paper/human-reading.svg" aria-label="Open thumbnail for From Human Reading to NLM Understanding">
-              <!-- Add the paper image in publications/paper/ and update this src. -->
-              <img src="/publications/paper/human-reading.svg" alt="Thumbnail for From Human Reading to NLM Understanding" loading="lazy">
+            <a class="publication-thumb" href="/publications/paper/human-reading.svg" aria-label="View illustration for From Human Reading to NLM Understanding: Evaluating the Role of Eye-Tracking Data in Encoder-Based Models">
+              <img src="/publications/paper/human-reading.svg" alt="Training strategies for combining gaze prediction with downstream language tasks." width="640" height="480" loading="lazy">
             </a>
             <div>
-              <h4 class="publication-title">From Human Reading to NLM Understanding: Evaluating the Role of Eye-Tracking Data in Encoder-Based Models</h4>
-              <p class="publication-authors">L. Dini, <strong>Lucia Domenichelli</strong>, D. Brunato, F. Dell’Orletta.</p>
+              <h4 class="publication-title"><a href="/publications/human-reading-nlm-understanding/">From Human Reading to NLM Understanding: Evaluating the Role of Eye-Tracking Data in Encoder-Based Models</a></h4>
+              <p class="publication-authors">Luca Dini, <strong>Lucia Domenichelli</strong>, Dominique Brunato, Felice Dell&#x27;Orletta.</p>
               <p class="publication-venue">ACL 2025</p>
-              <p class="publication-links"><a href="https://aclanthology.org/2025.acl-long.870/">[paper]</a><a href="https://x.com/ItaliaNLP_Lab/status/1923371886823473608">[announcement]</a></p>
+              <p class="publication-summary">We compared ways of teaching RoBERTa to predict human reading patterns. Several training strategies brought attention closer to readers’ gaze while largely preserving performance on language tasks.</p>
+              <p class="publication-links"><a href="https://aclanthology.org/2025.acl-long.870/">[paper]</a> <a href="https://aclanthology.org/2025.acl-long.870.pdf" type="application/pdf">[PDF]</a> <a href="https://github.com/lucadinidue/eye_tracking_injection">[code]</a> <a href="/publications/human-reading-nlm-understanding.bib" download>[BibTeX]</a></p>
             </div>
           </article>
         </div>
@@ -527,7 +577,7 @@
           <li id="local-geometry-arxiv">
             <div class="timeline-head"><time datetime="2026-11-30">30 Nov 2026</time><span class="tag">Paper</span></div>
             <p>Our paper “<a href="https://arxiv.org/abs/2611.37257">Linguistic Features of Local Geometry in Language Models</a>” is now on arXiv! We explore how linguistic properties relate to the local geometry of representations in Pythia, Qwen, and Apertus.</p>
-            <p><a href="#linguistic-features-local-geometry">Paper details</a> · <a href="https://arxiv.org/pdf/2611.37257" type="application/pdf">PDF</a> · <a href="/publications/linguistic-features-local-geometry.bib" download>BibTeX</a></p>
+            <p data-paper="linguistic-features-local-geometry"><a href="/publications/linguistic-features-local-geometry/" aria-label="Paper details for Linguistic Features of Local Geometry in Language Models">Paper details</a> · <a href="https://arxiv.org/pdf/2611.37257" type="application/pdf">PDF</a> · <a href="/publications/linguistic-features-local-geometry.bib" download>BibTeX</a> · <a href="https://ldomenichelli.github.io/linguistic-features-of-local-geometry-in-language-models/">Explore the results</a></p>
           </li>
           <li id="second-year-phd-review">
             <div class="timeline-head"><time datetime="2026-10-13">13 Oct 2026</time><span class="tag">Milestone</span></div>
@@ -540,7 +590,8 @@
           </li>
           <li>
             <div class="timeline-head"><time datetime="2026-09">14–16 Sep 2026</time><span class="tag">Award</span></div>
-            <p>At <a href="https://clic2026.unipa.it/">CLiC-it 2026</a> in Palermo, our paper “<a href="#from-weights-to-representations">From Weights to Representations</a>” won the Best Student Paper Award.</p>
+            <p>At <a href="https://clic2026.unipa.it/">CLiC-it 2026</a> in Palermo, our paper “<a href="/publications/from-weights-to-representations/">From Weights to Representations</a>” won the Best Student Paper Award.</p>
+            <p data-paper="from-weights-to-representations"><a href="/publications/from-weights-to-representations/" aria-label="Paper details for From Weights to Representations: How Pre-Training Data Order Shapes Language Models">Paper details</a> · <a href="https://lucadinidue.github.io/publications/dini-etal-2026-weights/">Abstract</a> · <a href="/publications/from-weights-to-representations.bib" download>BibTeX</a></p>
             <p><a href="https://x.com/ItaliaNLP_Lab/status/2100226234433036434">Announcement</a> · <a href="https://www.ilc.cnr.it/clic-it-best-student-paper-award/">CNR-ILC news</a></p>
           </li>
           <li>
@@ -558,6 +609,7 @@
           <li>
             <div class="timeline-head"><time datetime="2026-07">Jul 2026</time><span class="tag">Oral presentation</span></div>
             <p>Oral presentation of “<a href="https://aclanthology.org/2026.conll-main.10/">Linguistic Profiling of Transformer Embedding Geometry</a>” at CoNLL 2026, San Diego.</p>
+            <p data-paper="linguistic-profiling"><a href="/publications/linguistic-profiling/" aria-label="Paper details for Linguistic Profiling of Transformer Embedding Geometry">Paper details</a> · <a href="https://aclanthology.org/2026.conll-main.10.pdf" type="application/pdf">PDF</a> · <a href="/publications/linguistic-profiling.bib" download>BibTeX</a> · <a href="https://ldomenichelli.github.io/linguistic_profiling_of_transformer/">Explore the results</a></p>
             <p><a href="/posts/acl-san-diego-2026/">San Diego notes</a></p>
             <details class="photo-disclosure">
               <summary>View photo · San Diego</summary>
@@ -566,6 +618,11 @@
                 <figcaption>San Diego, July 2026.</figcaption>
               </figure>
             </details>
+          </li>
+          <li id="news-pretraining-data-ordering">
+            <div class="timeline-head"><time datetime="2026-06">Jun 2026</time><span class="tag">Paper</span></div>
+            <p>Our paper “<a href="https://doi.org/10.1016/j.knosys.2026.115850">On the impact of pretraining data ordering in transformer encoder- and decoder-only language models</a>” appeared in <cite>Knowledge-Based Systems</cite>.</p>
+            <p data-paper="pretraining-data-ordering"><a href="/publications/pretraining-data-ordering/" aria-label="Paper details for On the impact of pretraining data ordering in transformer encoder- and decoder-only language models">Paper details</a> · <a href="https://iris.cnr.it/bitstream/20.500.14243/580564/1/1-s2.0-S0950705126005769-main.pdf" type="application/pdf">PDF</a> · <a href="/publications/pretraining-data-ordering.bib" download>BibTeX</a></p>
           </li>
           <li>
             <div class="timeline-head"><time datetime="2026">2026</time><span class="tag">Workshop</span></div>
@@ -586,6 +643,11 @@
               </figure>
             </details>
           </li>
+          <li id="news-eye-tracking-linguistic-analysis">
+            <div class="timeline-head"><time datetime="2025-09">Sep 2025</time><span class="tag">Paper</span></div>
+            <p>Our paper “<a href="https://aclanthology.org/2025.clicit-1.41/">The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis</a>” appeared in the proceedings of CLiC-it 2025.</p>
+            <p data-paper="eye-tracking-linguistic-analysis"><a href="/publications/eye-tracking-linguistic-analysis/" aria-label="Paper details for The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis">Paper details</a> · <a href="https://aclanthology.org/2025.clicit-1.41.pdf" type="application/pdf">PDF</a> · <a href="/publications/eye-tracking-linguistic-analysis.bib" download>BibTeX</a></p>
+          </li>
           <li>
             <div class="timeline-head"><time datetime="2025-09-01">Sep 2025</time><span class="tag">Milestone</span></div>
             <p>Completed my first-year PhD report.</p>
@@ -594,6 +656,7 @@
           <li id="acl-vienna-2025-poster">
             <div class="timeline-head"><time datetime="2025-07-30">30 Jul 2025</time><span class="tag">Poster</span></div>
             <p>Our paper “<a href="https://aclanthology.org/2025.acl-long.870/">From Human Reading to NLM Understanding: Evaluating the Role of Eye-Tracking Data in Encoder-Based Models</a>” was presented at ACL 2025 in Vienna.</p>
+            <p data-paper="human-reading-nlm-understanding"><a href="/publications/human-reading-nlm-understanding/" aria-label="Paper details for From Human Reading to NLM Understanding: Evaluating the Role of Eye-Tracking Data in Encoder-Based Models">Paper details</a> · <a href="https://aclanthology.org/2025.acl-long.870.pdf" type="application/pdf">PDF</a> · <a href="/publications/human-reading-nlm-understanding.bib" download>BibTeX</a></p>
             <p><a href="https://underline.io/lecture/123152-from-human-reading-to-nlm-understanding-evaluating-the-role-of-eye-tracking-data-in-encoder-based-models">ACL 2025 poster on Underline</a></p>
           </li>
           <li>

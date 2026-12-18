@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis | Lucia Domenichelli</title>
+  <meta name="description" content="After fine-tuning on eye-tracking data, XLM-RoBERTa paid more attention to words close to their syntactic heads in English and Italian. Their representations also became more compact.">
+  <link rel="canonical" href="https://ldomenichelli.github.io/publications/eye-tracking-linguistic-analysis/">
+  <link rel="icon" href="/favicon-dithered.ico">
+  <link rel="stylesheet" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css">
+  <link rel="stylesheet" href="/assets/css/site-theme.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/publications.css">
+  <meta name="citation_title" content="The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis">
+  <meta name="citation_author" content="Lucia Domenichelli">
+  <meta name="citation_author" content="Luca Dini">
+  <meta name="citation_author" content="Dominique Brunato">
+  <meta name="citation_author" content="Felice Dell&#x27;Orletta">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_language" content="en">
+  <meta name="citation_conference_title" content="Proceedings of the Eleventh Italian Conference on Computational Linguistics (CLiC-it 2025)">
+  <meta name="citation_publisher" content="CEUR Workshop Proceedings">
+  <meta name="citation_firstpage" content="408">
+  <meta name="citation_lastpage" content="422">
+  <link rel="alternate" type="application/x-bibtex" href="/publications/eye-tracking-linguistic-analysis.bib">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://aclanthology.org/2025.clicit-1.41/",
+  "name": "The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis",
+  "url": "https://ldomenichelli.github.io/publications/eye-tracking-linguistic-analysis/",
+  "sameAs": "https://aclanthology.org/2025.clicit-1.41.pdf#page=1",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lucia Domenichelli",
+      "@id": "https://ldomenichelli.github.io/#lucia-domenichelli"
+    },
+    {
+      "@type": "Person",
+      "name": "Luca Dini"
+    },
+    {
+      "@type": "Person",
+      "name": "Dominique Brunato"
+    },
+    {
+      "@type": "Person",
+      "name": "Felice Dell'Orletta"
+    }
+  ],
+  "datePublished": "2025-09",
+  "inLanguage": "en",
+  "description": "After fine-tuning on eye-tracking data, XLM-RoBERTa paid more attention to words close to their syntactic heads in English and Italian. Their representations also became more compact.",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the Eleventh Italian Conference on Computational Linguistics (CLiC-it 2025)"
+  },
+  "subjectOf": {
+    "@type": "SoftwareSourceCode",
+    "codeRepository": "https://github.com/lucadinidue/eye_tracking_representations_shift"
+  },
+  "pageStart": "408",
+  "pageEnd": "422",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CEUR Workshop Proceedings"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://aclanthology.org/2025.clicit-1.41.pdf"
+  },
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body class="dark publication-page" id="top">
+<header class="header">
+  <nav class="nav" aria-label="Primary">
+    <div class="logo"><a href="/" aria-label="Lucia’s room — Home">lucia's room</a></div>
+    <button id="menu-trigger" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="menu hidden">
+      <li><a href="/about/">about</a></li><li><a href="/posts/">notes</a></li>
+      <li><a href="/projects/">projects</a></li><li><a href="/random/">hobbies</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="main">
+<article class="paper">
+  <header>
+    <p class="paper-topic"><a href="/about/#news-title">← News</a> / Eye-tracking</p>
+    <h1>The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis</h1>
+    <p class="byline">Lucia Domenichelli, Luca Dini, Dominique Brunato, Felice Dell&#x27;Orletta</p>
+    <p class="venue">CLiC-it 2025</p>
+    <div class="paper-links"><a href="https://aclanthology.org/2025.clicit-1.41.pdf#page=1">Original abstract</a> <a href="https://aclanthology.org/2025.clicit-1.41.pdf" type="application/pdf">Full text (PDF)</a> <a href="https://github.com/lucadinidue/eye_tracking_representations_shift">Code</a> <a href="/publications/eye-tracking-linguistic-analysis.bib" download>BibTeX</a></div>
+  </header>
+  <section class="research-question">
+    <h2>Which words receive more attention after a multilingual encoder learns to predict eye movements?</h2>
+    <p>After fine-tuning on eye-tracking data, XLM-RoBERTa paid more attention to words close to their syntactic heads in English and Italian. Their representations also became more compact.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>We fine-tuned XLM-RoBERTa-base separately for each of 25 English and 9 Italian readers to predict five gaze measures from the Multilingual Eye-tracking Corpus (MECO). On the English EWT and Italian ISDT treebanks, we grouped words by length, part of speech, sentence position and distance to their syntactic head. We compared attention, isotropy and linear intrinsic dimensionality across layers before and after fine-tuning.</p>
+  </section>
+  <section>
+    <h2>What we found</h2>
+    <ul>
+      <li>Determiners, adpositions and auxiliary verbs generally gained attention, while punctuation lost attention.</li>
+      <li>The shift toward words near their syntactic head was especially pronounced when the head followed the word.</li>
+      <li>In Italian, the estimated linear intrinsic dimension of word representations in the final layer fell from about 650 to fewer than 100 after fine-tuning.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Scope and limitations</h2>
+    <p>We studied one multilingual encoder and two languages. Our attention measure tracks the link from the start-of-sentence token to the first subtoken of each word.</p>
+  </section>
+  <section><h2>Research materials</h2><div class="paper-links"><a href="https://clic2025.unica.it/wp-content/uploads/2025/09/40_main_long.pdf">Conference PDF</a></div></section>
+  <section id="citation">
+    <h2>Citation</h2>
+    <p>Lucia Domenichelli, Luca Dini, Dominique Brunato, Felice Dell&#x27;Orletta (2025). The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis.
+    <cite>Proceedings of the Eleventh Italian Conference on Computational Linguistics (CLiC-it 2025), 408–422</cite>. <a href="https://aclanthology.org/2025.clicit-1.41/">Publication record</a></p>
+    <details>
+      <summary>View BibTeX</summary>
+      <pre><code>@inproceedings{domenichelli-etal-2025-role,
+  title = {{The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis}},
+  author = {Domenichelli, Lucia and Dini, Luca and Brunato, Dominique and Dell&#x27;Orletta, Felice},
+  year = {2025},
+  booktitle = {Proceedings of the Eleventh Italian Conference on Computational Linguistics (CLiC-it 2025)},
+  pages = {408--422},
+  publisher = {CEUR Workshop Proceedings},
+  url = {https://aclanthology.org/2025.clicit-1.41/}
+}</code></pre>
+      <a href="/publications/eye-tracking-linguistic-analysis.bib" download>Download .bib</a>
+    </details>
+  </section>
+  <aside class="related"><h2>Related research</h2><a href="/publications/human-reading-nlm-understanding/">Can RoBERTa learn from eye-tracking data while retaining its performance on language tasks?</a></aside>
+</article>
+</main>
+<footer class="footer"><a href="/">lucia's room</a> · <a href="/privacy/">privacy</a></footer>
+<script src="/assets/js/site-shell.js" defer></script>
+</body>
+</html>

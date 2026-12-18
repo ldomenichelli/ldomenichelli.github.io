@@ -1,0 +1,222 @@
+[
+  {
+    "slug": "linguistic-features-local-geometry",
+    "topic": "Representation geometry",
+    "venue": "arXiv:2611.37257 · 27 Nov 2026",
+    "date": "2026-11-27",
+    "type": "misc",
+    "key": "domenichelli-etal-2026-local-geometry",
+    "bib": {
+      "title": "Linguistic Features of Local Geometry in Language Models",
+      "author": "Domenichelli, Lucia and Macocco, Iuri and Brunato, Dominique and Dell'Orletta, Felice and Baroni, Marco",
+      "year": "2026",
+      "eprint": "2611.37257",
+      "archivePrefix": "arXiv",
+      "primaryClass": "cs.CL",
+      "doi": "10.48550/arXiv.2611.37257",
+      "url": "https://arxiv.org/abs/2611.37257"
+    },
+    "image": "local-geometry-figure-1.svg",
+    "code": "https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models",
+    "pdf": "https://arxiv.org/pdf/2611.37257",
+    "explorer": "https://ldomenichelli.github.io/linguistic-features-of-local-geometry-in-language-models/",
+    "question": "Which linguistic features predict the local intrinsic dimension of a passage’s representation?",
+    "summary": "In Pythia, Qwen and Apertus, passage length mattered most in the early layers. Nouns, pronouns and grammatical relations helped predict pointwise intrinsic dimensionality deeper in the model, with the best predictions in the middle layers.",
+    "method": "We sampled short English passages from The Pile. For each passage, we took the final non-padding token’s representation and found its 1,000 nearest neighbours among 15,000 separate reference passages. We estimated pointwise intrinsic dimensionality with Expected Simplex Skewness (ESS), then trained a random forest to predict it from 43 Profiling-UD features and three frequency measures.",
+    "findings": [
+      "In the middle layers, the linguistic profile explained between 44% and 55% of the variation in pointwise dimension across passages.",
+      "Removing the frequency measures barely changed the scores. Removing surface features, including token and sentence counts, had a larger effect in the early layers.",
+      "The middle layers retained their advantage when we varied the estimator and neighbourhood size."
+    ],
+    "limits": "The estimate depends on which passages form the reference set and how we define a neighbourhood. A high value describes the local geometry around a representation. It cannot tell us how hard the passage is to read.",
+    "resources": {
+      "Reproduction guide": "https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models/blob/main/REPRODUCIBILITY.md",
+      "Data and feature definitions": "https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models/blob/main/DATA.md",
+      "Figures and tables": "https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models/tree/main/paper/current",
+      "Dimensionality notebook": "/projects/intrinsic-dimensionality/#language-models",
+      "Repository citation (CFF)": "https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models/blob/main/CITATION.cff"
+    },
+    "alt": "Figure 1. A linguistic profile predicts the local dimension estimated from the nearest neighbours of a passage in a separate reference set."
+  },
+  {
+    "slug": "from-weights-to-representations",
+    "topic": "Pretraining order",
+    "venue": "CLiC-it 2026",
+    "date": "2026-09",
+    "type": "inproceedings",
+    "key": "dini-etal-2026-weights",
+    "bib": {
+      "title": "From Weights to Representations: How Pre-Training Data Order Shapes Language Models",
+      "author": "Dini, Luca and Domenichelli, Lucia and Brunato, Dominique and Dell'Orletta, Felice",
+      "year": "2026",
+      "booktitle": "Proceedings of the Twelfth Italian Conference on Computational Linguistics (CLiC-it 2026)",
+      "url": "https://lucadinidue.github.io/publications/dini-etal-2026-weights/",
+      "address": "Palermo, Italy"
+    },
+    "image": "from-weights-to-representations.svg",
+    "code": "https://github.com/lucadinidue/all_the_models_distances",
+    "award": "Best Student Paper Award",
+    "announcement": "https://www.ilc.cnr.it/clic-it-best-student-paper-award/",
+    "question": "When pretraining order changes a model’s weights, do its sentence representations change just as much?",
+    "summary": "In 48 GPT-2-style models, starting pretraining with easier sentences produced the largest differences in weights. Starting with harder sentences produced the largest differences in sentence representations.",
+    "method": "We used the same ten million sentences from Italian Wikipedia in 16 orders, each with three random initializations. For pairs with the same initialization, we measured weight similarity across layers using a block-diagonal variant of centered kernel alignment (biCKA). We then compared activations on 10,000 held-out sentences using linear CKA.",
+    "findings": [
+      "Ordering sentences from easy to difficult produced the largest differences in weights, especially in the query and key projections of attention layers.",
+      "Reversing the curriculum produced the largest differences in sentence representations, particularly in deeper layers.",
+      "Representations varied most across models for short sentences with simple syntax and few proper nouns."
+    ],
+    "limits": "The comparisons cover one decoder architecture trained on Italian Wikipedia. Differences in weights or activations alone tell us little about which model will perform better on a downstream task.",
+    "resources": {
+      "Conference programme": "https://clic2026.unipa.it/technical-program/",
+      "CNR award announcement": "https://www.ilc.cnr.it/clic-it-best-student-paper-award/",
+      "Lab announcement": "https://x.com/ItaliaNLP_Lab/status/2100226234433036434"
+    },
+    "alt": "The same training examples in different orders lead to different model representations."
+  },
+  {
+    "slug": "linguistic-profiling",
+    "topic": "Representation geometry",
+    "venue": "CoNLL 2026",
+    "date": "2026-07",
+    "type": "inproceedings",
+    "key": "domenichelli-etal-2026-linguistic",
+    "bib": {
+      "title": "Linguistic Profiling of Transformer Embedding Geometry",
+      "author": "Domenichelli, Lucia and Brunato, Dominique and Dell'Orletta, Felice",
+      "year": "2026",
+      "booktitle": "Proceedings of the 30th Conference on Computational Natural Language Learning",
+      "pages": "145--164",
+      "publisher": "Association for Computational Linguistics",
+      "doi": "10.18653/v1/2026.conll-main.10",
+      "url": "https://aclanthology.org/2026.conll-main.10/"
+    },
+    "image": "linguistic-profiling.svg",
+    "code": "https://github.com/ldomenichelli/linguistic_profiling_of_transformer",
+    "pdf": "https://aclanthology.org/2026.conll-main.10.pdf",
+    "explorer": "https://ldomenichelli.github.io/linguistic_profiling_of_transformer/",
+    "question": "How does the geometry of token embeddings vary with part of speech and syntactic structure?",
+    "summary": "In BERT and GPT-2, nouns and verbs tend to occupy higher-dimensional regions of the embedding space than short function words. Sentence position also matters, especially in GPT-2.",
+    "method": "We grouped words from the English Web Treebank (UD English-EWT) by sentence position, length, part of speech, distance to the syntactic head and number of dependents of a verb. At each layer of BERT-base and GPT-2, we measured how evenly the representations spread across directions (isotropy) and estimated their intrinsic dimension with linear and nonlinear methods.",
+    "findings": [
+      "BERT generally spread variation across more directions than GPT-2. In GPT-2, the first tokens of sentences formed a tight cluster that accounted for much of the directional bias.",
+      "Longer words and verbs with more dependents tended to occupy higher-dimensional regions in both models.",
+      "Token frequency affected isotropy and linear dimension estimates more strongly than the nonlinear estimates."
+    ],
+    "limits": "These comparisons cover two models and one English treebank. Grammatical role, frequency and sentence position often vary together, so the comparisons cannot isolate the effect of any one feature.",
+    "resources": {
+      "Analysis notebooks and data": "https://github.com/ldomenichelli/linguistic_profiling_of_transformer/tree/main/code",
+      "Figures and tables": "https://github.com/ldomenichelli/linguistic_profiling_of_transformer/tree/main/plots_main",
+      "UD English-EWT": "https://universaldependencies.org/treebanks/en_ewt/index.html",
+      "Dimensionality notebook": "/projects/intrinsic-dimensionality/#language-models",
+      "Repository citation (CFF)": "https://github.com/ldomenichelli/linguistic_profiling_of_transformer/blob/main/CITATION.cff"
+    },
+    "distinction": "Oral presentation",
+    "alt": "A dependency tree alongside geometric measurements of token representations."
+  },
+  {
+    "slug": "pretraining-data-ordering",
+    "topic": "Pretraining order",
+    "venue": "Knowledge-Based Systems · 2026",
+    "date": "2026-06-07",
+    "type": "article",
+    "key": "dini-etal-2026-pretraining",
+    "bib": {
+      "title": "On the impact of pretraining data ordering in transformer encoder- and decoder-only language models",
+      "author": "Dini, Luca and Domenichelli, Lucia and Brunato, Dominique and Dell'Orletta, Felice",
+      "year": "2026",
+      "journal": "Knowledge-Based Systems",
+      "volume": "342",
+      "pages": "115850",
+      "publisher": "Elsevier",
+      "doi": "10.1016/j.knosys.2026.115850",
+      "url": "https://doi.org/10.1016/j.knosys.2026.115850"
+    },
+    "image": "pretraining-order.svg",
+    "code": "https://github.com/lucadinidue/curriculum_learning",
+    "pdf": "https://iris.cnr.it/bitstream/20.500.14243/580564/1/1-s2.0-S0950705126005769-main.pdf",
+    "question": "Does pretraining on easier sentences first affect encoders and decoders in the same way?",
+    "summary": "Encoders were generally more sensitive to the order of the pretraining sentences. Decoders changed most when training began with difficult examples.",
+    "method": "We pretrained BERT-style encoders and GPT-style decoders on Italian text. We sorted sentences by length or by one of two readability scores, Gulpease and READ-IT, and compared both directions of each ordering with random shuffles. We tracked training progress, probed linguistic knowledge at several checkpoints and measured embedding geometry and performance on downstream tasks.",
+    "findings": [
+      "Encoders showed larger changes in learning dynamics across curricula. Decoders were relatively stable when training progressed from easier to harder examples.",
+      "Early improvements on linguistic probes appeared to reflect which examples the models had already seen. Later differences depended on the linguistic properties emphasized by each curriculum.",
+      "Data order often concentrated more of the variation in embeddings along a few directions, while estimates of nonlinear intrinsic dimensionality changed little."
+    ],
+    "limits": "No ordering consistently improved performance across the tested tasks. These results concern the architectures and measures of sentence complexity used in this study.",
+    "resources": {
+      "CNR record": "https://iris.cnr.it/handle/20.500.14243/580564"
+    },
+    "abstract_url": "https://iris.cnr.it/handle/20.500.14243/580564",
+    "alt": "Title page illustration for the study of pretraining data order."
+  },
+  {
+    "slug": "eye-tracking-linguistic-analysis",
+    "topic": "Eye-tracking",
+    "venue": "CLiC-it 2025",
+    "date": "2025-09",
+    "type": "inproceedings",
+    "key": "domenichelli-etal-2025-role",
+    "bib": {
+      "title": "The Role of Eye-Tracking Data in Encoder-Based Models: An In-depth Linguistic Analysis",
+      "author": "Domenichelli, Lucia and Dini, Luca and Brunato, Dominique and Dell'Orletta, Felice",
+      "year": "2025",
+      "booktitle": "Proceedings of the Eleventh Italian Conference on Computational Linguistics (CLiC-it 2025)",
+      "pages": "408--422",
+      "publisher": "CEUR Workshop Proceedings",
+      "url": "https://aclanthology.org/2025.clicit-1.41/"
+    },
+    "image": "eye-tracking-linguistic-analysis.svg",
+    "code": "https://github.com/lucadinidue/eye_tracking_representations_shift",
+    "pdf": "https://aclanthology.org/2025.clicit-1.41.pdf",
+    "question": "Which words receive more attention after a multilingual encoder learns to predict eye movements?",
+    "summary": "After fine-tuning on eye-tracking data, XLM-RoBERTa paid more attention to words close to their syntactic heads in English and Italian. Their representations also became more compact.",
+    "method": "We fine-tuned XLM-RoBERTa-base separately for each of 25 English and 9 Italian readers to predict five gaze measures from the Multilingual Eye-tracking Corpus (MECO). On the English EWT and Italian ISDT treebanks, we grouped words by length, part of speech, sentence position and distance to their syntactic head. We compared attention, isotropy and linear intrinsic dimensionality across layers before and after fine-tuning.",
+    "findings": [
+      "Determiners, adpositions and auxiliary verbs generally gained attention, while punctuation lost attention.",
+      "The shift toward words near their syntactic head was especially pronounced when the head followed the word.",
+      "In Italian, the estimated linear intrinsic dimension of word representations in the final layer fell from about 650 to fewer than 100 after fine-tuning."
+    ],
+    "limits": "We studied one multilingual encoder and two languages. Our attention measure tracks the link from the start-of-sentence token to the first subtoken of each word.",
+    "resources": {
+      "Conference PDF": "https://clic2025.unica.it/wp-content/uploads/2025/09/40_main_long.pdf"
+    },
+    "abstract_url": "https://aclanthology.org/2025.clicit-1.41.pdf#page=1",
+    "alt": "Title page illustration for the linguistic analysis of eye-tracking data."
+  },
+  {
+    "slug": "human-reading-nlm-understanding",
+    "topic": "Eye-tracking",
+    "venue": "ACL 2025",
+    "date": "2025-07",
+    "type": "inproceedings",
+    "key": "dini-etal-2025-human",
+    "bib": {
+      "title": "From Human Reading to NLM Understanding: Evaluating the Role of Eye-Tracking Data in Encoder-Based Models",
+      "author": "Dini, Luca and Domenichelli, Lucia and Brunato, Dominique and Dell'Orletta, Felice",
+      "year": "2025",
+      "booktitle": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "pages": "17796--17813",
+      "publisher": "Association for Computational Linguistics",
+      "doi": "10.18653/v1/2025.acl-long.870",
+      "url": "https://aclanthology.org/2025.acl-long.870/"
+    },
+    "image": "human-reading.svg",
+    "code": "https://github.com/lucadinidue/eye_tracking_injection",
+    "pdf": "https://aclanthology.org/2025.acl-long.870.pdf",
+    "question": "Can RoBERTa learn from eye-tracking data while retaining its performance on language tasks?",
+    "summary": "We compared ways of teaching RoBERTa to predict human reading patterns. Several training strategies brought attention closer to readers’ gaze while largely preserving performance on language tasks.",
+    "method": "We trained RoBERTa-base to predict five gaze measures from 12 readers in the English section of the Ghent Eye-Tracking Corpus (GECO). We compared sequential fine-tuning, low-rank adaptation (LoRA) and multitask learning across nine GLUE tasks and a sentence complexity task.",
+    "findings": [
+      "Full fine-tuning after gaze prediction yielded an average task score of 0.82, close to the task-only baseline of 0.83.",
+      "Interleaving gaze prediction with task training raised the mean absolute correlation between final-layer attention and total reading time from 0.08 to 0.24.",
+      "Gaze training alone reduced the estimated linear intrinsic dimension of final-layer representations on GECO from 297 to 160."
+    ],
+    "limits": "The gaze data came from people reading a single novel in English. A stronger correlation with reading time does not establish that the model reads like a human.",
+    "resources": {
+      "Conference talk (MP4)": "https://aclanthology.org/2025.acl-long.870.mp4",
+      "Conference poster": "https://underline.io/lecture/123152-from-human-reading-to-nlm-understanding-evaluating-the-role-of-eye-tracking-data-in-encoder-based-models",
+      "Lab announcement": "https://x.com/ItaliaNLP_Lab/status/1923371886823473608"
+    },
+    "alt": "Training strategies for combining gaze prediction with downstream language tasks."
+  }
+]

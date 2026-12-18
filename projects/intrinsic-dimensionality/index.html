@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>The dimensionality notebook | lucia’s room</title>
-  <meta name="description" content="Notes on estimating intrinsic dimensionality. A worked example on a Swiss roll, references and a small experiment with point clouds.">
+  <meta name="description" content="Estimate intrinsic dimensionality on a Swiss roll, compare methods in an interactive lab and see how local estimates relate to language model representations.">
   <meta name="author" content="Lucia">
   <link rel="canonical" href="https://ldomenichelli.github.io/projects/intrinsic-dimensionality/">
   <link rel="icon" href="/favicon-dithered.ico">
@@ -44,6 +44,7 @@
   <a href="#estimators">Estimators and references</a>
   <a href="#experiment">Point clouds</a>
   <a href="#comparison">Results</a>
+  <a href="#language-models">Applications in language models</a>
 </nav>
 <section id="estimators" class="id-guide" aria-labelledby="guide-title">
   <h2 id="guide-title">Estimators and references</h2>
@@ -400,6 +401,26 @@
   <p class="id-lab-loading">Computing distances…</p>
   <noscript><p>Enable JavaScript to generate samples and estimate dimension. The methods and references are available above.</p></noscript>
 </section>
+</section>
+<section id="language-models" aria-labelledby="applications-title">
+  <h2 id="applications-title">Applications in language models</h2>
+  <p>Go back to <a data-example href="?dataset=swissroll&amp;n=240&amp;k=16&amp;seed=42&amp;point=37#experiment">point 37 with 16 neighbours</a>
+    and use the right arrow under the plot to select point 38. The local MLE drops from
+    <strong>3.25</strong> to <strong>2.37</strong>. Both points lie on the same two-dimensional sheet.
+    When the points represent texts, I’d like to know how much of this variation we can predict
+    from the language itself.</p>
+  <p><strong>One point per token.</strong> In
+    <a href="/publications/linguistic-profiling/"><cite>Linguistic Profiling of Transformer Embedding Geometry</cite></a>,
+    we grouped tokens by part of speech and compared the resulting clouds layer by layer.
+    In both BERT and GPT-2, open-class words such as nouns and verbs tended to occupy
+    higher-dimensional spaces than function words.</p>
+  <p><strong>One point per passage.</strong> In
+    <a href="/publications/linguistic-features-local-geometry/"><cite>Linguistic Features of Local Geometry in Language Models</cite></a>,
+    we estimated a local dimension for each passage using a fixed set of reference passages.
+    In Pythia, Qwen and Apertus, linguistic features predicted these estimates best in the middle layers.</p>
+  <p>What happens as a model learns?
+    <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/61c2c6338033da68885e0226881cbe71-Abstract-Conference.html">Ruppik et al. (2025)</a>
+    tracked the mean of local dimension estimates during training and fine-tuning.</p>
 </section>
 <a class="id-back-to-top" href="#top">Back to the top ↑</a>
 </main>

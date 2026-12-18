@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linguistic Features of Local Geometry in Language Models | Lucia Domenichelli</title>
+  <meta name="description" content="In Pythia, Qwen and Apertus, passage length mattered most in the early layers. Nouns, pronouns and grammatical relations helped predict pointwise intrinsic dimensionality deeper in the model, with the best predictions in the middle layers.">
+  <link rel="canonical" href="https://ldomenichelli.github.io/publications/linguistic-features-local-geometry/">
+  <link rel="icon" href="/favicon-dithered.ico">
+  <link rel="stylesheet" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css">
+  <link rel="stylesheet" href="/assets/css/site-theme.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/publications.css">
+  <meta name="citation_title" content="Linguistic Features of Local Geometry in Language Models">
+  <meta name="citation_author" content="Lucia Domenichelli">
+  <meta name="citation_author" content="Iuri Macocco">
+  <meta name="citation_author" content="Dominique Brunato">
+  <meta name="citation_author" content="Felice Dell&#x27;Orletta">
+  <meta name="citation_author" content="Marco Baroni">
+  <meta name="citation_publication_date" content="2026/11/27">
+  <meta name="citation_language" content="en">
+  <meta name="citation_doi" content="10.48550/arXiv.2611.37257">
+  <meta name="citation_arxiv_id" content="2611.37257">
+  <link rel="alternate" type="application/x-bibtex" href="/publications/linguistic-features-local-geometry.bib">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://doi.org/10.48550/arXiv.2611.37257",
+  "name": "Linguistic Features of Local Geometry in Language Models",
+  "url": "https://ldomenichelli.github.io/publications/linguistic-features-local-geometry/",
+  "sameAs": "https://arxiv.org/abs/2611.37257",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lucia Domenichelli",
+      "@id": "https://ldomenichelli.github.io/#lucia-domenichelli"
+    },
+    {
+      "@type": "Person",
+      "name": "Iuri Macocco"
+    },
+    {
+      "@type": "Person",
+      "name": "Dominique Brunato"
+    },
+    {
+      "@type": "Person",
+      "name": "Felice Dell'Orletta"
+    },
+    {
+      "@type": "Person",
+      "name": "Marco Baroni"
+    }
+  ],
+  "datePublished": "2026-11-27",
+  "inLanguage": "en",
+  "description": "In Pythia, Qwen and Apertus, passage length mattered most in the early layers. Nouns, pronouns and grammatical relations helped predict pointwise intrinsic dimensionality deeper in the model, with the best predictions in the middle layers.",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "arXiv"
+  },
+  "subjectOf": {
+    "@type": "SoftwareSourceCode",
+    "codeRepository": "https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models"
+  },
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "arXiv",
+      "value": "2611.37257"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.48550/arXiv.2611.37257"
+    }
+  ],
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://arxiv.org/pdf/2611.37257"
+  },
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body class="dark publication-page" id="top">
+<header class="header">
+  <nav class="nav" aria-label="Primary">
+    <div class="logo"><a href="/" aria-label="Lucia’s room — Home">lucia's room</a></div>
+    <button id="menu-trigger" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="menu hidden">
+      <li><a href="/about/">about</a></li><li><a href="/posts/">notes</a></li>
+      <li><a href="/projects/">projects</a></li><li><a href="/random/">hobbies</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="main">
+<article class="paper">
+  <header>
+    <p class="paper-topic"><a href="/about/#news-title">← News</a> / Representation geometry</p>
+    <h1>Linguistic Features of Local Geometry in Language Models</h1>
+    <p class="byline">Lucia Domenichelli, Iuri Macocco, Dominique Brunato, Felice Dell&#x27;Orletta, Marco Baroni</p>
+    <p class="venue">arXiv:2611.37257 · 27 Nov 2026</p>
+    <div class="paper-links"><a href="https://arxiv.org/abs/2611.37257">Original abstract</a> <a href="https://arxiv.org/pdf/2611.37257" type="application/pdf">Full text (PDF)</a> <a href="https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models">Code</a> <a href="https://ldomenichelli.github.io/linguistic-features-of-local-geometry-in-language-models/">Explore results</a> <a href="/publications/linguistic-features-local-geometry.bib" download>BibTeX</a></div>
+  </header>
+  <section class="research-question">
+    <h2>Which linguistic features predict the local intrinsic dimension of a passage’s representation?</h2>
+    <p>In Pythia, Qwen and Apertus, passage length mattered most in the early layers. Nouns, pronouns and grammatical relations helped predict pointwise intrinsic dimensionality deeper in the model, with the best predictions in the middle layers.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>We sampled short English passages from The Pile. For each passage, we took the final non-padding token’s representation and found its 1,000 nearest neighbours among 15,000 separate reference passages. We estimated pointwise intrinsic dimensionality with Expected Simplex Skewness (ESS), then trained a random forest to predict it from 43 Profiling-UD features and three frequency measures.</p>
+  </section>
+  <section>
+    <h2>What we found</h2>
+    <ul>
+      <li>In the middle layers, the linguistic profile explained between 44% and 55% of the variation in pointwise dimension across passages.</li>
+      <li>Removing the frequency measures barely changed the scores. Removing surface features, including token and sentence counts, had a larger effect in the early layers.</li>
+      <li>The middle layers retained their advantage when we varied the estimator and neighbourhood size.</li>
+    </ul>
+  </section>
+  <section class="layer-example">
+    <h2>Comparing layers</h2>
+    <table>
+      <caption>How well did the linguistic profile predict pointwise dimension? Mean R² across five folds, with all features.</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Early</th><th scope="col">Middle</th><th scope="col">Late</th></tr></thead>
+      <tbody><tr><th scope="row">Pythia-6.9B</th><td>0.256</td><td><strong>0.505</strong></td><td>0.263</td></tr>
+<tr><th scope="row">Qwen2.5-7B</th><td>0.246</td><td><strong>0.547</strong></td><td>0.432</td></tr>
+<tr><th scope="row">Apertus-8B</th><td>0.270</td><td><strong>0.439</strong></td><td>0.311</td></tr></tbody>
+    </table>
+    <p>The notebook compares the scores in <a href="https://arxiv.org/html/2611.37257v1#S4.T2">Table 2</a>
+      with and without frequency and surface features. It runs offline in Python 3 using the published scores.</p>
+    <div class="paper-links">
+      <a href="layer-comparison.ipynb" download>Python notebook</a>
+      <a href="layer-scores.csv" download>Scores (CSV)</a>
+      <a href="CITATION.cff" download>Citation (CFF)</a>
+    </div>
+  </section>
+  <section>
+    <h2>Scope and limitations</h2>
+    <p>The estimate depends on which passages form the reference set and how we define a neighbourhood. A high value describes the local geometry around a representation. It cannot tell us how hard the passage is to read.</p>
+  </section>
+  <section><h2>Research materials</h2><div class="paper-links"><a href="https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models/blob/main/REPRODUCIBILITY.md">Reproduction guide</a>
+<a href="https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models/blob/main/DATA.md">Data and feature definitions</a>
+<a href="https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models/tree/main/paper/current">Figures and tables</a>
+<a href="/projects/intrinsic-dimensionality/#language-models">Dimensionality notebook</a>
+<a href="https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models/blob/main/CITATION.cff">Repository citation (CFF)</a></div></section>
+  <section id="citation">
+    <h2>Citation</h2>
+    <p>Lucia Domenichelli, Iuri Macocco, Dominique Brunato, Felice Dell&#x27;Orletta, Marco Baroni (2026). Linguistic Features of Local Geometry in Language Models.
+    <cite>arXiv 2611.37257 [cs.CL]</cite>. <a href="https://doi.org/10.48550/arXiv.2611.37257">doi.org/10.48550/arXiv.2611.37257</a></p>
+    <details>
+      <summary>View BibTeX</summary>
+      <pre><code>@misc{domenichelli-etal-2026-local-geometry,
+  title = {{Linguistic Features of Local Geometry in Language Models}},
+  author = {Domenichelli, Lucia and Macocco, Iuri and Brunato, Dominique and Dell&#x27;Orletta, Felice and Baroni, Marco},
+  year = {2026},
+  eprint = {2611.37257},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  doi = {10.48550/arXiv.2611.37257},
+  url = {https://arxiv.org/abs/2611.37257}
+}</code></pre>
+      <a href="/publications/linguistic-features-local-geometry.bib" download>Download .bib</a>
+    </details>
+  </section>
+  <aside class="related"><h2>Related research</h2><a href="/publications/linguistic-profiling/">How does the geometry of token embeddings vary with part of speech and syntactic structure?</a></aside>
+</article>
+</main>
+<footer class="footer"><a href="/">lucia's room</a> · <a href="/privacy/">privacy</a></footer>
+<script src="/assets/js/site-shell.js" defer></script>
+</body>
+</html>

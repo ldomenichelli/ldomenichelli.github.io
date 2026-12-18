@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On the impact of pretraining data ordering in transformer encoder- and decoder-only language models | Lucia Domenichelli</title>
+  <meta name="description" content="Encoders were generally more sensitive to the order of the pretraining sentences. Decoders changed most when training began with difficult examples.">
+  <link rel="canonical" href="https://ldomenichelli.github.io/publications/pretraining-data-ordering/">
+  <link rel="icon" href="/favicon-dithered.ico">
+  <link rel="stylesheet" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css">
+  <link rel="stylesheet" href="/assets/css/site-theme.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/publications.css">
+  <meta name="citation_title" content="On the impact of pretraining data ordering in transformer encoder- and decoder-only language models">
+  <meta name="citation_author" content="Luca Dini">
+  <meta name="citation_author" content="Lucia Domenichelli">
+  <meta name="citation_author" content="Dominique Brunato">
+  <meta name="citation_author" content="Felice Dell&#x27;Orletta">
+  <meta name="citation_publication_date" content="2026/06/07">
+  <meta name="citation_language" content="en">
+  <meta name="citation_journal_title" content="Knowledge-Based Systems">
+  <meta name="citation_volume" content="342">
+  <meta name="citation_publisher" content="Elsevier">
+  <meta name="citation_doi" content="10.1016/j.knosys.2026.115850">
+  <link rel="alternate" type="application/x-bibtex" href="/publications/pretraining-data-ordering.bib">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://doi.org/10.1016/j.knosys.2026.115850",
+  "name": "On the impact of pretraining data ordering in transformer encoder- and decoder-only language models",
+  "url": "https://ldomenichelli.github.io/publications/pretraining-data-ordering/",
+  "sameAs": "https://iris.cnr.it/handle/20.500.14243/580564",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Luca Dini"
+    },
+    {
+      "@type": "Person",
+      "name": "Lucia Domenichelli",
+      "@id": "https://ldomenichelli.github.io/#lucia-domenichelli"
+    },
+    {
+      "@type": "Person",
+      "name": "Dominique Brunato"
+    },
+    {
+      "@type": "Person",
+      "name": "Felice Dell'Orletta"
+    }
+  ],
+  "datePublished": "2026-06-07",
+  "inLanguage": "en",
+  "description": "Encoders were generally more sensitive to the order of the pretraining sentences. Decoders changed most when training began with difficult examples.",
+  "isPartOf": {
+    "@type": "PublicationVolume",
+    "volumeNumber": "342",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "Knowledge-Based Systems"
+    }
+  },
+  "subjectOf": {
+    "@type": "SoftwareSourceCode",
+    "codeRepository": "https://github.com/lucadinidue/curriculum_learning"
+  },
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "Article number",
+      "value": "115850"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "DOI",
+      "value": "10.1016/j.knosys.2026.115850"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Elsevier"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://iris.cnr.it/bitstream/20.500.14243/580564/1/1-s2.0-S0950705126005769-main.pdf"
+  },
+  "isAccessibleForFree": true
+}
+  </script>
+</head>
+<body class="dark publication-page" id="top">
+<header class="header">
+  <nav class="nav" aria-label="Primary">
+    <div class="logo"><a href="/" aria-label="Lucia’s room — Home">lucia's room</a></div>
+    <button id="menu-trigger" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="menu hidden">
+      <li><a href="/about/">about</a></li><li><a href="/posts/">notes</a></li>
+      <li><a href="/projects/">projects</a></li><li><a href="/random/">hobbies</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="main">
+<article class="paper">
+  <header>
+    <p class="paper-topic"><a href="/about/#news-title">← News</a> / Pretraining order</p>
+    <h1>On the impact of pretraining data ordering in transformer encoder- and decoder-only language models</h1>
+    <p class="byline">Luca Dini, Lucia Domenichelli, Dominique Brunato, Felice Dell&#x27;Orletta</p>
+    <p class="venue">Knowledge-Based Systems · 2026</p>
+    <div class="paper-links"><a href="https://iris.cnr.it/handle/20.500.14243/580564">Original abstract</a> <a href="https://iris.cnr.it/bitstream/20.500.14243/580564/1/1-s2.0-S0950705126005769-main.pdf" type="application/pdf">Full text (PDF)</a> <a href="https://github.com/lucadinidue/curriculum_learning">Code</a> <a href="/publications/pretraining-data-ordering.bib" download>BibTeX</a></div>
+  </header>
+  <section class="research-question">
+    <h2>Does pretraining on easier sentences first affect encoders and decoders in the same way?</h2>
+    <p>Encoders were generally more sensitive to the order of the pretraining sentences. Decoders changed most when training began with difficult examples.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>We pretrained BERT-style encoders and GPT-style decoders on Italian text. We sorted sentences by length or by one of two readability scores, Gulpease and READ-IT, and compared both directions of each ordering with random shuffles. We tracked training progress, probed linguistic knowledge at several checkpoints and measured embedding geometry and performance on downstream tasks.</p>
+  </section>
+  <section>
+    <h2>What we found</h2>
+    <ul>
+      <li>Encoders showed larger changes in learning dynamics across curricula. Decoders were relatively stable when training progressed from easier to harder examples.</li>
+      <li>Early improvements on linguistic probes appeared to reflect which examples the models had already seen. Later differences depended on the linguistic properties emphasized by each curriculum.</li>
+      <li>Data order often concentrated more of the variation in embeddings along a few directions, while estimates of nonlinear intrinsic dimensionality changed little.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Scope and limitations</h2>
+    <p>No ordering consistently improved performance across the tested tasks. These results concern the architectures and measures of sentence complexity used in this study.</p>
+  </section>
+  <section id="citation">
+    <h2>Citation</h2>
+    <p>Luca Dini, Lucia Domenichelli, Dominique Brunato, Felice Dell&#x27;Orletta (2026). On the impact of pretraining data ordering in transformer encoder- and decoder-only language models.
+    <cite>Knowledge-Based Systems 342, 115850</cite>. <a href="https://doi.org/10.1016/j.knosys.2026.115850">doi.org/10.1016/j.knosys.2026.115850</a></p>
+    <details>
+      <summary>View BibTeX</summary>
+      <pre><code>@article{dini-etal-2026-pretraining,
+  title = {{On the impact of pretraining data ordering in transformer encoder- and decoder-only language models}},
+  author = {Dini, Luca and Domenichelli, Lucia and Brunato, Dominique and Dell&#x27;Orletta, Felice},
+  year = {2026},
+  journal = {Knowledge-Based Systems},
+  volume = {342},
+  pages = {115850},
+  publisher = {Elsevier},
+  doi = {10.1016/j.knosys.2026.115850},
+  url = {https://doi.org/10.1016/j.knosys.2026.115850}
+}</code></pre>
+      <a href="/publications/pretraining-data-ordering.bib" download>Download .bib</a>
+    </details>
+  </section>
+  <aside class="related"><h2>Related research</h2><a href="/publications/from-weights-to-representations/">When pretraining order changes a model’s weights, do its sentence representations change just as much?</a></aside>
+</article>
+</main>
+<footer class="footer"><a href="/">lucia's room</a> · <a href="/privacy/">privacy</a></footer>
+<script src="/assets/js/site-shell.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+model,depth,layer,full,no_frequency,no_raw
+Pythia-6.9B,early,2,0.256,0.254,0.215
+Pythia-6.9B,intermediate,16,0.505,0.504,0.476
+Pythia-6.9B,late,31,0.263,0.262,0.257
+Qwen2.5-7B,early,2,0.246,0.244,0.199
+Qwen2.5-7B,intermediate,14,0.547,0.547,0.527
+Qwen2.5-7B,late,27,0.432,0.430,0.419
+Apertus-8B,early,2,0.270,0.271,0.206
+Apertus-8B,intermediate,16,0.439,0.439,0.416
+Apertus-8B,late,31,0.311,0.307,0.291

@@ -77,6 +77,13 @@ test('the example link reproduces the four distances and both ways of averaging'
   const sixteen = estimateAll(points, 16, {cache: four.cache});
   assert.deepEqual([four.mle, four.pooled, sixteen.mle, sixteen.pooled].map(r => r.value.toFixed(2)),
     ['3.02', '2.01', '2.33', '2.09']);
+  const applications = overview.split('<section id="language-models"')[1].split('</section>')[0];
+  const secondExample = applications.match(/data-example href="([^"]+)"/)[1];
+  assert.equal(secondExample, example.replace('k=4', 'k=16'));
+  assert.deepEqual(sixteen.mle.localValues.slice(index, index + 2).map(d => d.toFixed(2)), ['3.25', '2.37']);
+  for (const paper of ['linguistic-profiling', 'linguistic-features-local-geometry']) {
+    assert.ok(applications.includes(`href="/publications/${paper}/"`));
+  }
 });
 
 test('both builds link the embeddings and seminar notes to sections of the notebook', () => {

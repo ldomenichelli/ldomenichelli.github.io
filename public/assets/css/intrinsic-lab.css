@@ -198,7 +198,7 @@ body.id-page > .main { max-width: 1228px; width: 100%; padding: 34px 32px 50px; 
 .id-page .id-method-results th:first-child { width: 19%; }
 .id-page .id-method-results td:nth-child(3) { width: 32%; }
 .id-page .id-method-results > .id-small { margin: 14px 0 0; }
-.id-page :is(.id-intro, .id-contents, .id-method-results, .id-guide, .id-lab-intro, .id-reading) a {
+.id-page :is(.id-intro, .id-contents, .id-method-results, .id-guide, .id-lab-intro, .id-reading, #language-models) a {
   text-decoration: underline; text-underline-offset: .22em; text-decoration-color: #a4b7a5;
 }
 .id-page main a:hover { text-decoration-color: currentColor; }
@@ -214,10 +214,11 @@ body.id-page > .main { max-width: 1228px; width: 100%; padding: 34px 32px 50px; 
 .id-intro img { display: block; width: 100%; height: auto; }
 .id-intro figcaption { margin-top: 8px; color: var(--id-ink); font-size: 12px; text-align: center; }
 .id-contents { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 14px 0; margin: 14px 0 32px; border-block: 1px solid #afbdac; font-size: 14px; }
-.id-page :is(#guide-title, #lab-title) {
+.id-page :is(#guide-title, #lab-title, #applications-title) {
   font: 400 clamp(24px, 2.5vw, 30px)/1.2 var(--id-serif); letter-spacing: -.02em; margin-bottom: 14px;
 }
 .id-page main .id-lab-intro { max-width: 80ch; margin-bottom: 22px; }
+.id-page #language-models { max-width: 80ch; margin-top: 42px; line-height: 1.75; }
 .id-page .id-reading #guide-title { margin: 0; }
 .id-page .id-guide { margin: 0 0 42px; }
 .id-page .id-guide > p { max-width: 86ch; }

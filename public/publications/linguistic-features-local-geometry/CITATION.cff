@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+type: dataset
+title: "Linguistic Features of Local Geometry in Language Models — selected regression scores from Table 2"
+message: "The CSV and example notebook use the scores reported in Table 2 of the following preprint."
+authors:
+  - family-names: Domenichelli
+    given-names: Lucia
+  - family-names: Macocco
+    given-names: Iuri
+  - family-names: Brunato
+    given-names: Dominique
+  - family-names: Dell'Orletta
+    given-names: Felice
+  - family-names: Baroni
+    given-names: Marco
+url: https://ldomenichelli.github.io/publications/linguistic-features-local-geometry/
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Linguistic Features of Local Geometry in Language Models"
+  authors:
+    - family-names: Domenichelli
+      given-names: Lucia
+    - family-names: Macocco
+      given-names: Iuri
+    - family-names: Brunato
+      given-names: Dominique
+    - family-names: Dell'Orletta
+      given-names: Felice
+    - family-names: Baroni
+      given-names: Marco
+  year: 2026
+  date-published: "2026-11-27"
+  journal: "arXiv preprint arXiv:2611.37257"
+  doi: 10.48550/arXiv.2611.37257
+  url: https://arxiv.org/abs/2611.37257
+  repository-code: https://github.com/ldomenichelli/linguistic-features-of-local-geometry-in-language-models
+  license: CC-BY-4.0

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Weights to Representations: How Pre-Training Data Order Shapes Language Models | Lucia Domenichelli</title>
+  <meta name="description" content="In 48 GPT-2-style models, starting pretraining with easier sentences produced the largest differences in weights. Starting with harder sentences produced the largest differences in sentence representations.">
+  <link rel="canonical" href="https://ldomenichelli.github.io/publications/from-weights-to-representations/">
+  <link rel="icon" href="/favicon-dithered.ico">
+  <link rel="stylesheet" href="/assets/css/stylesheet.5ad9b1caa92e4cea83ebcd3088e97362f239b07d8144490aaf0bc1d6bd89cd17.css">
+  <link rel="stylesheet" href="/assets/css/site-theme.css">
+  <link rel="stylesheet" href="/assets/css/site-shell.css">
+  <link rel="stylesheet" href="/assets/css/publications.css">
+  <meta name="citation_title" content="From Weights to Representations: How Pre-Training Data Order Shapes Language Models">
+  <meta name="citation_author" content="Luca Dini">
+  <meta name="citation_author" content="Lucia Domenichelli">
+  <meta name="citation_author" content="Dominique Brunato">
+  <meta name="citation_author" content="Felice Dell&#x27;Orletta">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_language" content="en">
+  <meta name="citation_conference_title" content="Proceedings of the Twelfth Italian Conference on Computational Linguistics (CLiC-it 2026)">
+  <link rel="alternate" type="application/x-bibtex" href="/publications/from-weights-to-representations.bib">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://lucadinidue.github.io/publications/dini-etal-2026-weights/",
+  "name": "From Weights to Representations: How Pre-Training Data Order Shapes Language Models",
+  "url": "https://ldomenichelli.github.io/publications/from-weights-to-representations/",
+  "sameAs": "https://lucadinidue.github.io/publications/dini-etal-2026-weights/",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Luca Dini"
+    },
+    {
+      "@type": "Person",
+      "name": "Lucia Domenichelli",
+      "@id": "https://ldomenichelli.github.io/#lucia-domenichelli"
+    },
+    {
+      "@type": "Person",
+      "name": "Dominique Brunato"
+    },
+    {
+      "@type": "Person",
+      "name": "Felice Dell'Orletta"
+    }
+  ],
+  "datePublished": "2026-09",
+  "inLanguage": "en",
+  "description": "In 48 GPT-2-style models, starting pretraining with easier sentences produced the largest differences in weights. Starting with harder sentences produced the largest differences in sentence representations.",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the Twelfth Italian Conference on Computational Linguistics (CLiC-it 2026)"
+  },
+  "subjectOf": [
+    {
+      "@type": "SoftwareSourceCode",
+      "codeRepository": "https://github.com/lucadinidue/all_the_models_distances"
+    },
+    {
+      "@type": "NewsArticle",
+      "url": "https://www.ilc.cnr.it/clic-it-best-student-paper-award/"
+    }
+  ],
+  "award": "Best Student Paper Award"
+}
+  </script>
+</head>
+<body class="dark publication-page" id="top">
+<header class="header">
+  <nav class="nav" aria-label="Primary">
+    <div class="logo"><a href="/" aria-label="Lucia’s room — Home">lucia's room</a></div>
+    <button id="menu-trigger" type="button" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="menu hidden">
+      <li><a href="/about/">about</a></li><li><a href="/posts/">notes</a></li>
+      <li><a href="/projects/">projects</a></li><li><a href="/random/">hobbies</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="main">
+<article class="paper">
+  <header>
+    <p class="paper-topic"><a href="/about/#news-title">← News</a> / Pretraining order</p>
+    <h1>From Weights to Representations: How Pre-Training Data Order Shapes Language Models</h1>
+    <p class="byline">Luca Dini, Lucia Domenichelli, Dominique Brunato, Felice Dell&#x27;Orletta</p>
+    <p class="venue">CLiC-it 2026 · <a href="https://www.ilc.cnr.it/clic-it-best-student-paper-award/">Best Student Paper Award</a></p>
+    <div class="paper-links"><a href="https://lucadinidue.github.io/publications/dini-etal-2026-weights/">Original abstract</a> <a href="https://github.com/lucadinidue/all_the_models_distances">Code</a> <a href="/publications/from-weights-to-representations.bib" download>BibTeX</a></div>
+  </header>
+  <section class="research-question">
+    <h2>When pretraining order changes a model’s weights, do its sentence representations change just as much?</h2>
+    <p>In 48 GPT-2-style models, starting pretraining with easier sentences produced the largest differences in weights. Starting with harder sentences produced the largest differences in sentence representations.</p>
+  </section>
+  <section>
+    <h2>How we tested it</h2>
+    <p>We used the same ten million sentences from Italian Wikipedia in 16 orders, each with three random initializations. For pairs with the same initialization, we measured weight similarity across layers using a block-diagonal variant of centered kernel alignment (biCKA). We then compared activations on 10,000 held-out sentences using linear CKA.</p>
+  </section>
+  <section>
+    <h2>What we found</h2>
+    <ul>
+      <li>Ordering sentences from easy to difficult produced the largest differences in weights, especially in the query and key projections of attention layers.</li>
+      <li>Reversing the curriculum produced the largest differences in sentence representations, particularly in deeper layers.</li>
+      <li>Representations varied most across models for short sentences with simple syntax and few proper nouns.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Scope and limitations</h2>
+    <p>The comparisons cover one decoder architecture trained on Italian Wikipedia. Differences in weights or activations alone tell us little about which model will perform better on a downstream task.</p>
+  </section>
+  <section><h2>Research materials</h2><div class="paper-links"><a href="https://clic2026.unipa.it/technical-program/">Conference programme</a>
+<a href="https://www.ilc.cnr.it/clic-it-best-student-paper-award/">CNR award announcement</a>
+<a href="https://x.com/ItaliaNLP_Lab/status/2100226234433036434">Lab announcement</a></div></section>
+  <section id="citation">
+    <h2>Citation</h2>
+    <p>Luca Dini, Lucia Domenichelli, Dominique Brunato, Felice Dell&#x27;Orletta (2026). From Weights to Representations: How Pre-Training Data Order Shapes Language Models.
+    <cite>Proceedings of the Twelfth Italian Conference on Computational Linguistics (CLiC-it 2026)</cite>. <a href="https://lucadinidue.github.io/publications/dini-etal-2026-weights/">Publication record</a></p>
+    <details>
+      <summary>View BibTeX</summary>
+      <pre><code>@inproceedings{dini-etal-2026-weights,
+  title = {{From Weights to Representations: How Pre-Training Data Order Shapes Language Models}},
+  author = {Dini, Luca and Domenichelli, Lucia and Brunato, Dominique and Dell&#x27;Orletta, Felice},
+  year = {2026},
+  booktitle = {Proceedings of the Twelfth Italian Conference on Computational Linguistics (CLiC-it 2026)},
+  url = {https://lucadinidue.github.io/publications/dini-etal-2026-weights/},
+  address = {Palermo, Italy}
+}</code></pre>
+      <a href="/publications/from-weights-to-representations.bib" download>Download .bib</a>
+    </details>
+  </section>
+  <aside class="related"><h2>Related research</h2><a href="/publications/pretraining-data-ordering/">Does pretraining on easier sentences first affect encoders and decoders in the same way?</a></aside>
+</article>
+</main>
+<footer class="footer"><a href="/">lucia's room</a> · <a href="/privacy/">privacy</a></footer>
+<script src="/assets/js/site-shell.js" defer></script>
+</body>
+</html>
